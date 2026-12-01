@@ -1,4 +1,4 @@
-/* Mirqam Pager plan (بيجر مرقام), sold on the loyalty platform as its own product.
+/* Mirqam Pager plan (مرقام بيجر), sold on the loyalty platform as its own product.
 
    - Prices: packages/shared/src/pager-plans.js (per branch, excl. VAT). Owners with a
      paid Mirqam Loyalty subscription get the "with Loyalty" prices.
