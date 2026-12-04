@@ -1,4 +1,3 @@
-import { CompanyIdentity } from '@mirqam/ui'
 import { Link } from 'react-router-dom'
 import PublicShell from '../../components/PublicShell.jsx'
 import { useI18n } from '../../i18n/index.jsx'
@@ -25,9 +24,6 @@ export default function Legal({ doc }) {
               )}
             </section>
           ))}
-        </div>
-        <div className="mt-12">
-          <CompanyIdentity />
         </div>
       </article>
     </PublicShell>
