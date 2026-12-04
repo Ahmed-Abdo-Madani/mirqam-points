@@ -100,6 +100,11 @@ const base = {
   pass: { points: 'النقاط', stamps: 'الأختام', member: 'العضو' },
 
   landing: {
+    viewPricing: 'عرض الباقات والأسعار',
+    pricingTitle: 'باقات مرقام بيجر',
+    backToFeatures: '← العودة إلى مزايا مرقام ولاء',
+    deviceAlt: 'برامج الولاء في تطبيق مرقام نقاط على الآيفون',
+    previewTitle: 'معاينة بطاقة الأختام في المحفظة',
     eyebrow: 'من عائلة منصات مرقام',
     title: 'برنامج ولاء يعيش',
     titleAccent: 'في محفظة عميلك',
