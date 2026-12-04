@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { LocaleToggle } from '../components/AppShell.jsx'
 import PassPreview from '../components/PassPreview.jsx'
 
-const { Badge, Button, Card, CompanyIdentity, EmptyState, Field, Input, Logo, Modal, Pattern, Select, Skeleton, Stat, Textarea, ThemeToggle, useToast } = UI
+const { Badge, Button, Card, EmptyState, Field, Input, Logo, Modal, Pattern, Select, Skeleton, Stat, Textarea, ThemeToggle, useToast } = UI
 
 const swatches = [
   ['NAVY', 'bg-navy-800', '#172740 · primary actions'],
@@ -185,10 +185,6 @@ export default function Design() {
             <Pattern variant="diamonds" opacity={0.12} />
           </div>
         </div>
-      </Section>
-
-      <Section title="Company identity (required on public pages)">
-        <CompanyIdentity />
       </Section>
     </div>
   )
