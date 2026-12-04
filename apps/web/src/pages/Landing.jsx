@@ -6,7 +6,7 @@ import PassPreview from '../components/PassPreview.jsx'
 import PublicShell from '../components/PublicShell.jsx'
 import { useI18n } from '../i18n/index.jsx'
 
-export default function Landing() {
+export default function Landing({ pricingOnly = false }) {
   const { t, locale } = useI18n()
   const [cycle, setCycle] = useState('monthly')
   const features = [
@@ -16,10 +16,43 @@ export default function Landing() {
     { icon: MqGift, key: 'giftCards' },
     { icon: MqShieldCheck, key: 'trust' },
   ]
+  if (pricingOnly) {
+    return (
+      <PublicShell>
+        <div className="mx-auto max-w-[1040px] px-6 pt-6">
+          <Link to="/" className="font-bold text-accent">{t('landing.backToFeatures')}</Link>
+        </div>
+      <section id="pager" className="mx-auto max-w-[1040px] scroll-mt-20 px-6 py-12" aria-labelledby="pager-title">
+        <div className="mx-auto mb-8 max-w-2xl text-center">
+          <p className="text-xs font-bold text-accent">{t('pager.kicker')}</p>
+          <h1 id="pager-title" className="mt-3 text-[clamp(28px,3.2vw,42px)] font-bold leading-snug tracking-[-0.8px]">
+            {t('landing.pricingTitle')}
+          </h1>
+          <p className="mt-3 text-sm leading-loose text-muted">{t('pager.subtitle')}</p>
+          <div className="mt-6">
+            <CycleSwitch cycle={cycle} onChange={setCycle} />
+          </div>
+        </div>
+        <PagerPlanCards
+          cycle={cycle}
+          action={() => (
+            <Link
+              to="/register?next=/app/billing"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-[15px] bg-primary px-6 font-bold text-on-primary hover:bg-primary-hover"
+            >
+              {t('pager.cta')}
+            </Link>
+          )}
+        />
+        <PagerFinePrint />
+      </section>
+      </PublicShell>
+    )
+  }
   return (
     <PublicShell>
       <section className="relative overflow-hidden">
-        <div className="mx-auto grid max-w-[1240px] items-center gap-14 px-6 pb-20 pt-16 lg:grid-cols-[1.05fr_1fr] lg:pt-24">
+        <div className="mx-auto grid max-w-[1240px] items-center gap-6 px-6 pb-10 pt-10 lg:gap-14 lg:grid-cols-[1.05fr_1fr] lg:pt-24">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-semibold text-accent">
               <i className="h-1.5 w-1.5 rotate-45 bg-brand-500" aria-hidden="true" />
@@ -121,28 +154,11 @@ export default function Landing() {
       </section>
 
       <section id="pager" className="mx-auto max-w-[1040px] scroll-mt-20 px-6 py-12" aria-labelledby="pager-title">
-        <div className="mx-auto mb-8 max-w-2xl text-center">
-          <p className="text-xs font-bold text-accent">{t('pager.kicker')}</p>
-          <h2 id="pager-title" className="mt-3 text-[clamp(28px,3.2vw,42px)] font-bold leading-snug tracking-[-0.8px]">
-            {t('pager.title')}
-          </h2>
-          <p className="mt-3 text-sm leading-loose text-muted">{t('pager.subtitle')}</p>
-          <div className="mt-6">
-            <CycleSwitch cycle={cycle} onChange={setCycle} />
-          </div>
+        <div className="mq-card p-7">
+          <h2 id="pager-title" className="text-2xl font-bold">{t('pager.title')}</h2>
+          <p className="mt-2 text-muted">{t('pager.subtitle')}</p>
+          <Link to="/pricing" className="mt-4 inline-flex min-h-12 items-center rounded-xl border border-line px-5 font-bold text-accent">{t('landing.viewPricing')}</Link>
         </div>
-        <PagerPlanCards
-          cycle={cycle}
-          action={() => (
-            <Link
-              to="/register?next=/app/billing"
-              className="inline-flex min-h-12 w-full items-center justify-center rounded-[15px] bg-primary px-6 font-bold text-on-primary hover:bg-primary-hover"
-            >
-              {t('pager.cta')}
-            </Link>
-          )}
-        />
-        <PagerFinePrint />
       </section>
 
       <section className="mx-auto max-w-[1240px] px-6 pt-8">

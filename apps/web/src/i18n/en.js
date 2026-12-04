@@ -100,6 +100,11 @@ const base = {
   pass: { points: 'Points', stamps: 'Stamps', member: 'Member' },
 
   landing: {
+    viewPricing: 'View plans and pricing',
+    pricingTitle: 'Mirqam Pager plans',
+    backToFeatures: '← Back to Mirqam Loyalty features',
+    deviceAlt: 'Loyalty programmes in the Mirqam Points iPhone app',
+    previewTitle: 'Preview a stamp card in the wallet',
     eyebrow: 'Part of the Mirqam platform family',
     title: 'A loyalty program that lives',
     titleAccent: "in your customer's wallet",
