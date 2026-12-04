@@ -1,4 +1,4 @@
-import { CompanyIdentity, Logo, ThemeToggle } from '@mirqam/ui'
+import { Logo, ThemeToggle } from '@mirqam/ui'
 import { Link } from 'react-router-dom'
 import { useI18n } from '../i18n/index.jsx'
 import { PURCHASES_IN_APP, REGISTRATION_IN_APP } from '../lib/platform.js'
@@ -79,7 +79,6 @@ export default function PublicShell({ children }) {
           </div>
           {/* Website only: the native apps never sell anything (see lib/platform.js). */}
           {PURCHASES_IN_APP && <PaymentMethods />}
-          <CompanyIdentity />
           <p className="text-center text-xs text-muted">{t('footer.rights', { year: new Date().getFullYear() })}</p>
         </div>
       </footer>
