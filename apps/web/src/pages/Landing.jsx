@@ -104,23 +104,7 @@ export default function Landing({ pricingOnly = false }) {
               ))}
             </ul>
           </div>
-          <div className="mq-device-scene loyalty-scene">
-            <img
-              className="mq-scene-device mq-scene-main"
-              src="/loyalty-360.webp"
-              srcSet="/loyalty-360.webp 360w, /loyalty-720.webp 720w"
-              sizes="(max-width:720px) 35vw, 225px"
-              width="360"
-              height="707"
-              alt={t('landing.deviceAlt')}
-              decoding="async"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[900px] px-6 py-8" aria-label={t('landing.previewTitle')}>
-          <div className="relative flex justify-center ">
+          <div className="relative flex justify-center lg:justify-end">
             <div className="pointer-events-none absolute -inset-10 text-brand-500" aria-hidden="true">
               <Pattern variant="diamonds" opacity={0.09} />
             </div>
@@ -146,6 +130,7 @@ export default function Landing({ pricingOnly = false }) {
               </div>
             </div>
           </div>
+        </div>
       </section>
 
       <section className="mx-auto max-w-[1240px] px-6 py-12" aria-labelledby="features-title">
