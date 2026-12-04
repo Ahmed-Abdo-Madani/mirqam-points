@@ -118,3 +118,27 @@ html[data-theme=dark],html.dark,body.dark,body.theme-dark{--mirqam-paper:#101c25
 @theme {--font-sans:"Mirqam Thmanyah",system-ui,sans-serif;--font-display:"Mirqam Thmanyah Display","Mirqam Thmanyah",serif;}
 
 /* MIRQAM-FAMILY-20261204-END */
+
+/* Responsive product previews. Animate transforms once after the first paint. */
+.mq-device-scene { position: relative; isolation: isolate; min-width: 0; aspect-ratio: 1.21; }
+.mq-device-scene::before { content: ''; position: absolute; inset: 10%; border-radius: 50%; background: radial-gradient(ellipse, #78cfc667, transparent 70%); }
+.mq-scene-device { position: absolute; display: block; height: auto; transform: rotate(var(--tilt)); }
+.mq-scene-main { width: 47%; left: 17%; top: 3%; --tilt: -8deg; }
+.mq-scene-side { width: 33%; left: 54%; top: 19%; --tilt: 10deg; }
+.mq-device-scene img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+ .mq-scene-device { animation: mq-device-arrival .85s cubic-bezier(.22,.72,.28,1) backwards; }
+ .mq-scene-side { animation-delay: 110ms; }
+}
+@keyframes mq-device-arrival {
+ from { opacity: 0; transform: translateY(18px) scale(.76); }
+ to { opacity: 1; transform: rotate(var(--tilt)); }
+}
+@media (max-width: 720px) {
+ .mq-device-scene { width: min(100%, 330px); margin-inline: auto; aspect-ratio: 1.42; }
+ .mq-scene-main { width: 39%; left: 20%; }
+ .mq-scene-side { width: 27%; left: 54%; top: 12%; }
+}
+
+.loyalty-scene .mq-scene-main { width: 41%; left: 31%; top: 2%; }
+@media(max-width:720px){.loyalty-scene .mq-scene-main{width:31%;left:35%;top:1%}}
