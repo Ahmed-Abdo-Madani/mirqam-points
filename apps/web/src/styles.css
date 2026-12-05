@@ -220,3 +220,30 @@ html[data-theme=dark],html.dark,body.dark,body.theme-dark{--mirqam-paper:#101c25
   .mqa-frame > .mqa-card { align-self: start; }
   .mqa-frame .mqa-mobile-brand { display: block; margin-bottom: 16px; }
 }
+
+/* Dashboard preview on the account screen */
+.mqa-frame > .mqa-brand { justify-content: center; gap: clamp(18px, 3.2vh, 32px); }
+.mqa-frame > .mqa-brand::after { content: none; }
+.mqa-brand .mqa-tablet {
+  position: relative;
+  width: min(100%, clamp(172px, 30vh, 270px));
+  margin: 0 auto;
+  padding: 8px;
+  border: 1px solid #889dab;
+  border-radius: 18px;
+  background: linear-gradient(143deg, #2b3b48, #111d29 48%, #334a59);
+  box-shadow: 0 4px 0 #091722, 0 24px 32px -12px #020b1caa;
+  transform: perspective(1000px) rotateX(5deg) rotateY(-8deg) rotateZ(-3deg);
+}
+.mqa-brand .mqa-tablet--wide { width: min(100%, 440px); }
+.mqa-tablet__screen { position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 10px; background: #f0f5f7; }
+.mqa-tablet--wide .mqa-tablet__screen { aspect-ratio: 4 / 3; }
+.mqa-tablet__screen > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.mqa-tablet--manager img { position: absolute; inset: -67.1% auto auto -67.6%; width: 181.7%; max-width: none; height: auto; }
+.mqa-tablet--courier img { position: absolute; inset: -50.8% auto auto -33.3%; width: 165.3%; max-width: none; height: auto; }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .mqa-brand .mqa-tablet { animation: mqa-tablet-float 8s ease-in-out infinite; }
+}
+@keyframes mqa-tablet-float {
+  50% { transform: perspective(1000px) translateY(-9px) rotateX(2deg) rotateY(-4deg) rotateZ(-1.5deg); }
+}
