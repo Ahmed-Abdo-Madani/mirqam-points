@@ -89,17 +89,8 @@ export default function Auth({ mode }) {
           <h2>{t(pk('panelTitle'), days)}</h2>
           <p>{t(pk('panel1'), days)}</p>
         </div>
-        {pager ? (
-          <span aria-hidden="true" />
-        ) : (
-          <PassPreview
-            className="relative"
-            merchant={t('landing.demoMerchant')}
-            programName={t('landing.demoPointsProgram')}
-            balance={1250}
-            memberName={t('landing.demoMember')}
-            labels={{ balance: t('pass.points'), member: t('pass.member') }}
-          />
+        {!pager && (
+          <figure className="mqa-tablet mqa-tablet--loyalty"><span className="mqa-tablet__screen"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d6/7d/0b/d67d0b97-e140-544f-ca06-32ebfa3b04cd/1-dashboard.png/460x1022bb.webp" width={460} height={997} loading="lazy" decoding="async" alt="Dashboard in the Mirqam Loyalty app" /></span></figure>
         )}
       </section>
 
