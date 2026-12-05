@@ -111,13 +111,14 @@ export function createApp({ db, config }) {
   const adsHosts = 'https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://pagead2.googlesyndication.com'
   app.use((req, res, next) => {
     if (req.path === '/' || /^\/blog\/[a-z0-9-]+\.html$/.test(req.path)) {
+      const landingImage = req.path === '/' ? ' https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d6/7d/0b/d67d0b97-e140-544f-ca06-32ebfa3b04cd/1-dashboard.png/460x1022bb.webp' : ''
       const policy = String(res.getHeader('Content-Security-Policy') || '')
         .replace(/script-src ([^;]+)/, `$& https://www.googletagmanager.com ${adsHosts}`)
         .replace(
           /connect-src ([^;]+)/,
           `$& https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com ${adsHosts} https://google.com https://www.google.sa`,
         )
-        .replace(/img-src ([^;]+)/, `$& https://www.googletagmanager.com https://*.google-analytics.com ${adsHosts} https://google.com https://www.google.sa`)
+        .replace(/img-src ([^;]+)/, `.replace(/img-src ([^;]+)/, `$& https://www.googletagmanager.com${landingImage} https://www.googletagmanager.com https://*.google-analytics.com ${adsHosts} https://google.com https://www.google.sa`)
         .replace(/default-src ([^;]+)/, "$&; frame-src 'self' https://td.doubleclick.net")
       res.setHeader('Content-Security-Policy', policy)
     }
