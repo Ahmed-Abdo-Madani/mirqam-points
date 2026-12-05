@@ -92,7 +92,7 @@ export function createApp({ db, config }) {
           scriptSrc: ["'self'"],
           styleSrc: ["'self'", "'unsafe-inline'"],
           fontSrc: ["'self'", 'data:'],
-          imgSrc: ["'self'", 'data:', 'blob:'],
+          imgSrc: ["'self'", 'data:', 'blob:', 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d6/7d/0b/d67d0b97-e140-544f-ca06-32ebfa3b04cd/1-dashboard.png/460x1022bb.webp'],
           connectSrc: ["'self'"],
           frameAncestors: ["'self'", 'https://pos.mirqam.sa'],
           formAction: ["'self'"],

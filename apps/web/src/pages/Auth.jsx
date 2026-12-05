@@ -1,9 +1,8 @@
-import { Button, Field, Input, Logo, MqCheck, Pattern, ThemeToggle } from '@mirqam/ui'
+import { Button, Field, Input, Logo, Pattern, ThemeToggle } from '@mirqam/ui'
 import { PAGER_TRIAL_DAYS } from '@mirqam-points/shared'
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { LocaleToggle } from '../components/AppShell.jsx'
-import PassPreview from '../components/PassPreview.jsx'
 import { useErrorText, useI18n } from '../i18n/index.jsx'
 import { api } from '../lib/api.js'
 import { authLanding, authProduct, forgetLanding, rememberLanding } from '../lib/auth-landing.js'
@@ -79,38 +78,22 @@ export default function Auth({ mode }) {
   }
 
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[1fr_minmax(0,560px)]">
-      <section className="mp-welcome relative m-3 hidden overflow-hidden rounded-[28px] text-white lg:flex lg:flex-col lg:justify-between lg:p-12">
+    <div className="mqa-frame mqa-loyalty">
+      <section className="mqa-brand">
         <Pattern variant="waves" opacity={0.1} className="text-brand-300" />
         <Link to="/" className="relative" aria-label={t('brand.name')}>
           <Logo inverse className="h-12" label={t('brand.label')} sublabel={pager ? 'MIRQAM PAGER' : 'LOYALTY & GIFT CARDS'} alt={t('brand.name')} />
         </Link>
-        <div className="relative max-w-md">
-          <h2 className="text-3xl font-bold leading-snug">{t(pk('panelTitle'), days)}</h2>
-          <ul className="mt-6 grid gap-3 text-sm text-navy-100">
-            {['panel1', 'panel2', 'panel3'].map((k) => (
-              <li key={k} className="flex items-center gap-2.5">
-                <MqCheck className="h-4 w-4 text-brand-300" />
-                {t(pk(k), days)}
-              </li>
-            ))}
-          </ul>
+        <div className="mqa-overview">
+          <h2>{t(pk('panelTitle'), days)}</h2>
+          <p>{t(pk('panel1'), days)}</p>
         </div>
-        {pager ? (
-          <span aria-hidden="true" />
-        ) : (
-          <PassPreview
-            className="relative"
-            merchant={t('landing.demoMerchant')}
-            programName={t('landing.demoPointsProgram')}
-            balance={1250}
-            memberName={t('landing.demoMember')}
-            labels={{ balance: t('pass.points'), member: t('pass.member') }}
-          />
+        {!pager && (
+          <figure className="mqa-tablet mqa-tablet--loyalty"><span className="mqa-tablet__screen"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d6/7d/0b/d67d0b97-e140-544f-ca06-32ebfa3b04cd/1-dashboard.png/460x1022bb.webp" width={460} height={997} loading="lazy" decoding="async" alt="Dashboard in the Mirqam Loyalty app" /></span></figure>
         )}
       </section>
 
-      <section className="flex flex-col px-5 py-6 sm:px-10">
+      <section className="mqa-pane">
         <div className="flex items-center justify-between gap-3">
           <Link to="/" className="lg:invisible" aria-label={t('brand.name')}>
             <Logo className="h-10" label={t('brand.label')} alt={t('brand.name')} />
@@ -121,7 +104,7 @@ export default function Auth({ mode }) {
           </div>
         </div>
 
-        <main id="main" className="mx-auto my-auto w-full max-w-[420px] py-10">
+        <main id="main" className="mqa-center mqa-card">
           <h1 className="text-[28px] font-bold">{t(titleKey, days)}</h1>
           <p className="mt-2 text-sm text-muted">{t(subtitleKey, days)}</p>
 
