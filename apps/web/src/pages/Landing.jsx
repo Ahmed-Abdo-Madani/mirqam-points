@@ -1,3 +1,4 @@
+import { Logo } from '@mirqam/ui'
 import { MqCheck, MqCoins, MqGift, MqPass, MqScan, MqShieldCheck, Pattern } from '@mirqam/ui'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -8,6 +9,7 @@ import { useI18n } from '../i18n/index.jsx'
 
 export default function Landing({ pricingOnly = false }) {
   const { t, locale } = useI18n()
+  const ar = locale === 'ar'
   const [cycle, setCycle] = useState('monthly')
   const features = [
     { icon: MqPass, key: 'passes' },
@@ -115,6 +117,40 @@ export default function Landing({ pricingOnly = false }) {
         </div>
       </section>
 
+      <style>{`
+.mq-site-journey{box-sizing:border-box;inline-size:min(1120px,calc(100% - 44px));margin:0 auto clamp(30px,5vw,66px);padding:clamp(20px,3.7vw,40px);border:1px solid #17949a36;border-radius:clamp(19px,3vw,32px);background:linear-gradient(125deg,#17949a10,transparent 65%)}
+.mq-site-journey h2{margin:0 0 20px;font-size:clamp(23px,3vw,36px);line-height:1.4;letter-spacing:normal}
+.mq-site-journey ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.mq-site-journey li{padding:14px 16px;border-inline-start:2px solid #17949a74}
+.mq-site-journey strong{display:block;font-size:clamp(15px,1.6vw,19px);line-height:1.6}
+.mq-site-journey li p{margin:5px 0 0;font-size:.92rem;line-height:1.8;color:inherit;opacity:.82}
+@media(max-width:700px){.mq-site-journey ul{grid-template-columns:1fr;gap:8px}.mq-site-journey li{padding-block:8px}}
+.mq-site-intro{display:none}
+@media(prefers-reduced-motion:no-preference){.mq-site-intro{display:grid;place-items:center;position:fixed;inset:0;z-index:200;pointer-events:none;background:radial-gradient(ellipse min(55vw,620px) min(65vh,640px) at 51% 52%,#55e0e8,#169ebd 32%,#c5edf0 68%,#f5f7f7);animation:mq-site-intro .82s both}.mq-site-intro img,.mq-site-intro>svg{display:block;width:clamp(106px,16vw,158px);height:auto;max-height:142px;object-fit:contain}.mq-site-intro img{opacity:0;animation:mq-site-mark .48s ease-out forwards}}
+@keyframes mq-site-intro{0%,45%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes mq-site-mark{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+
+body .mirqam-wa-wrap{left:max(16px,env(safe-area-inset-left));right:auto;bottom:max(16px,calc(env(safe-area-inset-bottom) + 6px));max-width:calc(100vw - 32px);line-height:1.5}
+body .mirqam-wa-wrap>.mirqam-wa{position:relative;width:auto;height:auto;min-width:0;min-height:48px;box-sizing:border-box;padding:9px 16px;display:inline-flex;align-items:center;gap:10px;border:1px solid #17949a59;border-radius:999px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);color:#0d1f33;box-shadow:0 10px 30px -10px #17949a85;text-decoration:none;font:inherit;font-size:.875rem;font-weight:700;direction:rtl}
+body .mirqam-wa-wrap>.mirqam-wa:is(:hover,:focus-visible){background:#fff;outline:2px solid #137f85;outline-offset:3px}
+body .mirqam-wa-wrap>.mirqam-wa svg,body .mirqam-wa-tip{display:none}
+body .mirqam-wa-wrap>.mirqam-wa::before{content:'';position:static;inset:auto;border:0;flex:0 0 9px;height:9px;border-radius:50%;background:#25d366;animation:mq-wa-dot 2.4s ease-out infinite;filter:none}
+body .mirqam-wa-wrap>.mirqam-wa::after{content:'اسأل مرقام على واتساب';position:static;inset:auto;border:0;border-radius:0;background:none;box-shadow:none;animation:none;opacity:1;transform:none;white-space:nowrap}
+html[lang="en"] body .mirqam-wa-wrap>.mirqam-wa{direction:ltr}
+html[lang="en"] body .mirqam-wa-wrap>.mirqam-wa::after{content:'Chat with Mirqam'}
+:where([data-theme="dark"],.dark) body .mirqam-wa-wrap>.mirqam-wa,body.dark .mirqam-wa-wrap>.mirqam-wa{background:#102839f5;color:#f0ffff;border-color:#61c0c877}
+@keyframes mq-wa-dot{0%{box-shadow:0 0 0 0 #25d36699}75%,100%{box-shadow:0 0 0 9px #25d36600}}
+@media(prefers-reduced-motion:reduce){body .mirqam-wa-wrap>.mirqam-wa::before{animation:none}}
+`}</style>
+      <div className="mq-site-intro" aria-hidden="true"><Logo className="mq-site-intro-mark" alt=""/></div>
+      <section className="mq-site-journey" aria-labelledby="mq-journey-title">
+  <h2 id="mq-journey-title">{ar ? "من أول زيارة إلى المكافأة" : "From the first visit to the reward"}</h2>
+  <ul>
+    <li><strong>{ar ? "عميلك يحتفظ ببطاقته" : "Keep your card within reach"}</strong><p>{ar ? "بطاقة الولاء تبقى في محفظة الجوال ويقدر يفتحها وقت الشراء." : "Customers can open their loyalty card from their mobile wallet."}</p></li>
+    <li><strong>{ar ? "كل زيارة تقرّب من مكافأة" : "Make each visit count"}</strong><p>{ar ? "اختر نقاطًا أو أختامًا تناسب طريقة البيع عندك." : "Set up points or stamps to match how your store sells."}</p></li>
+    <li><strong>{ar ? "الفرع يضيف المكافأة بسهولة" : "Record visits at checkout"}</strong><p>{ar ? "يمسح الكاشير البطاقة ويسجّل الزيارة من النظام." : "Cashiers can scan the card and record the visit in Mirqam."}</p></li>
+  </ul>
+</section>
       <section className="mx-auto max-w-[900px] overflow-hidden px-6 py-10" aria-label={t('landing.previewTitle')}>
           <div className="relative flex justify-center">
             <div className="pointer-events-none absolute -inset-10 text-brand-500" aria-hidden="true">
