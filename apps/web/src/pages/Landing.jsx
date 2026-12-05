@@ -52,6 +52,13 @@ export default function Landing({ pricingOnly = false }) {
   return (
     <PublicShell>
       <section className="relative overflow-hidden">
+        <style>{`.mq-device-hero{display:grid;place-items:center;padding:18px 12px 28px;margin:0;min-width:0;perspective:1000px;background:radial-gradient(ellipse at center,#1c9ea630,transparent 70%)}
+.mq-device-frame{display:block;position:relative;width:min(218px,82%);padding:8px;background:linear-gradient(145deg,#73909a,#233843 21%,#111e30 64%);border:1px solid #69868e;border-radius:32px;box-shadow:3px 5px #52707d,6px 9px #233745,12px 24px 35px #10283645;transform:rotateY(-13deg) rotateX(6deg) rotateZ(3deg)}
+.mq-device-frame img{display:block;width:100%;height:auto;border-radius:24px;background:#eaf2f3}
+.mq-device-frame::after{content:'';position:absolute;top:4px;left:50%;width:3px;height:3px;border-radius:50%;background:#819bab}
+@media(max-width:720px){.mq-device-frame{width:min(166px,76%);padding:6px;border-radius:20px;transform:rotateY(-7deg) rotateX(3deg) rotateZ(1deg)}.mq-device-frame img{border-radius:14px}}
+@media(prefers-reduced-motion:no-preference){.mq-device-frame{animation:show-mirqam-device .65s ease-out backwards}}
+@keyframes show-mirqam-device{from{opacity:0;translate:0 12px;scale:.95}to{opacity:1;translate:none;scale:1}}`}</style>
         <div className="mx-auto grid max-w-[1240px] items-center gap-6 px-6 pb-10 pt-10 lg:gap-14 lg:grid-cols-[1.05fr_1fr] lg:pt-24">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-semibold text-accent">
@@ -104,7 +111,12 @@ export default function Landing({ pricingOnly = false }) {
               ))}
             </ul>
           </div>
-          <div className="relative flex justify-center lg:justify-end">
+          <figure className="mq-device-hero"><span className="mq-device-frame"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d6/7d/0b/d67d0b97-e140-544f-ca06-32ebfa3b04cd/1-dashboard.png/460x1022bb.webp" alt={t('landing.deviceAlt')} width={460} height={1022} decoding="async" fetchPriority="high" referrerPolicy="no-referrer" /></span></figure>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[900px] px-6 py-10" aria-label={t('landing.previewTitle')}>
+          <div className="relative flex justify-center">
             <div className="pointer-events-none absolute -inset-10 text-brand-500" aria-hidden="true">
               <Pattern variant="diamonds" opacity={0.09} />
             </div>
@@ -130,7 +142,6 @@ export default function Landing({ pricingOnly = false }) {
               </div>
             </div>
           </div>
-        </div>
       </section>
 
       <section className="mx-auto max-w-[1240px] px-6 py-12" aria-labelledby="features-title">
