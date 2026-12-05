@@ -115,7 +115,7 @@ export default function Landing({ pricingOnly = false }) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[900px] px-6 py-10" aria-label={t('landing.previewTitle')}>
+      <section className="mx-auto max-w-[900px] overflow-hidden px-6 py-10" aria-label={t('landing.previewTitle')}>
           <div className="relative flex justify-center">
             <div className="pointer-events-none absolute -inset-10 text-brand-500" aria-hidden="true">
               <Pattern variant="diamonds" opacity={0.09} />
