@@ -118,7 +118,7 @@ export function createApp({ db, config }) {
           /connect-src ([^;]+)/,
           `$& https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com ${adsHosts} https://google.com https://www.google.sa`,
         )
-        .replace(/img-src ([^;]+)/, `.replace(/img-src ([^;]+)/, `$& https://www.googletagmanager.com${landingImage} https://www.googletagmanager.com https://*.google-analytics.com ${adsHosts} https://google.com https://www.google.sa`)
+        .replace(/img-src ([^;]+)/, `$&${landingImage} https://www.googletagmanager.com https://*.google-analytics.com ${adsHosts} https://google.com https://www.google.sa`)
         .replace(/default-src ([^;]+)/, "$&; frame-src 'self' https://td.doubleclick.net")
       res.setHeader('Content-Security-Policy', policy)
     }
