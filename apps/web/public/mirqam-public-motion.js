@@ -88,3 +88,151 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
   new MutationObserver(refresh).observe(document.getElementById('root') || document.body, { childList: true, subtree: true });
   refresh();
 })();
+
+// Scroll entrances for the public Mirqam landing pages.
+(() => {
+  if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = window.matchMedia('(max-width: 760px)');
+  const selector = 'section h2, section h2 + p, section article, section figure, .feature-card, .benefit-card, .step-card, [data-product-device], [data-launch-device]';
+  const processed = new WeakSet();
+  const entrances = new Map();
+  const devices = new Map();
+  const visibleDevices = new Set();
+  let scanFrame = 0;
+  let driftFrame = 0;
+
+  function release(element) {
+    const animation = entrances.get(element);
+    if (!animation) return;
+    entries.unobserve(element);
+    animation.cancel();
+    entrances.delete(element);
+  }
+
+  const entries = new IntersectionObserver(changes => {
+    for (const entry of changes) {
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.08) continue;
+      const animation = entrances.get(entry.target);
+      if (!animation) continue;
+      entries.unobserve(entry.target);
+      entry.target.dataset.mirqamReveal = 'entered';
+      animation.play();
+    }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+  function drawDrift() {
+    driftFrame = 0;
+    if (reducedMotion.matches || mobile.matches) return;
+    const middle = window.innerHeight / 2;
+    for (const video of visibleDevices) {
+      const stage = video.closest('figure, [data-launch-device], .aqar-device') || video.parentElement;
+      if (!stage) continue;
+      const bounds = stage.getBoundingClientRect();
+      const center = bounds.top + bounds.height / 2;
+      const offset = Math.round(Math.max(-14, Math.min(18, (center - middle) * 0.035)));
+      video.style.translate = '0 ' + offset + 'px';
+    }
+  }
+
+  function scheduleDrift() {
+    if (visibleDevices.size && !driftFrame) driftFrame = requestAnimationFrame(drawDrift);
+  }
+
+  const mediaObserver = new IntersectionObserver(changes => {
+    for (const { target, isIntersecting } of changes) {
+      if (isIntersecting) visibleDevices.add(target);
+      else {
+        visibleDevices.delete(target);
+        target.style.translate = devices.get(target) || '';
+      }
+    }
+    scheduleDrift();
+  });
+
+  function scan() {
+    scanFrame = 0;
+    const marker = document.querySelector('[data-mirqam-landing], .aqar-device-scene, .driver-public-home');
+    const area = marker?.closest('main') || marker;
+    for (const [element] of entrances) {
+      if (!area?.contains(element) || reducedMotion.matches) release(element);
+    }
+    for (const [video, translate] of devices) {
+      if (!area?.contains(video) || reducedMotion.matches || mobile.matches) {
+        mediaObserver.unobserve(video);
+        visibleDevices.delete(video);
+        devices.delete(video);
+        video.style.translate = translate;
+      }
+    }
+    if (!area || reducedMotion.matches) return;
+
+    const groupOrder = new Map();
+    for (const element of area.querySelectorAll(selector)) {
+      if (processed.has(element) || element.parentElement?.closest('section article, section figure, [data-launch-device], [data-product-device]')) continue;
+      if (element.closest('dialog, [role="dialog"], form, [hidden], [aria-hidden="true"]')) continue;
+      const box = element.getBoundingClientRect();
+      if (!box.height || !box.width) continue;
+      processed.add(element);
+      if (box.top < window.innerHeight * 0.92) continue;
+
+      const heading = element.matches('h2, h2 + p');
+      const group = heading ? element.closest('section') : element.parentElement;
+      const order = groupOrder.get(group) || 0;
+      groupOrder.set(group, order + 1);
+      const isDevice = element.matches('figure, [data-product-device], [data-launch-device]') && element.querySelector('video');
+      const surrounding = isDevice ? element.parentElement.getBoundingClientRect() : null;
+      const side = surrounding && Math.abs(box.left + box.width / 2 - (surrounding.left + surrounding.width / 2)) > 30;
+      const x = side && !mobile.matches ? (box.left < surrounding.left + surrounding.width / 2 - box.width / 2 ? -36 : 36) : 0;
+      const y = mobile.matches ? 28 : x ? 14 : 48;
+      const animation = element.animate([
+        { opacity: 0, translate: x + 'px ' + y + 'px' },
+        { opacity: 1, translate: '0px 0px' },
+      ], {
+        duration: 1000,
+        delay: Math.min(order, 3) * 90,
+        easing: 'cubic-bezier(.2,.7,.2,1)',
+        fill: 'both',
+      });
+      animation.pause();
+      animation.currentTime = 0;
+      animation.onfinish = () => release(element);
+      entrances.set(element, animation);
+      element.dataset.mirqamReveal = 'ready';
+      entries.observe(element);
+    }
+
+    if (!mobile.matches) {
+      for (const video of area.querySelectorAll('video[data-mirqam-motion], video[poster*="beveled-aqar"], video[poster*="kitchen-alpha"]')) {
+        if (devices.has(video)) continue;
+        devices.set(video, video.style.translate);
+        mediaObserver.observe(video);
+      }
+    }
+  }
+
+  function scheduleScan() {
+    if (!scanFrame) scanFrame = requestAnimationFrame(scan);
+  }
+
+  document.addEventListener('focusin', event => {
+    for (const [element] of entrances) {
+      if (element.contains(event.target)) {
+        element.dataset.mirqamReveal = 'entered';
+        release(element);
+      }
+    }
+  });
+  new MutationObserver(scheduleScan).observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['hidden', 'aria-hidden', 'data-view'],
+  });
+  window.addEventListener('scroll', scheduleDrift, { passive: true });
+  window.addEventListener('resize', scheduleScan, { passive: true });
+  reducedMotion.addEventListener('change', scan);
+  mobile.addEventListener('change', scan);
+  scan();
+})();
