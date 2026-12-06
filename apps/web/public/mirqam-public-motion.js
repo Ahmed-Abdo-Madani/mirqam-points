@@ -236,3 +236,61 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
   mobile.addEventListener('change', scan);
   scan();
 })();
+
+// Compact hero and section navigation for the public loyalty landing page.
+(() => {
+  if (location.pathname !== '/') return;
+  const { hero: heroSelector, links, compact } = {"hero":"section.mq-public-hero","links":[[":scope > section:nth-of-type(2)","النقاط والأختام","Points and stamps","loyalty-benefits"],["#pager","البيجر","Pager"]]};
+  const styles = "\n[data-mq-landing-layout] [data-mq-landing-hero] h1 { text-wrap: balance; }\n[data-mq-landing-layout] [data-mq-landing-copy] > p { max-inline-size: 52ch; text-wrap: pretty; }\n[data-mq-landing-layout] [data-mq-landing-panel] { scroll-margin-top: 108px; }\n[data-mq-landing-layout] [data-mq-landing-panel] h2 { text-wrap: balance; }\n[data-mq-landing-layout] [data-mq-landing-jump] {\n  width: min(calc(100% - 32px), 1160px);\n  margin: 8px auto clamp(12px, 3vw, 34px);\n  display: flex;\n  flex-wrap: wrap;\n  align-items: stretch;\n  gap: 2px;\n  padding: 5px;\n  border-block: 1px solid color-mix(in srgb, currentColor 17%, transparent);\n}\n[data-mq-landing-layout] [data-mq-landing-jump] a {\n  flex: 1 1 auto;\n  align-content: center;\n  min-height: 46px;\n  padding: 7px 10px;\n  border-radius: 8px;\n  color: inherit;\n  font-size: .95rem;\n  font-weight: 700;\n  line-height: 1.35;\n  text-align: center;\n  text-decoration: none;\n}\n[data-mq-landing-layout] [data-mq-landing-jump] a:is(:hover,:focus-visible) {\n  background: color-mix(in srgb, currentColor 8%, transparent);\n  text-decoration: underline;\n  text-underline-offset: .25em;\n}\n[data-mq-landing-compact] [data-mq-landing-hero] {\n  min-block-size: 0;\n  padding-block: clamp(32px, 6vw, 84px);\n}\n@media (max-width: 680px) {\n  [data-mq-landing-layout] [data-mq-landing-hero] h1 {\n    font-size: clamp(29px, 8vw, 43px);\n    line-height: 1.24;\n  }\n  [data-mq-landing-layout] [data-mq-landing-copy] > p:not(.fine):not(.eyebrow) { line-height: 1.68; }\n  [data-mq-landing-layout] [data-mq-landing-actions] {\n    display: grid;\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    gap: 8px;\n  }\n  [data-mq-landing-layout] [data-mq-landing-actions] > a {\n    min-width: 0;\n    min-height: 46px;\n    width: 100%;\n    padding-inline: 6px;\n    justify-content: center;\n    text-align: center;\n    font-size: .9rem;\n    line-height: 1.24;\n  }\n  [data-mq-landing-layout] [data-mq-landing-jump] a { font-size: .86rem; padding-inline: 5px; }\n}\n@media (max-width: 370px) {\n  [data-mq-landing-layout] [data-mq-landing-jump] a { flex-basis: 46%; }\n}\n";
+  let frame = 0;
+
+  function enhanceLanding() {
+    frame = 0;
+    const hero = document.querySelector(heroSelector);
+    const heading = hero?.querySelector('h1');
+    const area = hero?.closest('main, [data-mirqam-landing]') || hero?.parentElement;
+    if (!heading || !area || area.querySelector('[data-mq-landing-jump]')) return;
+    const english = document.documentElement.lang.toLowerCase().startsWith('en');
+    const linksInPage = links.flatMap(([selector, ar, en, id]) => {
+      const target = area.querySelector(selector);
+      if (!target || (!target.id && !id)) return [];
+      return [[target, ar, en, id]];
+    });
+    if (linksInPage.length < 2) return;
+
+    if (!document.getElementById('mirqam-landing-layout-style')) {
+      const style = document.createElement('style');
+      style.id = 'mirqam-landing-layout-style';
+      style.textContent = styles;
+      document.head.append(style);
+    }
+    area.setAttribute('data-mq-landing-layout', '');
+    if (compact) area.setAttribute('data-mq-landing-compact', '');
+    hero.setAttribute('data-mq-landing-hero', '');
+    heading.parentElement.setAttribute('data-mq-landing-copy', '');
+    const firstAction = Array.from(heading.parentElement.querySelectorAll('a')).find(link => link.textContent.trim());
+    const actions = firstAction?.parentElement;
+    if (actions?.children.length === 2 && Array.from(actions.children).every(child => child.matches('a'))) {
+      actions.setAttribute('data-mq-landing-actions', '');
+    }
+
+    const nav = document.createElement('nav');
+    nav.setAttribute('data-mq-landing-jump', '');
+    nav.setAttribute('aria-label', english ? 'On this page' : 'أقسام الصفحة');
+    for (const [target, ar, en, id] of linksInPage) {
+      if (!target.id) target.id = id;
+      target.setAttribute('data-mq-landing-panel', '');
+      const link = document.createElement('a');
+      link.href = '#' + target.id;
+      link.textContent = english ? en : ar;
+      nav.append(link);
+    }
+    hero.after(nav);
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(enhanceLanding);
+  }
+  new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+  enhanceLanding();
+})();
