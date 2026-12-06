@@ -24,6 +24,24 @@ export default function Landing({ pricingOnly = false }) {
     { icon: MqGift, key: 'giftCards' },
     { icon: MqShieldCheck, key: 'trust' },
   ]
+  if (pricingOnly === 'loyalty') {
+    return (
+      <PublicShell>
+        <section className="mx-auto max-w-[1040px] px-6 py-12" aria-labelledby="loyalty-pricing-title">
+          <Link to="/" className="font-bold text-accent">{ar ? 'العودة إلى مرقام ولاء' : 'Back to Mirqam Loyalty'}</Link>
+          <div className="mq-card mt-6 p-6 sm:p-9">
+            <h1 id="loyalty-pricing-title" className="text-[clamp(28px,4vw,44px)] font-bold">{ar ? 'تسعير مرقام ولاء' : 'Mirqam Loyalty pricing'}</h1>
+            <p className="mt-3 max-w-2xl leading-loose text-muted">{ar ? 'تواصل معنا لعرض سعر لبرنامج ولاء متجرك. قل لنا كم فرع عندك وكيف تبي تكافئ عملاءك، ونوضح لك الخيارات المتاحة.' : 'Request a quote for your loyalty programme. Tell us how many locations you operate and how you want to reward your customers, and we will walk you through the available options.'}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="https://mirqam.sa/demo?product=loyalty" className="inline-flex min-h-12 items-center rounded-xl bg-primary px-5 font-bold text-on-primary">{ar ? 'اطلب عرض سعر' : 'Request a quote'}</a>
+              <Link to="/register" className="inline-flex min-h-12 items-center rounded-xl border border-line px-5 font-bold text-accent">{t('auth.startFree')}</Link>
+            </div>
+          </div>
+          <Link to="/pricing/pager" className="mt-6 inline-flex min-h-12 items-center font-bold text-accent">{ar ? 'باقات مرقام بيجر' : 'Mirqam Pager plans'}</Link>
+        </section>
+      </PublicShell>
+    )
+  }
   if (pricingOnly) {
     return (
       <PublicShell>
@@ -84,7 +102,7 @@ export default function Landing({ pricingOnly = false }) {
             <h1 className="mt-6 text-[clamp(36px,4.6vw,62px)] font-bold leading-[1.35] tracking-[-1.5px]">
               {t('landing.title')} <span className="text-accent">{t('landing.titleAccent')}</span>
             </h1>
-            <p className="mt-4 max-w-[510px] text-[17px] leading-relaxed text-muted">{t('landing.subtitle')}</p>
+            <p className="mt-4 max-w-[510px] text-[17px] leading-relaxed text-muted">{ar ? 'خلّ عميلك يرجع عشان يكمل نقاطه أو أختامه. بطاقته في محفظة جواله، ورصيده يتحدث من الكاشير بعد الشراء.' : t('landing.subtitle')}</p>
             <div className="mt-6 flex flex-wrap gap-3 mq-primary-actions">
               <Link
                 to="/register"
@@ -96,6 +114,7 @@ export default function Landing({ pricingOnly = false }) {
                 {t('auth.login')}
               </Link>
             </div>
+            <Link to="/pricing/loyalty" className="mt-3 inline-flex min-h-11 items-center font-bold text-accent">{ar ? 'تسعير مرقام ولاء' : 'Loyalty pricing'}</Link>
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <a
                 href="https://apps.apple.com/sa/app/id6821140365"
@@ -205,7 +224,7 @@ html[lang="en"] body .mirqam-wa-wrap>.mirqam-wa::after{content:'Chat with Mirqam
         <div className="mq-card p-7">
           <h2 id="pager-title" className="text-2xl font-bold">{t('pager.title')}</h2>
           <p className="mt-2 text-muted">{t('pager.subtitle')}</p>
-          <Link to="/pricing" className="mt-4 inline-flex min-h-12 items-center rounded-xl border border-line px-5 font-bold text-accent">{t('landing.viewPricing')}</Link>
+          <Link to="/pricing/pager" className="mt-4 inline-flex min-h-12 items-center rounded-xl border border-line px-5 font-bold text-accent">{ar ? 'باقات البيجر وأسعاره' : 'Pager plans and prices'}</Link>
         </div>
       </section>
 
