@@ -1,6 +1,6 @@
 import { Logo } from '@mirqam/ui'
 import { MqCheck, MqCoins, MqGift, MqPass, MqScan, MqShieldCheck, Pattern } from '@mirqam/ui'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CycleSwitch, PagerFinePrint, PagerPlanCards } from '../components/PagerPlans.jsx'
 import PassPreview from '../components/PassPreview.jsx'
@@ -8,6 +8,12 @@ import PublicShell from '../components/PublicShell.jsx'
 import { useI18n } from '../i18n/index.jsx'
 
 export default function Landing({ pricingOnly = false }) {
+  useEffect(() => {
+    if (pricingOnly || document.querySelector('script[src="/mirqam-public-motion.js"]')) return;
+    const script = document.createElement('script');
+    script.src = '/mirqam-public-motion.js';
+    document.head.append(script);
+  }, [pricingOnly]);
   const { t, locale } = useI18n()
   const ar = locale === 'ar'
   const [cycle, setCycle] = useState('monthly')
@@ -62,6 +68,7 @@ export default function Landing({ pricingOnly = false }) {
 }
 
 .mq-device-hero{display:grid;place-items:center;padding:18px 12px 28px;margin:0;min-width:0;perspective:1000px;background:radial-gradient(ellipse at center,#1c9ea630,transparent 70%)}
+.mq-beveled-device{display:block;width:min(100%,420px);height:auto;aspect-ratio:1;background:transparent}
 .mq-device-frame{display:block;position:relative;width:min(218px,82%);padding:8px;background:linear-gradient(145deg,#73909a,#233843 21%,#111e30 64%);border:1px solid #69868e;border-radius:32px;box-shadow:3px 5px #52707d,6px 9px #233745,12px 24px 35px #10283645;transform:rotateY(-13deg) rotateX(6deg) rotateZ(3deg)}
 .mq-device-frame img{display:block;width:100%;height:auto;border-radius:24px;background:#eaf2f3}
 .mq-device-frame::after{content:'';position:absolute;top:4px;left:50%;width:3px;height:3px;border-radius:50%;background:#819bab}
@@ -122,7 +129,7 @@ export default function Landing({ pricingOnly = false }) {
               ))}
             </ul>
           </div>
-          <figure className="mq-device-hero"><span className="mq-device-frame"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d6/7d/0b/d67d0b97-e140-544f-ca06-32ebfa3b04cd/1-dashboard.png/460x1022bb.webp" alt={t('landing.deviceAlt')} width={460} height={1022} decoding="async" fetchPriority="high" referrerPolicy="no-referrer" /></span></figure>
+          <figure className="mq-device-hero"><video data-mirqam-landing="" data-mirqam-motion="" className="mq-beveled-device" width={1080} height={1080} muted playsInline preload="none" poster="/beveled-loyalty.webp" aria-label={t('landing.deviceAlt')}><source src="/beveled-loyalty.mov" type={'video/quicktime; codecs="hvc1"'} /><source src="/beveled-loyalty.webm" type="video/webm" /></video></figure>
         </div>
       </section>
 
