@@ -102,6 +102,17 @@ const base = {
   landing: {
     viewPricing: 'View plans and pricing',
     pricingTitle: 'Mirqam Pager plans',
+    loyaltyPricingKicker: 'Mirqam Loyalty',
+    loyaltyPricingTitle: 'Mirqam Loyalty plans & quotes',
+    loyaltyPricingBody:
+      'Mirqam Loyalty plans are tailored to your business and branch count for Apple Wallet and Google Wallet points, stamp and gift cards. Create an account to start free or request a quote from our sales team.',
+    loyaltyPricingBullets: {
+      wallet: 'Branded Apple Wallet and Google Wallet points, stamp and gift cards',
+      branches: 'Flexible quoting tailored to your store and branches',
+      pagerDiscount: 'Discounted Mirqam Pager add-on pricing (SAR 15 Basic / SAR 25 Plus per branch/month + VAT)',
+    },
+    loyaltyPricingContact: 'Request quote on WhatsApp',
+    loyaltyPricingPagerLink: 'View Mirqam Pager plans',
     backToFeatures: '← Back to Mirqam Loyalty features',
     deviceAlt: 'Loyalty programmes in the Mirqam Points iPhone app',
     previewTitle: 'Preview a stamp card in the wallet',

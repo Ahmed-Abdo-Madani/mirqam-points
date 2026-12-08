@@ -1,5 +1,4 @@
-import { Logo } from '@mirqam/ui'
-import { MqCheck, MqCoins, MqGift, MqPass, MqScan, MqShieldCheck, Pattern } from '@mirqam/ui'
+import { Logo, MqCheck, MqCoins, MqGift, MqPass, MqScan, MqShieldCheck, Pattern } from '@mirqam/ui'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CycleSwitch, PagerFinePrint, PagerPlanCards } from '../components/PagerPlans.jsx'
@@ -7,13 +6,13 @@ import PassPreview from '../components/PassPreview.jsx'
 import PublicShell from '../components/PublicShell.jsx'
 import { useI18n } from '../i18n/index.jsx'
 
-export default function Landing({ pricingOnly = false }) {
+export default function Landing({ pricingOnly = false, pricingLoyalty = false }) {
   useEffect(() => {
-    if (pricingOnly || document.querySelector('script[src="/mirqam-public-motion.js"]')) return;
-    const script = document.createElement('script');
-    script.src = '/mirqam-public-motion.js';
-    document.head.append(script);
-  }, [pricingOnly]);
+    if (pricingOnly || pricingLoyalty || document.querySelector('script[src="/mirqam-public-motion.js"]')) return
+    const script = document.createElement('script')
+    script.src = '/mirqam-public-motion.js'
+    document.head.append(script)
+  }, [pricingOnly, pricingLoyalty])
   const { t, locale } = useI18n()
   const ar = locale === 'ar'
   const [cycle, setCycle] = useState('monthly')
@@ -24,20 +23,55 @@ export default function Landing({ pricingOnly = false }) {
     { icon: MqGift, key: 'giftCards' },
     { icon: MqShieldCheck, key: 'trust' },
   ]
-  if (pricingOnly === 'loyalty') {
+  if (pricingLoyalty || pricingOnly === 'loyalty') {
     return (
       <PublicShell>
+        <div className="mx-auto max-w-[1040px] px-6 pt-6">
+          <Link to="/" className="font-bold text-accent">
+            {t('landing.backToFeatures')}
+          </Link>
+        </div>
         <section className="mx-auto max-w-[1040px] px-6 py-12" aria-labelledby="loyalty-pricing-title">
-          <Link to="/" className="font-bold text-accent">{ar ? 'العودة إلى مرقام ولاء' : 'Back to Mirqam Loyalty'}</Link>
-          <div className="mq-card mt-6 p-6 sm:p-9">
-            <h1 id="loyalty-pricing-title" className="text-[clamp(28px,4vw,44px)] font-bold">{ar ? 'تسعير مرقام ولاء' : 'Mirqam Loyalty pricing'}</h1>
-            <p className="mt-3 max-w-2xl leading-loose text-muted">{ar ? 'تواصل معنا لعرض سعر لبرنامج ولاء متجرك. قل لنا كم فرع عندك وكيف تبي تكافئ عملاءك، ونوضح لك الخيارات المتاحة.' : 'Request a quote for your loyalty programme. Tell us how many locations you operate and how you want to reward your customers, and we will walk you through the available options.'}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href="https://mirqam.sa/demo?product=loyalty" className="inline-flex min-h-12 items-center rounded-xl bg-primary px-5 font-bold text-on-primary">{ar ? 'اطلب عرض سعر' : 'Request a quote'}</a>
-              <Link to="/register" className="inline-flex min-h-12 items-center rounded-xl border border-line px-5 font-bold text-accent">{t('auth.startFree')}</Link>
+          <div className="mq-card p-8 sm:p-10">
+            <p className="text-xs font-bold text-accent">{t('landing.loyaltyPricingKicker')}</p>
+            <h1 id="loyalty-pricing-title" className="mt-3 text-[clamp(28px,3.2vw,42px)] font-bold leading-snug tracking-[-0.8px]">
+              {t('landing.loyaltyPricingTitle')}
+            </h1>
+            <p className="mt-4 max-w-2xl text-sm leading-loose text-muted">{t('landing.loyaltyPricingBody')}</p>
+            <ul className="mt-6 grid gap-3 text-sm">
+              {['wallet', 'branches', 'pagerDiscount'].map((k) => (
+                <li key={k} className="flex items-start gap-2.5">
+                  <MqCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                  <span>{t(`landing.loyaltyPricingBullets.${k}`)}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="https://mirqam.sa/demo?product=loyalty"
+                className="inline-flex min-h-12 items-center rounded-[15px] bg-primary px-6 font-bold text-on-primary hover:bg-primary-hover"
+              >
+                {ar ? 'اطلب عرض سعر' : 'Request a quote'}
+              </a>
+              <Link to="/register" className="inline-flex min-h-12 items-center rounded-[15px] border border-line bg-surface px-6 font-bold hover:bg-soft">
+                {t('auth.startFree')}
+              </Link>
+              <a
+                href="https://wa.me/966552090433"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center rounded-[15px] border border-line bg-surface px-6 font-bold hover:bg-soft"
+              >
+                {t('landing.loyaltyPricingContact')}
+              </a>
+              <Link
+                to="/pricing"
+                className="inline-flex min-h-12 items-center rounded-[15px] border border-line bg-surface px-6 font-bold text-accent hover:bg-soft"
+              >
+                {t('landing.loyaltyPricingPagerLink')}
+              </Link>
             </div>
           </div>
-          <Link to="/pricing/pager" className="mt-6 inline-flex min-h-12 items-center font-bold text-accent">{ar ? 'باقات مرقام بيجر' : 'Mirqam Pager plans'}</Link>
         </section>
       </PublicShell>
     )
@@ -46,32 +80,34 @@ export default function Landing({ pricingOnly = false }) {
     return (
       <PublicShell>
         <div className="mx-auto max-w-[1040px] px-6 pt-6">
-          <Link to="/" className="font-bold text-accent">{t('landing.backToFeatures')}</Link>
+          <Link to="/" className="font-bold text-accent">
+            {t('landing.backToFeatures')}
+          </Link>
         </div>
-      <section id="pager" className="mx-auto max-w-[1040px] scroll-mt-20 px-6 py-12" aria-labelledby="pager-title">
-        <div className="mx-auto mb-8 max-w-2xl text-center">
-          <p className="text-xs font-bold text-accent">{t('pager.kicker')}</p>
-          <h1 id="pager-title" className="mt-3 text-[clamp(28px,3.2vw,42px)] font-bold leading-snug tracking-[-0.8px]">
-            {t('landing.pricingTitle')}
-          </h1>
-          <p className="mt-3 text-sm leading-loose text-muted">{t('pager.subtitle')}</p>
-          <div className="mt-6">
-            <CycleSwitch cycle={cycle} onChange={setCycle} />
+        <section id="pager" className="mx-auto max-w-[1040px] scroll-mt-20 px-6 py-12" aria-labelledby="pager-title">
+          <div className="mx-auto mb-8 max-w-2xl text-center">
+            <p className="text-xs font-bold text-accent">{t('pager.kicker')}</p>
+            <h1 id="pager-title" className="mt-3 text-[clamp(28px,3.2vw,42px)] font-bold leading-snug tracking-[-0.8px]">
+              {t('landing.pricingTitle')}
+            </h1>
+            <p className="mt-3 text-sm leading-loose text-muted">{t('pager.subtitle')}</p>
+            <div className="mt-6">
+              <CycleSwitch cycle={cycle} onChange={setCycle} />
+            </div>
           </div>
-        </div>
-        <PagerPlanCards
-          cycle={cycle}
-          action={() => (
-            <Link
-              to="/register?next=/app/billing"
-              className="inline-flex min-h-12 w-full items-center justify-center rounded-[15px] bg-primary px-6 font-bold text-on-primary hover:bg-primary-hover"
-            >
-              {t('pager.cta')}
-            </Link>
-          )}
-        />
-        <PagerFinePrint />
-      </section>
+          <PagerPlanCards
+            cycle={cycle}
+            action={() => (
+              <Link
+                to="/register?next=/app/billing"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-[15px] bg-primary px-6 font-bold text-on-primary hover:bg-primary-hover"
+              >
+                {t('pager.cta')}
+              </Link>
+            )}
+          />
+          <PagerFinePrint />
+        </section>
       </PublicShell>
     )
   }
@@ -102,7 +138,9 @@ export default function Landing({ pricingOnly = false }) {
             <h1 className="mt-6 text-[clamp(36px,4.6vw,62px)] font-bold leading-[1.35] tracking-[-1.5px]">
               {t('landing.title')} <span className="text-accent">{t('landing.titleAccent')}</span>
             </h1>
-            <p className="mt-4 max-w-[510px] text-[17px] leading-relaxed text-muted">{ar ? 'خلّ عميلك يرجع عشان يكمل نقاطه أو أختامه. بطاقته في محفظة جواله، ورصيده يتحدث من الكاشير بعد الشراء.' : t('landing.subtitle')}</p>
+            <p className="mt-4 max-w-[510px] text-[17px] leading-relaxed text-muted">
+              {ar ? 'خلّ عميلك يرجع عشان يكمل نقاطه أو أختامه. بطاقته في محفظة جواله، ورصيده يتحدث من الكاشير بعد الشراء.' : t('landing.subtitle')}
+            </p>
             <div className="mt-6 flex flex-wrap gap-3 mq-primary-actions">
               <Link
                 to="/register"
@@ -114,7 +152,9 @@ export default function Landing({ pricingOnly = false }) {
                 {t('auth.login')}
               </Link>
             </div>
-            <Link to="/pricing/loyalty" className="mt-3 inline-flex min-h-11 items-center font-bold text-accent">{ar ? 'تسعير مرقام ولاء' : 'Loyalty pricing'}</Link>
+            <Link to="/pricing/loyalty" className="mt-3 inline-flex min-h-11 items-center font-bold text-accent">
+              {ar ? 'تسعير مرقام ولاء' : 'Loyalty pricing'}
+            </Link>
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <a
                 href="https://apps.apple.com/sa/app/id6821140365"
@@ -148,7 +188,23 @@ export default function Landing({ pricingOnly = false }) {
               ))}
             </ul>
           </div>
-          <figure className="mq-device-hero"><video data-mirqam-landing="" data-mirqam-motion="" className="mq-beveled-device" width={1080} height={1080} muted playsInline preload="none" poster="/beveled-loyalty.webp" aria-label={t('landing.deviceAlt')}><source src="/beveled-loyalty.mov" type={'video/quicktime; codecs="hvc1"'} /><source src="/beveled-loyalty.webm" type="video/webm" /></video></figure>
+          <figure className="mq-device-hero">
+            <video
+              data-mirqam-landing=""
+              data-mirqam-motion=""
+              className="mq-beveled-device"
+              width={1080}
+              height={1080}
+              muted
+              playsInline
+              preload="none"
+              poster="/beveled-loyalty.webp"
+              aria-label={t('landing.deviceAlt')}
+            >
+              <source src="/beveled-loyalty.mov" type={'video/quicktime; codecs="hvc1"'} />
+              <source src="/beveled-loyalty.webm" type="video/webm" />
+            </video>
+          </figure>
         </div>
       </section>
 
@@ -170,7 +226,9 @@ html[lang="en"] body .mirqam-wa-wrap>.mirqam-wa::after{content:'Chat with Mirqam
 @keyframes mq-wa-dot{0%{box-shadow:0 0 0 0 #25d36699}75%,100%{box-shadow:0 0 0 9px #25d36600}}
 @media(prefers-reduced-motion:reduce){body .mirqam-wa-wrap>.mirqam-wa::before{animation:none}}
 `}</style>
-      <div className="mq-site-intro" aria-hidden="true"><Logo className="mq-site-intro-mark" alt=""/></div>
+      <div className="mq-site-intro" aria-hidden="true">
+        <Logo className="mq-site-intro-mark" alt="" />
+      </div>
       <section className="mx-auto max-w-[1240px] px-6 py-12" aria-labelledby="features-title">
         <div className="mx-auto mb-10 max-w-2xl text-center">
           <p className="text-xs font-bold text-accent">{t('landing.featuresKicker')}</p>
@@ -190,41 +248,44 @@ html[lang="en"] body .mirqam-wa-wrap>.mirqam-wa::after{content:'Chat with Mirqam
           ))}
         </div>
       </section>
-
       <section className="mx-auto max-w-[900px] overflow-hidden px-6 py-10" aria-label={t('landing.previewTitle')}>
-          <div className="relative flex justify-center">
-            <div className="pointer-events-none absolute -inset-10 text-brand-500" aria-hidden="true">
-              <Pattern variant="diamonds" opacity={0.09} />
-            </div>
-            <div className="relative grid w-full max-w-[380px] gap-5">
-              <PassPreview
-                className="mp-float"
-                merchant={t('landing.demoMerchant')}
-                programName={t('landing.demoProgram')}
-                type="stamps"
-                balance={7}
-                stampsRequired={10}
-                memberName={t('landing.demoMember')}
-                labels={{ balance: t('pass.stamps'), member: t('pass.member') }}
-              />
-              <div className="mq-card ms-auto flex w-fit items-center gap-3 px-4 py-3 text-sm font-semibold">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-tint text-accent">
-                  <MqCoins className="h-5 w-5" />
-                </span>
-                <span>
-                  {t('landing.toastTitle')}
-                  <small className="block text-xs font-normal text-muted">{t('landing.toastBody')}</small>
-                </span>
-              </div>
+        <div className="relative flex justify-center">
+          <div className="pointer-events-none absolute -inset-10 text-brand-500" aria-hidden="true">
+            <Pattern variant="diamonds" opacity={0.09} />
+          </div>
+          <div className="relative grid w-full max-w-[380px] gap-5">
+            <PassPreview
+              className="mp-float"
+              merchant={t('landing.demoMerchant')}
+              programName={t('landing.demoProgram')}
+              type="stamps"
+              balance={7}
+              stampsRequired={10}
+              memberName={t('landing.demoMember')}
+              labels={{ balance: t('pass.stamps'), member: t('pass.member') }}
+            />
+            <div className="mq-card ms-auto flex w-fit items-center gap-3 px-4 py-3 text-sm font-semibold">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-tint text-accent">
+                <MqCoins className="h-5 w-5" />
+              </span>
+              <span>
+                {t('landing.toastTitle')}
+                <small className="block text-xs font-normal text-muted">{t('landing.toastBody')}</small>
+              </span>
             </div>
           </div>
+        </div>
       </section>
 
       <section id="pager" className="mx-auto max-w-[1040px] scroll-mt-20 px-6 py-12" aria-labelledby="pager-title">
         <div className="mq-card p-7">
-          <h2 id="pager-title" className="text-2xl font-bold">{t('pager.title')}</h2>
+          <h2 id="pager-title" className="text-2xl font-bold">
+            {t('pager.title')}
+          </h2>
           <p className="mt-2 text-muted">{t('pager.subtitle')}</p>
-          <Link to="/pricing/pager" className="mt-4 inline-flex min-h-12 items-center rounded-xl border border-line px-5 font-bold text-accent">{ar ? 'باقات البيجر وأسعاره' : 'Pager plans and prices'}</Link>
+          <Link to="/pricing" className="mt-4 inline-flex min-h-12 items-center rounded-xl border border-line px-5 font-bold text-accent">
+            {ar ? 'باقات البيجر وأسعاره' : 'Pager plans and prices'}
+          </Link>
         </div>
       </section>
 
