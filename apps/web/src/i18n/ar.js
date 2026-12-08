@@ -102,6 +102,17 @@ const base = {
   landing: {
     viewPricing: 'عرض الباقات والأسعار',
     pricingTitle: 'باقات مرقام بيجر',
+    loyaltyPricingKicker: 'مرقام ولاء',
+    loyaltyPricingTitle: 'باقات وعروض مرقام ولاء',
+    loyaltyPricingBody:
+      'تُعد باقات مرقام ولاء حسب نشاطك وعدد فروعك لإنشاء بطاقات النقاط والأختام والهدايا في Apple Wallet وGoogle Wallet. يمكنك إنشاء حساب والبدء مجاناً أو طلب عرض سعر عبر فريق المبيعات.',
+    loyaltyPricingBullets: {
+      wallet: 'بطاقات نقاط وأختام وهدايا في محفظة الجوال بشعار متجرك',
+      branches: 'تسعير مرن حسب النشاط وعدد الفروع',
+      pagerDiscount: 'سعر مخفّض لباقات مرقام بيجر (15 ر.س للأساسية و25 ر.س لبلس شهرياً لكل فرع + الضريبة)',
+    },
+    loyaltyPricingContact: 'طلب عرض عبر واتساب',
+    loyaltyPricingPagerLink: 'استعرض باقات مرقام بيجر',
     backToFeatures: '← العودة إلى مزايا مرقام ولاء',
     deviceAlt: 'برامج الولاء في تطبيق مرقام نقاط على الآيفون',
     previewTitle: 'معاينة بطاقة الأختام في المحفظة',
