@@ -68,6 +68,8 @@ const base = {
     save: 'حفظ',
     edit: 'تعديل',
     loading: 'جارٍ التحميل…',
+    loadFailed: 'تعذّر تحميل هذه الصفحة',
+    retry: 'حاول مرة أخرى',
     next: 'التالي',
     previous: 'السابق',
     pagination: 'التنقل بين الصفحات',

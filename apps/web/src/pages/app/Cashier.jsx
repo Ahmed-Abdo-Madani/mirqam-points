@@ -6,6 +6,7 @@ import { Avatar, Button, Card, Field, Input, MqArrowLeft, MqArrowRight, MqCheckC
 import { computeEarn, normalizePhone, parseMoneyToMinor } from '@mirqam-points/shared'
 import { useEffect, useState } from 'react'
 import { PageHeader } from '../../components/AppShell.jsx'
+import LoadError from '../../components/LoadError.jsx'
 import { activeRewards, isolate, RewardPicker, rewardDetail, Stepper } from '../../components/Rewards.jsx'
 import { useErrorText, useI18n } from '../../i18n/index.jsx'
 import { api, useApi, useIdempotencyKey } from '../../lib/api.js'
@@ -533,7 +534,8 @@ export default function Cashier() {
   const { t, locale, dir } = useI18n()
   const programs = useApi('/programs')
   const [step, setStep] = useState({ name: 'lookup' })
-  const member = useApi(step.memberId ? `/members/${step.memberId}?v=${step.v ?? 0}` : null)
+  // `fresh`: never the cached copy — a cashier must act on the current balance.
+  const member = useApi(step.memberId ? `/members/${step.memberId}?v=${step.v ?? 0}` : null, { fresh: true })
 
   const reset = () => setStep({ name: 'lookup' })
 
@@ -584,6 +586,16 @@ export default function Cashier() {
               onDone={(result) => setStep({ name: 'done', memberId: step.memberId, result })}
             />
           </>
+        ) : member.error || (programs.error && !programs.data) ? (
+          <Card>
+            <LoadError
+              error={member.error || programs.error}
+              onRetry={() => {
+                if (member.error) member.reload()
+                if (programs.error) programs.reload()
+              }}
+            />
+          </Card>
         ) : (
           <p className="py-10 text-center text-sm text-muted">{t('common.loading')}</p>
         )}

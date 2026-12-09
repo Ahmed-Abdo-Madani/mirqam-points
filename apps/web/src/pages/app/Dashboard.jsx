@@ -2,6 +2,7 @@ import { Card, EmptyState, MqCheckCircle, MqCoins, MqLedger, MqReward, MqScan, M
 import { Link } from 'react-router-dom'
 import { useNavItems } from '../../components/AppShell.jsx'
 import EntriesTable from '../../components/EntriesTable.jsx'
+import LoadError from '../../components/LoadError.jsx'
 import { useI18n } from '../../i18n/index.jsx'
 import { useApi } from '../../lib/api.js'
 import { num } from '../../lib/format.js'
@@ -94,6 +95,10 @@ export default function Dashboard() {
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {summary.loading && !summary.data ? (
           <Skeleton rows={1} className="sm:col-span-2 xl:col-span-4" />
+        ) : summary.error && !summary.data ? (
+          <div className="mq-card sm:col-span-2 xl:col-span-4">
+            <LoadError error={summary.error} onRetry={summary.reload} />
+          </div>
         ) : (
           summary.data && (
             <>
@@ -134,6 +139,8 @@ export default function Dashboard() {
       >
         {recent.loading && !recent.data ? (
           <Skeleton className="px-6" />
+        ) : recent.error && !recent.data ? (
+          <LoadError error={recent.error} onRetry={recent.reload} />
         ) : recent.data?.items.length ? (
           <EntriesTable items={recent.data.items} compact />
         ) : (
