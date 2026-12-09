@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { api, NATIVE, sessionToken, UNAUTHENTICATED_EVENT } from './api.js'
+import { clearCache, setCacheScope } from './api-cache.js'
 
 const SessionCtx = createContext(null)
 
@@ -10,8 +11,16 @@ const CAN = {
   owner: ['owner'], // staff management
 }
 
+/** Cached GETs belong to one workspace, user and role; signing out or switching account clears them. */
+export const cacheScopeOf = (me) => (me ? [me.tenant?.id, me.user?.id, me.role].join(':') : '')
+
 export function SessionProvider({ children }) {
-  const [state, setState] = useState({ status: 'loading', me: null })
+  const [state, setSessionState] = useState({ status: 'loading', me: null })
+  // Scope the GET cache before children render with the new session.
+  const setState = useCallback((next) => {
+    setCacheScope(cacheScopeOf(next.me))
+    setSessionState(next)
+  }, [])
 
   const refresh = useCallback(async () => {
     if (NATIVE && !sessionToken.get()) return setState({ status: 'anon', me: null })
@@ -20,7 +29,7 @@ export function SessionProvider({ children }) {
     } catch {
       setState({ status: 'anon', me: null })
     }
-  }, [])
+  }, [setState])
 
   useEffect(() => {
     refresh()
@@ -30,7 +39,7 @@ export function SessionProvider({ children }) {
     }
     window.addEventListener(UNAUTHENTICATED_EVENT, onExpired)
     return () => window.removeEventListener(UNAUTHENTICATED_EVENT, onExpired)
-  }, [refresh])
+  }, [refresh, setState])
 
   const value = {
     ...state,
@@ -44,6 +53,7 @@ export function SessionProvider({ children }) {
     async logout() {
       await api('/auth/logout', { method: 'POST' }).catch(() => {})
       sessionToken.clear()
+      clearCache()
       setState({ status: 'anon', me: null })
     },
     /** After account deletion: the session no longer exists server-side. */

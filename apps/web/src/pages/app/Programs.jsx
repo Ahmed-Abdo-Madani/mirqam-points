@@ -2,6 +2,7 @@ import { Badge, Button, Card, EmptyState, Field, Input, Modal, MqCoins, MqGift, 
 import { computeEarn, DEFAULT_CONFIG, formatMinor, normalizeDesign, parseMoneyToMinor, validateProgramConfig } from '@mirqam-points/shared'
 import { useEffect, useState } from 'react'
 import { PageHeader } from '../../components/AppShell.jsx'
+import LoadError from '../../components/LoadError.jsx'
 import Qr from '../../components/Qr.jsx'
 import { activeRewards, RewardsModal } from '../../components/Rewards.jsx'
 import { useErrorText, useI18n } from '../../i18n/index.jsx'
@@ -228,7 +229,7 @@ export default function Programs() {
   const errorText = useErrorText()
   const toast = useToast()
   const { can } = useSession()
-  const { data, loading, reload } = useApi('/programs')
+  const { data, loading, error, reload } = useApi('/programs')
   const [modal, setModal] = useState(null) // { program?: object }
   const [poster, setPoster] = useState(null)
   const [rewardsOf, setRewardsOf] = useState(null)
@@ -260,6 +261,10 @@ export default function Programs() {
       />
       {loading && !data ? (
         <Skeleton rows={2} />
+      ) : error && !data ? (
+        <Card>
+          <LoadError error={error} onRetry={reload} />
+        </Card>
       ) : !data?.items.length ? (
         <Card>
           <EmptyState

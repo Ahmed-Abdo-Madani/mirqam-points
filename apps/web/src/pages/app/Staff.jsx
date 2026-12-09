@@ -1,6 +1,7 @@
 import { Avatar, Button, Card, Field, Input, Modal, MqPlus, MqTrash, Select, Skeleton, useToast } from '@mirqam/ui'
 import { useState } from 'react'
 import { PageHeader, RoleBadge } from '../../components/AppShell.jsx'
+import LoadError from '../../components/LoadError.jsx'
 import { useErrorText, useI18n } from '../../i18n/index.jsx'
 import { api, useApi } from '../../lib/api.js'
 import { day } from '../../lib/format.js'
@@ -78,7 +79,7 @@ export default function Staff() {
   const errorText = useErrorText()
   const toast = useToast()
   const { me, can } = useSession()
-  const { data, loading, reload } = useApi('/staff')
+  const { data, loading, error, reload } = useApi('/staff')
   const [adding, setAdding] = useState(false)
   const isOwner = can('owner')
 
@@ -119,6 +120,8 @@ export default function Staff() {
       <Card bodyClass="">
         {loading && !data ? (
           <Skeleton className="px-6" />
+        ) : error && !data ? (
+          <LoadError error={error} onRetry={reload} />
         ) : (
           <ul className="divide-y divide-line">
             {data?.items.map((s) => (

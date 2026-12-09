@@ -3,6 +3,7 @@ import { normalizePhone } from '@mirqam-points/shared'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { PageHeader } from '../../components/AppShell.jsx'
+import LoadError from '../../components/LoadError.jsx'
 import Pagination from '../../components/Pagination.jsx'
 import { useErrorText, useI18n } from '../../i18n/index.jsx'
 import { api, useApi } from '../../lib/api.js'
@@ -85,7 +86,7 @@ export default function Members() {
 
   const params = new URLSearchParams({ limit: String(PAGE), offset: String(offset) })
   if (query) params.set('q', query)
-  const { data, loading } = useApi(`/members?${params}`)
+  const { data, loading, error, reload } = useApi(`/members?${params}`)
 
   return (
     <>
@@ -111,6 +112,8 @@ export default function Members() {
         </div>
         {loading && !data ? (
           <Skeleton className="px-6" rows={2} />
+        ) : error && !data ? (
+          <LoadError error={error} onRetry={reload} />
         ) : !data?.items.length ? (
           <EmptyState icon={MqUsers} title={t(query ? 'members.noResults' : 'members.emptyTitle')} desc={query ? undefined : t('members.emptyBody')} />
         ) : (

@@ -2,6 +2,7 @@ import { Card, EmptyState, MqLedger, Select, Skeleton } from '@mirqam/ui'
 import { useState } from 'react'
 import { PageHeader } from '../../components/AppShell.jsx'
 import EntriesTable from '../../components/EntriesTable.jsx'
+import LoadError from '../../components/LoadError.jsx'
 import Pagination from '../../components/Pagination.jsx'
 import { useI18n } from '../../i18n/index.jsx'
 import { useApi } from '../../lib/api.js'
@@ -18,7 +19,7 @@ export default function Activity() {
   const params = new URLSearchParams({ limit: String(PAGE), offset: String(offset) })
   if (kind) params.set('kind', kind)
   if (programId) params.set('programId', programId)
-  const { data, loading } = useApi(`/ledger/entries?${params}`)
+  const { data, loading, error, reload } = useApi(`/ledger/entries?${params}`)
   const filter = (setter) => (e) => {
     setter(e.target.value)
     setOffset(0)
@@ -54,6 +55,8 @@ export default function Activity() {
         </div>
         {loading && !data ? (
           <Skeleton className="px-6" rows={2} />
+        ) : error && !data ? (
+          <LoadError error={error} onRetry={reload} />
         ) : data?.items.length ? (
           <>
             <EntriesTable items={data.items} />

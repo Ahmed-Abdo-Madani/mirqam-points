@@ -68,6 +68,8 @@ const base = {
     save: 'Save',
     edit: 'Edit',
     loading: 'Loading…',
+    loadFailed: 'Could not load this page',
+    retry: 'Try again',
     next: 'Next',
     previous: 'Previous',
     pagination: 'Pagination',
