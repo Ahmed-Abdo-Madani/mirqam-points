@@ -29,12 +29,10 @@ services:
     healthCheckPath: /api/health
     # Matches the dashboard: deploys of this service are manual during the move.
     autoDeployTrigger: off
-    # loyalty.mirqam.sa (DNS: CNAME loyalty -> mirqam-points.onrender.com) is
-    # the live site; points.mirqam.sa was the original plan and has no DNS.
-    # Both move to mirqam-points-fra in phase 2 of the runbook.
-    domains:
-      - points.mirqam.sa
-      - loyalty.mirqam.sa
+    # Forwarder since the 2026-12-13 cutover (FORWARD_TO -> mirqam-points-fra).
+    # No custom domain: loyalty.mirqam.sa and points.mirqam.sa moved to
+    # mirqam-points-fra. Installed store builds still call this hostname for
+    # live updates, so it keeps running until they are replaced.
     envVars:
       - key: NODE_ENV
         value: production
@@ -58,10 +56,10 @@ services:
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     autoDeployTrigger: off
-    # No custom domain yet: a domain can be attached to ONE service only and
-    # loyalty.mirqam.sa is still on mirqam-points. Phase 2 of the runbook moves
-    # it here (dashboard + this file) after the CNAME points at
-    # mirqam-points-fra.onrender.com.
+    # DNS: loyalty and points CNAME -> mirqam-points-fra.onrender.com.
+    domains:
+      - loyalty.mirqam.sa
+      - points.mirqam.sa
     envVars:
       - key: NODE_ENV
         value: production
