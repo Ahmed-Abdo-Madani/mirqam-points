@@ -58,5 +58,6 @@ Unit tests → HTTP battery on a throwaway server → web build. Exit 0 required
 Postgres `mirqam-points-db` (Oregon) on `loyalty.mirqam.sa`, plus their
 Frankfurt successors `mirqam-points-fra` / `mirqam-points-db-fra`. The move
 (standby → data copy → write freeze → forwarder → DNS) is in
-[RUNBOOK.md](./RUNBOOK.md). DNS until phase 4 of that runbook:
-`loyalty CNAME mirqam-points.onrender.com`.
+[RUNBOOK.md](./RUNBOOK.md); the cutover ran on 2026-12-13 and Oregon now
+forwards to Frankfurt. DNS: `loyalty CNAME mirqam-points-fra.onrender.com`
+(and `points` likewise).
