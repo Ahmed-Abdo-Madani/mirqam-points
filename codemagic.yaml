@@ -40,8 +40,8 @@ workflows:
           LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID")
           NEXT=$(python3 -c 'import re,sys;v=sys.argv[1].strip();assert re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}",v);print(int(v.split(".")[0])+1)' "$LATEST")
           test "$NEXT" -le 9999
-          xcode-project build-ipa --project apps/mobile/ios/App/App.xcodeproj --scheme App --config Release --archive-xcargs "COMPILER_INDEX_STORE_ENABLE=NO CURRENT_PROJECT_VERSION=$NEXT MARKETING_VERSION=1.1.0 DEVELOPMENT_TEAM=L8MHB4V9AW"
-          python3 -c 'import glob,zipfile,plistlib,sys;files=glob.glob("build/ios/ipa/*.ipa");assert len(files)==1;z=zipfile.ZipFile(files[0]);paths=[n for n in z.namelist() if n.startswith("Payload/") and n.endswith(".app/Info.plist") and n.count("/")==2];assert len(paths)==1;info=plistlib.loads(z.read(paths[0]));assert info["CFBundleIdentifier"]=="sa.mirqam.points";assert info["CFBundleShortVersionString"]=="1.1.0";assert info["CFBundleVersion"]==sys.argv[1];print("Points signed IPA identity and version verified")' "$NEXT"
+          xcode-project build-ipa --project apps/mobile/ios/App/App.xcodeproj --scheme App --config Release --archive-xcargs "COMPILER_INDEX_STORE_ENABLE=NO CURRENT_PROJECT_VERSION=$NEXT MARKETING_VERSION=1.1.1 DEVELOPMENT_TEAM=L8MHB4V9AW"
+          python3 -c 'import glob,zipfile,plistlib,sys;files=glob.glob("build/ios/ipa/*.ipa");assert len(files)==1;z=zipfile.ZipFile(files[0]);paths=[n for n in z.namelist() if n.startswith("Payload/") and n.endswith(".app/Info.plist") and n.count("/")==2];assert len(paths)==1;info=plistlib.loads(z.read(paths[0]));assert info["CFBundleIdentifier"]=="sa.mirqam.points";assert info["CFBundleShortVersionString"]=="1.1.1";assert info["CFBundleVersion"]==sys.argv[1];print("Points signed IPA identity and version verified")' "$NEXT"
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
