@@ -46,15 +46,15 @@ export function CycleSwitch({ cycle, onChange }) {
 export function PagerPlanCards({ cycle, prices, withLoyalty = false, action, highlight }) {
   const { t, locale } = useI18n()
   return (
-    <div className="grid gap-5 md:grid-cols-2">
+    <div className="plans grid gap-5 md:grid-cols-2">
       {PAGER_TIERS.map((tier) => {
         const plan = PAGER_PLANS[tier]
         const amount = (prices?.[tier] ?? plan.prices)[cycle]
         return (
-          <article key={tier} className={`mq-card flex flex-col p-7 ${highlight === tier ? 'ring-2 ring-accent' : ''}`}>
+          <article key={tier} className={`plan mq-card flex flex-col p-7 ${highlight === tier ? 'ring-2 ring-accent' : ''}`}>
             <h3 className="text-lg font-bold">{t(`pager.tiers.${tier}`)}</h3>
             <p className="mt-4 flex flex-wrap items-baseline gap-x-2">
-              <span className="tnum text-[34px] font-bold leading-none">{price(amount, locale)}</span>
+              <span className="plan-price tnum text-[34px] font-bold leading-none">{price(amount, locale)}</span>
               <span className="text-sm text-muted">{t(cycle === 'monthly' ? 'pager.perMonth' : 'pager.perYear')}</span>
             </p>
             {withLoyalty ? (

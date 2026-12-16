@@ -1,6 +1,5 @@
 import {
   Badge,
-  Logo,
   Menu,
   MqBell,
   MqCoins,
@@ -17,13 +16,15 @@ import {
   ThemeToggle,
 } from '@mirqam/ui'
 import { useEffect } from 'react'
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useI18n } from '../i18n/index.jsx'
 import { useApi } from '../lib/api.js'
 import { takeLanding } from '../lib/auth-landing.js'
 import { phoneTabs } from '../lib/pager-page.js'
 import { PURCHASES_IN_APP } from '../lib/platform.js'
 import { useSession } from '../lib/session.jsx'
+import StudioBrand from './StudioBrand.jsx'
+import StudioIcon from './StudioIcon.jsx'
 
 /* Every page the role can open, in menu order. The side menu shows them all; Home on phones shows the admin ones as shortcuts. */
 export function useNavItems() {
@@ -49,26 +50,35 @@ function SideNav() {
   const { t } = useI18n()
   const { me } = useSession()
   const nav = useNavItems()
-  const link =
-    'flex min-h-11 items-center gap-3 rounded-[14px] border border-transparent px-3 text-[13px] font-medium text-navy-100 transition hover:bg-white/5 hover:text-white'
   return (
-    <div className="flex h-full flex-col gap-6 overflow-y-auto p-4">
-      <div className="px-1 pt-2">
-        <Logo inverse className="h-11" label={t('brand.label')} sublabel="LOYALTY & GIFT CARDS" alt={t('brand.name')} />
+    <>
+      <StudioBrand inverse label={t('site.label')} alt={t('site.name')} />
+      <div className="rail-head">
+        <span className="avatar">
+          <StudioIcon name="store" />
+        </span>
+        <span className="grow">
+          {me?.tenant.name}
+          <small>{t(`roles.${me?.role}`)}</small>
+        </span>
       </div>
-      <nav aria-label={t('nav.main')} className="grid gap-1">
+      <nav aria-label={t('nav.main')} className="rail-nav">
         {nav.map(({ to, end, icon: Icon, label }) => (
-          <NavLink key={to} to={to} end={end} className={link}>
-            <Icon className="h-[19px] w-[19px] shrink-0" />
+          <NavLink key={to} to={to} end={end} className="rail-link">
+            <Icon />
             {label}
           </NavLink>
         ))}
       </nav>
-      <div className="mt-auto rounded-2xl border border-white/10 bg-white/5 p-3.5">
-        <p className="truncate text-sm font-bold text-white">{me?.tenant.name}</p>
-        <p className="mt-0.5 text-[11px] text-navy-200">{t(`roles.${me?.role}`)}</p>
-      </div>
-    </div>
+      {PURCHASES_IN_APP && (
+        <div className="rail-end">
+          <Link to="/" className="rail-link">
+            <StudioIcon name="logout" />
+            {t('studio.app.backToSite')}
+          </Link>
+        </div>
+      )}
+    </>
   )
 }
 
@@ -142,11 +152,16 @@ export function LocaleToggle({ className = '' }) {
 }
 
 export function PageHeader({ title, subtitle, actions }) {
+  const { t } = useI18n()
+  const { me } = useSession()
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div className="between page-title">
       <div>
-        <h1 className="text-[22px] font-bold leading-snug sm:text-2xl">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
+        <p className="muted small">
+          {me?.tenant.name} / {t('site.name')}
+        </p>
+        <h1>{title}</h1>
+        {subtitle && <p className="deck">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>
@@ -194,23 +209,25 @@ export default function AppShell() {
   }, [])
 
   return (
-    <div className="min-h-dvh lg:flex">
+    <div className="st-app">
       <a href="#main" className="sr-only z-[100] rounded-xl bg-primary px-4 py-2 text-on-primary focus:not-sr-only focus:fixed focus:start-4 focus:top-4">
         {t('common.skipToContent')}
       </a>
 
-      <aside className="mp-sidebar sticky top-3 m-3 me-0 hidden h-[calc(100dvh-24px)] w-[248px] shrink-0 rounded-[26px] lg:block">
+      <aside className="rail no-print max-lg:hidden">
         <SideNav />
       </aside>
 
-      <div className="min-w-0 flex-1">
-        <header className="mq-card no-print sticky top-3 z-30 mx-3 mt-3 flex items-center gap-2 px-3 py-2.5 sm:px-5 lg:mx-4">
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-bold">{me?.tenant.name}</p>
-            <p className="truncate text-[11px] text-muted">{t('brand.name')}</p>
+      <div className="desk">
+        <header className="bar between no-print">
+          <div className="row grow">
+            <span className="bar-name">{t('site.name')}</span>
+            <span className="bar-note">{me?.tenant.name}</span>
           </div>
-          <LocaleToggle className="hidden sm:inline-flex" />
-          <ThemeToggle labels={{ toDark: t('common.darkMode'), toLight: t('common.lightMode') }} />
+          <div className="prefs">
+            <LocaleToggle className="max-sm:hidden" />
+            <ThemeToggle labels={{ toDark: t('common.darkMode'), toLight: t('common.lightMode') }} />
+          </div>
           <Menu
             button={({ toggle, open }) => (
               <button
@@ -218,9 +235,10 @@ export default function AppShell() {
                 onClick={toggle}
                 aria-expanded={open}
                 aria-haspopup="menu"
-                className="flex h-10 items-center gap-2 rounded-[var(--radius-control)] border border-line bg-surface ps-1.5 pe-3 text-sm font-semibold"
+                aria-label={me?.user.name}
+                className="account"
               >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-tint text-xs font-bold text-accent">{me?.user.name?.[0]}</span>
+                <span className="avatar">{me?.user.name?.[0]}</span>
                 <span className="hidden max-w-32 truncate sm:inline">{me?.user.name}</span>
               </button>
             )}
@@ -246,7 +264,7 @@ export default function AppShell() {
           />
         </header>
 
-        <main id="main" className="mx-auto w-full max-w-[1240px] px-4 pb-32 pt-7 sm:px-6 lg:px-8 lg:pb-24">
+        <main id="main" className="st-main">
           <SubscriptionBanner />
           <Outlet />
         </main>
