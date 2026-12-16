@@ -5,6 +5,7 @@ import { bridgeCopy } from '../../../api/src/pos-bridge/copy.mjs'
 import billing from './en.billing.js'
 import campaigns from './en.campaigns.js'
 import pager from './en.pager.js'
+import studio from './en.studio.js'
 import wallet from './en.wallet.js'
 import { mergeDict } from './merge.js'
 
@@ -104,7 +105,6 @@ const base = {
   landing: {
     viewPricing: 'View plans and pricing',
     pricingTitle: 'Mirqam Pager plans',
-    loyaltyPricingKicker: 'Mirqam Loyalty',
     loyaltyPricingTitle: 'Mirqam Loyalty plans & quotes',
     loyaltyPricingBody:
       'Mirqam Loyalty plans are tailored to your business and branch count for Apple Wallet and Google Wallet points, stamp and gift cards. Create an account to start free or request a quote from our sales team.',
@@ -118,11 +118,6 @@ const base = {
     backToFeatures: '← Back to Mirqam Loyalty features',
     deviceAlt: 'Loyalty programmes in the Mirqam Points iPhone app',
     previewTitle: 'Preview a stamp card in the wallet',
-    eyebrow: 'Part of the Mirqam platform family',
-    title: 'A loyalty program that lives',
-    titleAccent: "in your customer's wallet",
-    subtitle:
-      'Create points, stamp and gift cards that add to Apple Wallet and Google Wallet in one tap and update with every purchase. Your customers install no app.',
     proof1: 'No customer app',
     proof3: 'Arabic-first',
     openConsole: 'Dashboard',
@@ -435,11 +430,8 @@ const base = {
 
   footer: {
     blog: 'Blog',
-    family: 'Mirqam platforms',
     bot: 'Mirqam Bot',
     marketing: 'Mirqam Marketing',
-    rights: '© {year} Mirqam Company Commercial. All rights reserved.',
-    paymentMethods: 'Accepted payment methods',
     pay: {
       mada: 'mada',
       visa: 'Visa',
@@ -540,4 +532,4 @@ const base = {
   },
 }
 
-export default mergeDict(base, wallet, campaigns, billing, pager)
+export default mergeDict(base, wallet, campaigns, billing, pager, studio)

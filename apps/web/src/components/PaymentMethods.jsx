@@ -26,17 +26,16 @@ export default function PaymentMethods() {
     },
   ]
   return (
-    <section aria-labelledby="footer-payment-methods" className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-      <p id="footer-payment-methods" className="text-sm font-semibold text-ink">
-        {t('footer.paymentMethods')}
-      </p>
-      <ul className="flex flex-wrap items-center gap-2">
+    <section aria-labelledby="footer-payment-methods">
+      <h3 id="footer-payment-methods">{t('studio.foot.pay')}</h3>
+      <ul className="logos">
         {items.map((m) => (
-          <li key={m.key} className="flex items-center rounded-lg border border-line bg-white px-1.5 py-1">
-            <img src={m.src} alt={t(`footer.pay.${m.key}`)} width={m.w} height={m.h} loading="lazy" decoding="async" className="h-5 w-auto sm:h-7" />
+          <li key={m.key}>
+            <img src={m.src} alt={t(`footer.pay.${m.key}`)} width={m.w} height={m.h} loading="lazy" decoding="async" />
           </li>
         ))}
       </ul>
+      <p className="small">{t('studio.foot.payNote')}</p>
     </section>
   )
 }

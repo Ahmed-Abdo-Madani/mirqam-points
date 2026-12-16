@@ -5,6 +5,7 @@ import { bridgeCopy } from '../../../api/src/pos-bridge/copy.mjs'
 import billing from './ar.billing.js'
 import campaigns from './ar.campaigns.js'
 import pager from './ar.pager.js'
+import studio from './ar.studio.js'
 import wallet from './ar.wallet.js'
 import { mergeDict } from './merge.js'
 
@@ -104,7 +105,6 @@ const base = {
   landing: {
     viewPricing: 'عرض الباقات والأسعار',
     pricingTitle: 'باقات مرقام بيجر',
-    loyaltyPricingKicker: 'مرقام ولاء',
     loyaltyPricingTitle: 'باقات وعروض مرقام ولاء',
     loyaltyPricingBody:
       'تُعد باقات مرقام ولاء حسب نشاطك وعدد فروعك لإنشاء بطاقات النقاط والأختام والهدايا في Apple Wallet وGoogle Wallet. يمكنك إنشاء حساب والبدء مجاناً أو طلب عرض سعر عبر فريق المبيعات.',
@@ -118,10 +118,6 @@ const base = {
     backToFeatures: '← العودة إلى مزايا مرقام ولاء',
     deviceAlt: 'برامج الولاء في تطبيق مرقام نقاط على الآيفون',
     previewTitle: 'معاينة بطاقة الأختام في المحفظة',
-    eyebrow: 'من عائلة منصات مرقام',
-    title: 'برنامج ولاء يعيش',
-    titleAccent: 'في محفظة عميلك',
-    subtitle: 'أنشئ بطاقات نقاط وأختام وهدايا تُضاف إلى Apple Wallet وGoogle Wallet بضغطة واحدة، وتتحدث تلقائياً مع كل عملية شراء، دون تطبيق يحمّله عميلك.',
     proof1: 'بدون تطبيق للعميل',
     proof3: 'عربي أولاً',
     openConsole: 'لوحة التحكم',
@@ -428,11 +424,8 @@ const base = {
 
   footer: {
     blog: 'المدونة',
-    family: 'منصات مرقام',
     bot: 'مرقام بوت',
     marketing: 'مرقام للتسويق',
-    rights: '© {year} شركة مرقام التجارية. جميع الحقوق محفوظة.',
-    paymentMethods: 'طرق الدفع المقبولة',
     pay: {
       mada: 'مدى (mada)',
       visa: 'فيزا (Visa)',
@@ -533,4 +526,4 @@ const base = {
   },
 }
 
-export default mergeDict(base, wallet, campaigns, billing, pager)
+export default mergeDict(base, wallet, campaigns, billing, pager, studio)

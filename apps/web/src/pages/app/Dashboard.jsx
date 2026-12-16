@@ -1,8 +1,9 @@
-import { Card, EmptyState, MqCheckCircle, MqCoins, MqLedger, MqReward, MqScan, MqTrendUp, MqUsers, Pattern, Skeleton, Stat } from '@mirqam/ui'
+import { Card, EmptyState, MqCheckCircle, MqCoins, MqLedger, MqReward, MqScan, MqTrendUp, MqUsers, Skeleton } from '@mirqam/ui'
 import { Link } from 'react-router-dom'
 import { useNavItems } from '../../components/AppShell.jsx'
 import EntriesTable from '../../components/EntriesTable.jsx'
 import LoadError from '../../components/LoadError.jsx'
+import StudioIcon from '../../components/StudioIcon.jsx'
 import { useI18n } from '../../i18n/index.jsx'
 import { useApi } from '../../lib/api.js'
 import { num } from '../../lib/format.js'
@@ -63,6 +64,39 @@ function Shortcuts() {
   )
 }
 
+/* The side menu's daily pages, next to the recent transactions on wide screens. */
+function DailyWork() {
+  const { t } = useI18n()
+  const items = useNavItems().filter((i) => ['/app/cashier', '/app/members', '/app/programs', '/app/gift-cards', '/app/activity'].includes(i.to))
+  return (
+    <nav aria-labelledby="daily-title" className="panel handles max-lg:hidden">
+      <h2 id="daily-title">{t('studio.app.daily')}</h2>
+      {items.map(({ to, icon: Icon, label }) => (
+        <Link key={to} to={to} className="handle">
+          <Icon />
+          <span className="grow">{label}</span>
+          <StudioIcon name="forward" className="flip" />
+        </Link>
+      ))}
+    </nav>
+  )
+}
+
+function Statistic({ label, value, hint, icon: Icon }) {
+  return (
+    <div className="panel statistic">
+      <span className="stat-icon">
+        <Icon />
+      </span>
+      <div className="grow">
+        <span className="muted">{label}</span>
+        <b>{value}</b>
+        <p>{hint}</p>
+      </div>
+    </div>
+  )
+}
+
 export default function Dashboard() {
   const { t } = useI18n()
   const { me, can } = useSession()
@@ -72,37 +106,36 @@ export default function Dashboard() {
 
   return (
     <>
-      <section className="mp-welcome relative mb-6 overflow-hidden rounded-[28px] p-7 text-white sm:p-9">
-        <Pattern variant="diamonds" opacity={0.07} className="text-brand-300" />
-        <div className="relative flex flex-wrap items-center justify-between gap-6">
-          <div>
-            <p className="mq-kicker">{me.tenant.name}</p>
-            <h1 className="mt-2 text-[clamp(22px,2.6vw,32px)] font-bold">{t('dashboard.welcome', { name: me.user.name.split(' ')[0] })}</h1>
-          </div>
-          {can('transact') && (
-            <Link to="/app/cashier" className="inline-flex min-h-12 items-center gap-2 rounded-[15px] bg-white px-5 font-bold text-navy-900 hover:bg-brand-50">
-              <MqScan className="h-5 w-5" />
-              {t('dashboard.openCashier')}
-            </Link>
-          )}
+      <div className="between page-title">
+        <div>
+          <p className="muted small">
+            {me.tenant.name} / {t('site.name')}
+          </p>
+          <h1>{t('dashboard.welcome', { name: me.user.name.split(' ')[0] })}</h1>
         </div>
-      </section>
+        {can('transact') && (
+          <Link to="/app/cashier" className="btn">
+            <MqScan className="h-5 w-5" />
+            {t('dashboard.openCashier')}
+          </Link>
+        )}
+      </div>
 
       <Shortcuts />
 
       {summary.data && programs.data && <Onboarding programs={programs.data.items} summary={summary.data} />}
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="numbers">
         {summary.loading && !summary.data ? (
-          <Skeleton rows={1} className="sm:col-span-2 xl:col-span-4" />
+          <Skeleton rows={1} className="col-span-full" />
         ) : summary.error && !summary.data ? (
-          <div className="mq-card sm:col-span-2 xl:col-span-4">
+          <div className="mq-card col-span-full">
             <LoadError error={summary.error} onRetry={summary.reload} />
           </div>
         ) : (
           summary.data && (
             <>
-              <Stat
+              <Statistic
                 label={t('dashboard.members')}
                 value={num(summary.data.members)}
                 hint={t('dashboard.new30d', { n: num(summary.data.members30d) })}
@@ -110,17 +143,16 @@ export default function Dashboard() {
               />
               {/* Points lead; stamps are a different unit and are shown beside, never added. */}
               {[
-                ['outstanding', MqCoins, 'amber'],
-                ['earned', MqTrendUp, 'green'],
-                ['redeemed', MqReward, 'navy'],
-              ].map(([metric, icon, tone]) => (
-                <Stat
+                ['outstanding', MqCoins],
+                ['earned', MqTrendUp],
+                ['redeemed', MqReward],
+              ].map(([metric, icon]) => (
+                <Statistic
                   key={metric}
                   label={t(`dashboard.${metric}`)}
                   value={num(summary.data.points[metric])}
                   hint={t('dashboard.pointsAndStamps', { n: num(summary.data.stamps[metric]) })}
                   icon={icon}
-                  tone={tone}
                 />
               ))}
             </>
@@ -128,25 +160,41 @@ export default function Dashboard() {
         )}
       </div>
 
-      <Card
-        title={t('dashboard.recent')}
-        action={
-          <Link to="/app/activity" className="text-sm font-semibold text-accent hover:underline">
-            {t('common.viewAll')}
+      <div className="analytics">
+        <Card
+          title={t('dashboard.recent')}
+          action={
+            <Link to="/app/activity" className="text-sm font-semibold text-accent hover:underline">
+              {t('common.viewAll')}
+            </Link>
+          }
+          bodyClass=""
+        >
+          {recent.loading && !recent.data ? (
+            <Skeleton className="px-6" />
+          ) : recent.error && !recent.data ? (
+            <LoadError error={recent.error} onRetry={recent.reload} />
+          ) : recent.data?.items.length ? (
+            <EntriesTable items={recent.data.items} compact />
+          ) : (
+            <EmptyState icon={MqLedger} title={t('activity.emptyTitle')} desc={t('activity.emptyBody')} />
+          )}
+        </Card>
+        <DailyWork />
+      </div>
+
+      {summary.data && (
+        <section className="panel due between">
+          <div>
+            <h2>{t('studio.app.newMembers', { n: num(summary.data.members30d) })}</h2>
+            <p>{t('studio.app.newMembersBody', { n: num(summary.data.entries30d) })}</p>
+          </div>
+          <Link to="/app/activity" className="btn light">
+            <StudioIcon name="chart" />
+            {t('studio.app.report')}
           </Link>
-        }
-        bodyClass=""
-      >
-        {recent.loading && !recent.data ? (
-          <Skeleton className="px-6" />
-        ) : recent.error && !recent.data ? (
-          <LoadError error={recent.error} onRetry={recent.reload} />
-        ) : recent.data?.items.length ? (
-          <EntriesTable items={recent.data.items} compact />
-        ) : (
-          <EmptyState icon={MqLedger} title={t('activity.emptyTitle')} desc={t('activity.emptyBody')} />
-        )}
-      </Card>
+        </section>
+      )}
     </>
   )
 }

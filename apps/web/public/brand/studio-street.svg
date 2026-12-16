@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 200" preserveAspectRatio="none" fill="none">
+ <title>مطعم ومقهى على شارع في الرياض</title>
+ <defs>
+  <linearGradient id="city" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#89c7c6"/><stop offset="1" stop-color="#badfdc"/></linearGradient>
+  <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffdec0"/><stop offset=".97" stop-color="#fff4df"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#24727d"/><stop offset="1" stop-color="#174864"/></linearGradient>
+  <g id="palm">
+   <path d="M-3 111Q-1 47-6 3L-2 1Q5 46 5 111" fill="currentColor"/>
+   <path d="M-4 7Q-23-7-42 17Q-34-20-6 1Q-18-18-41-7Q-20-30-5-3Q-10-23-29-27Q-8-31-3-8Q-5-26 5-38Q8-20 1-8Q18-35 35-21Q10-18 3 0Q27-19 40 2Q25-6 8 5Q32-1 33 24Q20 6 2 10Q18 14 12 37Q8 17-3 13Q-13 20-18 35Q-22 20-11 11Q-21 10-31 29Q-33 7-4 7" fill="currentColor"/>
+   <path d="m-5 26 6 4m-5 10 7 4m-7 12 7 4m-6 12 7 4m-7 12 8 4" stroke="#84d1c5" opacity=".4" stroke-width="1.6"/>
+  </g>
+  <path id="bird" d="M0 0Q6-1 10 5Q12-2 20-4" stroke="#438e95" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g id="light" stroke="#16384d" stroke-width="3">
+   <path d="M0 99V9C0-3 19-3 19 7"/>
+   <path d="M14 8h10l3 13H11z" fill="#fff2ce"/><path d="M-4 98h8"/>
+  </g>
+  <g id="bush" fill="currentColor">
+   <path d="M0 31Q-8 17 8 18C5 7 19 2 24 11C28-5 52-3 54 15C64 2 73 12 72 19Q87 16 88 31"/>
+  </g>
+  <g id="chair" stroke="#10283f" stroke-width="3.25" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M1 0 5 28M4 15h16l2 13M7 28 18 15"/>
+   <path fill="#3aa5a0" d="M1 2h13l1 8H3z"/>
+  </g>
+  <g id="table">
+   <use xlink:href="#chair" y="5"/><use xlink:href="#chair" transform="translate(70 5) scale(-1 1)"/>
+   <path d="M17 12H53M35 13v18m-9 1h18" stroke="#10283f" stroke-width="4" stroke-linecap="round"/>
+   <path d="M29 10q0-8 9-7-1 6-9 7m-1-1q-9 0-9-8 9-1 9 8" fill="#087577"/>
+  </g>
+  <g id="umbrella">
+   <path d="M0 61V3" stroke="#10283f" stroke-width="3"/>
+   <path d="M-54 20-2 0h4l52 20v5H-54z" fill="#10777b"/>
+   <path d="M-29 20-2 0-11 20v5h-18zm58 0L2 0l9 20v5h18z" fill="#ddf3e9"/>
+   <path d="M-54 21H54" stroke="#10283f" stroke-width="2"/>
+  </g>
+  <g id="shopWindow">
+   <path d="M0 75V23A23 23 0 0 1 46 23V75Z" fill="url(#glass)" stroke="#143a50" stroke-width="4"/>
+   <path d="M0 23h46M23 1v73" stroke="#143a50" stroke-width="3"/>
+   <path d="m4 56 14-22v11L4 67zm24-8 13-20v5L28 53z" fill="#88dacc" opacity=".35"/>
+   <path d="M35 25v11" stroke="#142e46" stroke-width="2"/>
+   <path d="M29 42q6-14 12 0" fill="#ffe2a6"/>
+   <path d="M0 71h46" stroke="#10283f" stroke-width="7"/>
+  </g>
+  <g id="awning">
+   <path d="M0 0h32v19H0z" fill="#087980"/>
+   <path d="M0 0h16v19H0z" fill="#f4fbef"/>
+   <path d="M0 18h16Q16 32 8 32T0 18" fill="#c2e5da"/>
+   <path d="M16 18h16Q32 32 24 32T16 18" fill="#125563"/>
+  </g>
+  <path id="merlon" d="m0 0v-5h5v-5h5v-5h6v5h5v5h5v5" fill="currentColor"/>
+  <g id="windtower">
+   <path d="M0 125 6 0h52l6 125" fill="currentColor"/>
+   <path d="M6 19H58M5 23H59M2 60h58" stroke="#d3f1e7" stroke-width="3"/>
+   <use xlink:href="#merlon" x="6"/><use xlink:href="#merlon" x="32"/>
+   <path fill="#266f79" d="M15 32h8l-4 7zm13 0h8l-4 7zm13 0h8l-4 7zm-20 10h8l-4 7zm14 0h8l-4 7zM15 75h9v22h-9zm24 0h9v22h-9z"/>
+  </g>
+ </defs>
+ <!-- Hazy skyline -->
+ <circle cx="596" cy="98" r="62" fill="url(#sun)"/>
+ <path fill="#c0e6e2" d="M0 83h49V58h42v47h96V86h61v26h72V74h100v51h24v-17h35V95h37v39h22v-13h32V92h22v19h36V76h29v54h27V94h34v10h26V67h21v67h22v-30h30V84h26v41h27V94h24v25h25V81h28v15h39V76h40v33h23V63h34v62h36V92h34v-9h39v12h30V68h35v28h44V69h39v38h39V64h55v39h61V78h70v122H0Z"/>
+ <g fill="url(#city)">
+  <path d="M639 154 650 55h28l8 99zm9-1h25l-7-71h-10z" fill-rule="evenodd"/>
+  <path d="M683 164V91l23-16v89zm7-86V58l11-14v26z"/>
+  <path d="M745 172 750 24Q775 20 800 24L805 172zm10-143q21 100 40 0z" fill-rule="evenodd"/>
+  <path d="M850 161Q886 110 896 8Q908 105 943 161zm18-23h56l-28-61z" fill-rule="evenodd"/>
+  <path d="M954 151V73l35-17v95zm58 9V92l22-14v82z"/>
+ </g>
+ <path d="M756 32 754 158M793 32l4 126m-14-84v86m-17-86v86M957 78l30-14m-30 23 30-14m-30 23 30-14m-30 23 30-14" stroke="#66b6b5" stroke-width="2"/>
+ <circle cx="896" cy="70" r="10" fill="#59aaa9"/>
+ <path d="M879 88h34l3 7h-40z" fill="#75bbba"/>
+ <use xlink:href="#bird" x="691" y="30"/><use xlink:href="#bird" x="713" y="42"/><use xlink:href="#bird" x="522" y="48"/>
+ <use xlink:href="#bird" x="963" y="30"/><use xlink:href="#bird" x="992" y="19"/>
+ <path d="M0 138Q169 124 355 135T783 130Q875 106 1066 130T1600 109V200H0Z" fill="#80c2bb"/>
+ <use xlink:href="#windtower" transform="translate(59 94) scale(.73)" color="#61aaa6"/>
+ <use xlink:href="#windtower" transform="translate(1309 95) scale(.85)" color="#5da8aa"/>
+ <g color="#399491">
+  <use xlink:href="#palm" transform="translate(77 111) scale(.68)"/>
+  <use xlink:href="#palm" transform="translate(302 84) scale(.7)"/>
+  <use xlink:href="#palm" transform="translate(712 116) scale(.53)"/>
+  <use xlink:href="#palm" transform="translate(935 115) scale(.57)"/>
+  <use xlink:href="#palm" transform="translate(1090 91) scale(.8)"/>
+  <use xlink:href="#palm" transform="translate(1425 103) scale(.69)"/>
+ </g>
+ <path d="M0 116h55v32h49v-9h123v16h34v-8h42v6h112v-35h57v13h45v25h102v-12h26v-9h27v24h56v-11h65v8h23v-21h39v19h75v-10h81v-8h98v-22h66v19h72v-17h61v-6h33v9h75v14h97v-27h71v31h71v63H0Z" fill="#5bafa9"/>
+ <!-- Local brickwork and café -->
+ <use xlink:href="#windtower" x="180" y="65" color="#419c9b"/>
+ <path d="M130 189v-76h183v78" fill="#287b80"/>
+ <path d="M123 113h195m-189 7h183" stroke="#155265" stroke-width="5"/>
+ <path d="M153 135h26v53h-26zm45 0h26v53h-26zm45 0h26v53h-26z" fill="#145063"/>
+ <path d="M346 186V64h172v122" fill="#e7f5e9"/>
+ <path d="M337 62h190v10H337z" fill="#163d54"/>
+ <path d="M346 72h172v6H346z" fill="#69ada9"/>
+ <path d="M332 117h200v68H332z" fill="#1d6876"/>
+ <path d="M342 120h180v61H342z" fill="url(#glass)"/>
+ <path d="M337 115h190m-151 0v68m32-68v68m48-68v68m32-68v68" stroke="#112f45" stroke-width="5"/>
+ <path d="M356 118v18m149-18v18m-75-18v14" stroke="#10283f" stroke-width="3"/>
+ <path d="M348 142q8-18 16 0m133 0q8-18 16 0m-83-4q8-18 16 0" fill="#ffdfac"/>
+ <path d="M346 94h172l10 10H336Z" fill="#127c80"/>
+ <use xlink:href="#awning" y="102" x="336"/><use xlink:href="#awning" y="102" x="368"/><use xlink:href="#awning" y="102" x="400"/><use xlink:href="#awning" y="102" x="432"/><use xlink:href="#awning" y="102" x="464"/><use xlink:href="#awning" y="102" x="496"/>
+ <circle cx="432" cy="74" r="28" fill="#10364a" stroke="#d9f1e7" stroke-width="3"/>
+ <path d="M416 70h25q0 16-12 16t-13-16" fill="#e7faf3"/>
+ <path d="M440 72q13-2 5 7l-7 1m-21 8h25" stroke="#e7faf3" stroke-width="3" stroke-linecap="round"/>
+ <path d="M425 66q-5-5 1-9m6 9q-4-5 1-9" stroke="#77e3d5" stroke-width="2.5" stroke-linecap="round"/>
+ <use xlink:href="#umbrella" transform="translate(619 132) scale(.85)"/>
+ <use xlink:href="#table" x="584" y="151"/>
+ <use xlink:href="#table" transform="translate(720 159) scale(.78)"/>
+ <use xlink:href="#light" transform="translate(674 100) scale(.85)"/>
+ <use xlink:href="#light" transform="translate(948 100) scale(-.85 .85)"/>
+ <!-- Dining terrace -->
+ <use xlink:href="#table" x="994" y="151"/>
+ <use xlink:href="#umbrella" transform="translate(1029 123) scale(.95)"/>
+ <path d="M1121 185V75h197v110" fill="#91d1bf"/>
+ <path d="M1121 82h197v10h-197z" fill="#419da0"/>
+ <path d="M1113 72h213v11h-213z" fill="#123c50"/>
+ <use xlink:href="#shopWindow" x="1137" y="110"/><use xlink:href="#shopWindow" x="1197" y="110"/><use xlink:href="#shopWindow" x="1257" y="110"/>
+ <path d="M1130 99h47m86 0h47" stroke="#1d7881" stroke-width="3"/>
+ <circle cx="1220" cy="74" r="27" fill="#0b706f" stroke="#e5f7ee" stroke-width="3"/>
+ <g stroke="#e8f9f1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M1211 59v29m-6-29v12q6 6 12 0V59m13 29V59q-8 3-8 18h8"/>
+ </g>
+ <use xlink:href="#windtower" x="1427" y="68" color="#379291"/>
+ <path d="M1401 124h161v64h-161z" fill="#236778"/>
+ <path d="M1395 122h174m-147 12v52m20-52v52m20-52v52m20-52v52m20-52v52m20-52v52" stroke="#133e51" stroke-width="6"/>
+ <g color="#164e5d">
+  <use xlink:href="#palm" transform="translate(114 57) scale(1.18)"/>
+  <use xlink:href="#palm" transform="translate(279 104) scale(.78)"/>
+  <use xlink:href="#palm" transform="translate(815 122) scale(.58)"/>
+  <use xlink:href="#palm" transform="translate(1373 60) scale(-1.15 1.15)"/>
+  <use xlink:href="#bush" x="32" y="155"/><use xlink:href="#bush" x="739" y="161"/><use xlink:href="#bush" x="855" y="155"/><use xlink:href="#bush" x="1289" y="158"/><use xlink:href="#bush" x="1527" y="151"/>
+ </g>
+ <g color="#10283f">
+  <use xlink:href="#palm" transform="translate(32 97) scale(.87)"/>
+  <use xlink:href="#palm" transform="translate(554 67) scale(1.07)"/>
+  <use xlink:href="#palm" transform="translate(1085 76) scale(-1 1)"/>
+  <use xlink:href="#palm" transform="translate(1558 63) scale(1.18)"/>
+  <use xlink:href="#bush" x="-42" y="154"/><use xlink:href="#bush" x="59" y="167"/><use xlink:href="#bush" x="262" y="157"/><use xlink:href="#bush" x="504" y="157"/>
+  <use xlink:href="#bush" x="770" y="171"/><use xlink:href="#bush" x="1043" y="158"/><use xlink:href="#bush" x="1340" y="165"/><use xlink:href="#bush" x="1532" y="157"/>
+ </g>
+ <path fill="#10283f" d="M0 181H1600V201H0Z"/>
+</svg>
