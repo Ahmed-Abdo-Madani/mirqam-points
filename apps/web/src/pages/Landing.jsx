@@ -57,7 +57,7 @@ export default function Landing({ pricingOnly = false, pricingLoyalty = false })
                 {t('auth.startFree')}
               </Link>
               <a
-                href="https://wa.me/966552090433"
+                href="https://wa.me/966137258572"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-12 items-center rounded-[15px] border border-line bg-surface px-6 font-bold hover:bg-soft"
