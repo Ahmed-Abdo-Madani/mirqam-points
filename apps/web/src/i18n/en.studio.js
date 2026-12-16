@@ -38,10 +38,17 @@ export default {
           q: 'Points or stamps?',
           a: 'Stamps suit frequent visits of similar value. Choose points if you want rewards to follow how much the customer spends.',
         },
-        cost: { q: 'What will it cost for my branches?', a: 'Share the number of branches and the card type you want, and we go through the details with you before you subscribe.' },
+        cost: {
+          q: 'What will it cost for my branches?',
+          a: 'Share the number of branches and the card type you want, and we go through the details with you before you subscribe.',
+        },
       },
     },
-    contact: { title: 'Shall we start with', accent: 'the cards?', body: 'Tell us what you want to see in Mirqam Loyalty and we will try it on an example from your business.' },
+    contact: {
+      title: 'Shall we start with',
+      accent: 'the cards?',
+      body: 'Tell us what you want to see in Mirqam Loyalty and we will try it on an example from your business.',
+    },
     lead: {
       contactTitle: 'Contact us',
       quoteTitle: 'Request a quote',

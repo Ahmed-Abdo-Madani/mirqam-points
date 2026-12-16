@@ -230,14 +230,7 @@ export default function AppShell() {
           </div>
           <Menu
             button={({ toggle, open }) => (
-              <button
-                type="button"
-                onClick={toggle}
-                aria-expanded={open}
-                aria-haspopup="menu"
-                aria-label={me?.user.name}
-                className="account"
-              >
+              <button type="button" onClick={toggle} aria-expanded={open} aria-haspopup="menu" aria-label={me?.user.name} className="account">
                 <span className="avatar">{me?.user.name?.[0]}</span>
                 <span className="hidden max-w-32 truncate sm:inline">{me?.user.name}</span>
               </button>
