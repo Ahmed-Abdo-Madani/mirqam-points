@@ -95,6 +95,7 @@ html[data-theme="dark"]:root:root:root:root .st .quote .btn.dark {
 /* Wallet passes keep the look the customer gets. */
 :is(.st, .st-app) .mp-pass {
   --mirqam-font: "Mirqam Thmanyah", system-ui, sans-serif;
+  line-height: 1.8;
 }
 
 /* ---------- Shared parts ---------- */
@@ -1824,10 +1825,10 @@ html:root:root:root:root .st-app {
     border-radius: 11px;
     font-size: 1rem;
   }
-  .text-sm {
+  .text-sm:not(.mp-pass *) {
     font-size: 0.96rem;
   }
-  .text-xs {
+  .text-xs:not(.mp-pass *) {
     font-size: 0.86rem;
   }
 }
@@ -2273,6 +2274,23 @@ html:root:root:root:root .st-app {
     }
     .gate-links {
       justify-content: center;
+    }
+  }
+}
+@media (max-width: 720px) {
+  html:root:root:root:root .st {
+    .txt,
+    .foot :is(a, .copy a),
+    .gate-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .footgrid > * {
+      gap: 0;
+    }
+    .footgrid > section {
+      gap: 10px;
     }
   }
 }

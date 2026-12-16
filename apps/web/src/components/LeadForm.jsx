@@ -58,9 +58,15 @@ export default function LeadForm({ quote = false }) {
     dialog.current.showModal()
   }
 
+  // The address stays free of the name and number: Google's tag records outbound link addresses.
+  const openChat = (event) => {
+    event.preventDefault()
+    window.open(whatsapp(message), '_blank', 'noopener')
+  }
+
   return (
     <>
-      <form className="lead panel stack" autoComplete="off" onSubmit={review} noValidate>
+      <form method="dialog" className="lead panel stack" autoComplete="off" onSubmit={review} noValidate>
         <h2>{t(quote ? 'studio.lead.quoteTitle' : 'studio.lead.contactTitle')}</h2>
         <div className="duo">
           <label>
@@ -124,7 +130,7 @@ export default function LeadForm({ quote = false }) {
             </button>
           </div>
           <p className="letter">{message}</p>
-          <a className="btn" href={whatsapp(message)} target="_blank" rel="noopener noreferrer">
+          <a className="btn" href={whatsapp()} onClick={openChat} target="_blank" rel="noopener noreferrer">
             <StudioIcon name="whatsapp" />
             {t('studio.lead.send')}
           </a>

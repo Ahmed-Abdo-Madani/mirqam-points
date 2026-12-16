@@ -140,7 +140,7 @@ function Features() {
 }
 
 function PagerEntry() {
-  const { t, locale } = useI18n()
+  const { t } = useI18n()
   return (
     <section id="pager" className="wrap pagerline" aria-labelledby="pager-title">
       <div className="panel between">
@@ -153,7 +153,7 @@ function PagerEntry() {
         </div>
         <Link to="/pricing" className="btn line">
           <StudioIcon name="tag" />
-          {locale === 'ar' ? 'باقات البيجر وأسعاره' : 'Pager plans and prices'}
+          {t('studio.pricing.pagerPlans')}
         </Link>
       </div>
     </section>
@@ -251,7 +251,7 @@ function StartNow() {
 }
 
 function LoyaltyPricing() {
-  const { t, locale } = useI18n()
+  const { t } = useI18n()
   return (
     <PublicShell>
       <div className="price">
@@ -272,7 +272,7 @@ function LoyaltyPricing() {
         </div>
         <div className="wrap row more" data-clear>
           <a className="txt" href="https://mirqam.sa/demo?product=loyalty">
-            {locale === 'ar' ? 'اطلب عرض سعر' : 'Request a quote'} <StudioIcon name="link" />
+            {t('studio.pricing.request')} <StudioIcon name="link" />
           </a>
           <a className="txt" href="https://mirqam.sa/pricing">
             {t('studio.pricing.platforms')}

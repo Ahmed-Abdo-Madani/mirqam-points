@@ -109,6 +109,12 @@ function Header({ open, setOpen }) {
             <StudioIcon name={signedIn ? 'grid' : 'user'} />
             {t(signedIn ? 'landing.openConsole' : 'studio.nav.signin')}
           </Link>
+          {/* The Android app offers sign-up but has no website menu. */}
+          {!PURCHASES_IN_APP && REGISTRATION_IN_APP && !signedIn && (
+            <Link to="/register" className="btn">
+              {t('auth.startFree')}
+            </Link>
+          )}
           {PURCHASES_IN_APP && (
             <>
               <a className="btn action" href="/#contact">

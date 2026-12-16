@@ -95,6 +95,8 @@ export default {
       msgPhone: 'My mobile: {phone}',
     },
     pricing: {
+      request: 'Request a quote',
+      pagerPlans: 'Pager plans and prices',
       body: 'The cost depends on your business, number of branches and card type. Request a quote for your program.',
       platforms: 'Pricing for all platforms',
       includes: 'What does your subscription include?',
