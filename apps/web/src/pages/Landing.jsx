@@ -42,10 +42,10 @@ function Hero() {
           </h1>
           <p data-clear>{t('studio.hero.body')}</p>
           <div className="row" data-clear>
-            <Link className="btn mint action" to="/register">
-              <StudioIcon name="grid" />
-              <span>{t('studio.hero.try')}</span>
-            </Link>
+            <a className="btn mint action" href="#contact">
+              <StudioIcon name="chat" />
+              <span>{t('studio.hero.request')}</span>
+            </a>
             <a className="btn glass" href="#tour">
               <StudioIcon name="play" />
               <span>{t('studio.hero.tour')}</span>
