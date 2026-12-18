@@ -15,7 +15,7 @@ export default {
       line1: 'How many stamps',
       line2: 'until a free cup?',
       body: 'Your café’s card in the customer’s phone wallet. On every visit they see their stamps and how many are left until the free coffee.',
-      try: 'Try the dashboard',
+      request: 'Request a demo',
       tour: 'Take a tour',
     },
     tour: {
