@@ -1,7 +1,7 @@
 /* Mirqam Pager (بيجر مرقام) — standalone plan catalog. The single place prices live:
    the pricing cards, the API's offers and the billing seed all read these numbers.
-   Prices are per branch, in halalas, and are the full amount charged. The company is not
-   VAT-registered, so nothing is added at checkout and no page mentions VAT.
+   Prices are per branch, in halalas, and are the full amount charged: nothing is
+   added at checkout.
 
    Owner-approved 2026-11-26:
    - Basic 29/month or 290/year, Plus 49/month or 490/year (per branch).
