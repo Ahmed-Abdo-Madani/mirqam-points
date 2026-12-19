@@ -342,7 +342,6 @@ export function createRemoteBilling({ db, config, HttpError, fetcher = fetch }) 
         checkoutHost: base ? new URL(base).hostname : null,
         prices,
         currency: 'SAR',
-        vatIncluded: true,
         subscription: sub,
         invoices: (portal?.invoices || []).map((i) => ({
           id: i.id,

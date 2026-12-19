@@ -135,7 +135,7 @@ export function createBilling({ db, config, fetcher = fetch, mailer = createMail
       const invoice = await request('invoices', {
         amount: row.amount,
         currency: 'SAR',
-        description: `Mirqam Loyalty ${cycle} subscription (VAT included)`,
+        description: `Mirqam Loyalty ${cycle} subscription`,
         success_url: `${config.publicUrl}/app/billing?checkout=${row.id}`,
         back_url: `${config.publicUrl}/app/billing`,
         callback_url: `${config.publicUrl}/api/billing/moyasar/webhook`,
@@ -360,7 +360,6 @@ export function createBilling({ db, config, fetcher = fetch, mailer = createMail
         commerceEnabled: commerce.enabled,
         prices: PRICES,
         currency: 'SAR',
-        vatIncluded: true,
         subscription: (await db.query('SELECT cycle,expires_at,expires_at>now() AS active FROM subscriptions WHERE tenant_id=$1', [tenantId])).rows[0] || null,
       }
     },

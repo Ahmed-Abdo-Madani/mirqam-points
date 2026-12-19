@@ -46,7 +46,7 @@ const base = {
     couponApplied: 'Discount applied. Review the price before paying.',
     discount: 'Discount',
     title: 'Subscription and payments',
-    vat: 'All prices are in SAR and include VAT.',
+    vat: 'All prices are in SAR, and the price shown is the full price.',
     monthly: 'Monthly subscription',
     yearly: 'Annual subscription',
     sar: 'SAR',
