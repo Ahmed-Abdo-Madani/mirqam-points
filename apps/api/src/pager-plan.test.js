@@ -1,5 +1,5 @@
 import { createHmac } from 'node:crypto'
-import { billingAmountMinor, PAGER_PLANS, pagerBillingCode, pagerBillingProducts, pagerBranchAddonCode, pagerPrice, pagerTotal } from '@mirqam-points/shared'
+import { PAGER_PLANS, pagerBillingCode, pagerBillingProducts, pagerBranchAddonCode, pagerPrice, pagerTotal } from '@mirqam-points/shared'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { createRemoteBilling } from './billing-remote.js'
 import { HttpError } from './http.js'
@@ -61,7 +61,7 @@ beforeEach(async () => {
 })
 
 describe('pager plan catalog (config)', () => {
-  it('holds the owner-approved prices, per branch, excluding VAT', () => {
+  it('holds the owner-approved prices, per branch', () => {
     expect(pagerPrice('basic', 'monthly')).toBe(2900)
     expect(pagerPrice('basic', 'yearly')).toBe(29000)
     expect(pagerPrice('plus', 'monthly')).toBe(4900)
@@ -77,12 +77,11 @@ describe('pager plan catalog (config)', () => {
     expect(() => pagerTotal('plus', 'monthly', 0)).toThrow()
   })
 
-  it('billing products carry VAT-inclusive amounts (billing treats amounts as VAT-inclusive)', () => {
-    expect(billingAmountMinor(2900)).toBe(3335)
+  it('billing charges the listed prices, with nothing added', () => {
     const products = pagerBillingProducts()
     expect(products).toHaveLength(8)
-    expect(products.find((p) => p.code === 'pager_basic').prices).toEqual({ monthly: 3335, yearly: 33350 })
-    expect(products.find((p) => p.code === 'pager_plus_loyalty_branch')).toMatchObject({ kind: 'addon', prices: { monthly: 2875 } })
+    expect(products.find((p) => p.code === 'pager_basic').prices).toEqual({ monthly: 2900, yearly: 29000 })
+    expect(products.find((p) => p.code === 'pager_plus_loyalty_branch')).toMatchObject({ kind: 'addon', prices: { monthly: 2500 } })
     for (const p of products) expect(parsePagerCode(p.code.replace(/_branch$/, ''))).toBeTruthy()
   })
 

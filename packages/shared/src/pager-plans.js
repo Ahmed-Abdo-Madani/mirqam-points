@@ -1,7 +1,7 @@
 /* Mirqam Pager (بيجر مرقام) — standalone plan catalog. The single place prices live:
    the pricing cards, the API's offers and the billing seed all read these numbers.
-   Prices are per branch, in halalas, EXCLUDING VAT (the page says so). The unified
-   billing service stores VAT-inclusive amounts, so `billingAmountMinor` adds it.
+   Prices are per branch, in halalas, and are the full amount charged. The company is not
+   VAT-registered, so nothing is added at checkout and no page mentions VAT.
 
    Owner-approved 2026-11-26:
    - Basic 29/month or 290/year, Plus 49/month or 490/year (per branch).
@@ -10,7 +10,6 @@
    - Basic is included free with Mirqam POS ADVANCED.
    - 14-day free trial, no card. */
 
-export const PAGER_VAT_RATE = 0.15
 export const PAGER_TRIAL_DAYS = 14
 export const PAGER_MAX_BRANCHES = 50
 export const PAGER_TIERS = ['basic', 'plus']
@@ -61,31 +60,28 @@ export function pagerBillingCode(tier, withLoyalty = false) {
 }
 export const pagerBranchAddonCode = (tier, withLoyalty = false) => `${pagerBillingCode(tier, withLoyalty)}_branch`
 
-/** The per-branch price (halalas, excl. VAT) for a tier, cycle and the Loyalty discount. */
+/** The per-branch price (halalas) for a tier, cycle and the Loyalty discount. */
 export function pagerPrice(tier, cycle, withLoyalty = false) {
   const plan = PAGER_PLANS[tier]
   if (!plan || !PAGER_CYCLES.includes(cycle)) throw new Error('unknown pager plan')
   return (withLoyalty ? plan.withLoyalty : plan.prices)[cycle]
 }
 
-/** VAT-inclusive amount the billing service stores for a VAT-exclusive price. Integer halalas. */
-export const billingAmountMinor = (exclMinor) => Math.round(exclMinor * (1 + PAGER_VAT_RATE))
-
-/** Total for `branches` branches (excl. VAT). */
+/** Total for `branches` branches. */
 export function pagerTotal(tier, cycle, branches, withLoyalty = false) {
   const n = Number(branches)
   if (!Number.isInteger(n) || n < 1 || n > PAGER_MAX_BRANCHES) throw new Error('invalid branches')
   return pagerPrice(tier, cycle, withLoyalty) * n
 }
 
-/** The billing-seed products for every pager price (VAT-inclusive amounts, as billing stores them). */
+/** The billing-seed products for every pager price, charged as listed. */
 export function pagerBillingProducts() {
   const out = []
   for (const tier of PAGER_TIERS) {
     for (const withLoyalty of [false, true]) {
       const p = PAGER_PLANS[tier]
       const prices = withLoyalty ? p.withLoyalty : p.prices
-      const amounts = { monthly: billingAmountMinor(prices.monthly), yearly: billingAmountMinor(prices.yearly) }
+      const amounts = { monthly: prices.monthly, yearly: prices.yearly }
       out.push({ code: pagerBillingCode(tier, withLoyalty), kind: 'plan', tier, withLoyalty, prices: amounts })
       out.push({ code: pagerBranchAddonCode(tier, withLoyalty), kind: 'addon', tier, withLoyalty, prices: amounts })
     }
