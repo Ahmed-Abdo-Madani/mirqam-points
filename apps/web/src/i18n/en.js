@@ -111,7 +111,7 @@ const base = {
     loyaltyPricingBullets: {
       wallet: 'Branded Apple Wallet and Google Wallet points, stamp and gift cards',
       branches: 'Flexible quoting tailored to your store and branches',
-      pagerDiscount: 'Discounted Mirqam Pager add-on pricing (SAR 15 Basic / SAR 25 Plus per branch/month + VAT)',
+      pagerDiscount: 'Discounted Mirqam Pager add-on pricing (SAR 15 Basic / SAR 25 Plus per branch/month)',
     },
     loyaltyPricingContact: 'Request quote on WhatsApp',
     loyaltyPricingPagerLink: 'View Mirqam Pager plans',

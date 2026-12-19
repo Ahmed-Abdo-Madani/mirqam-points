@@ -86,7 +86,7 @@ export function PagerPlanCards({ cycle, prices, withLoyalty = false, action, hig
   )
 }
 
-/** Fine print under the cards: VAT, the trial, and the yearly rule only where yearly is offered
+/** Fine print under the cards: the full price, the trial, and the yearly rule only where yearly is offered
     (the list price; the Loyalty price has no confirmed yearly price). */
 export function PagerFinePrint({ yearly = true }) {
   const { t } = useI18n()
