@@ -1,0 +1,11 @@
+node_modules/
+.state/
+playwright-report/
+test-results/
+# This repository is public: what the journeys find is reported privately.
+findings/
+REPORT.md
+# The billing connector and its journeys live in the private billing repository.
+stack/billing-link.mjs
+lib/billing.mjs
+journeys/30-plan.spec.mjs
