@@ -39,11 +39,11 @@ export default {
         ],
         [
           'المشاركة',
-          'تُشارك البيانات اللازمة لعرض البطاقة مع Apple وGoogle عند إضافة العضو بطاقته إلى محفظته بنفسه، ومع مزوّد الاستضافة (Render) لتشغيل الخدمة، ومع Resend لإرسال رسائل البريد إلى صاحب المتجر (عنوانه ونص الرسالة)، ومع Moyasar لمعالجة دفع الاشتراك على الموقع (لا نخزّن أرقام البطاقات). لا مشاركة أخرى إلا بأمر نظامي.',
+          'تُشارك البيانات اللازمة لعرض البطاقة مع Apple وGoogle عند إضافة العضو بطاقته إلى محفظته بنفسه، ومع مزوّد الاستضافة (Render) لتشغيل الخدمة، ومع Resend لإرسال رسائل البريد إلى صاحب المتجر (عنوانه ونص الرسالة)، ومع Moyasar لمعالجة دفع الاشتراك على الموقع (لا نخزّن أرقام البطاقات). وقياس زيارات الموقع العام عبر Google موضّح أدناه. لا مشاركة أخرى إلا بأمر نظامي.',
         ],
         [
           'قياس زيارات الموقع العام',
-          'نستخدم في الصفحة الرئيسية والمدونة Google Analytics وقياس تحويلات إعلانات Google لمعرفة الزيارات ونقرات التسجيل والتواصل ونتائج إعلاناتنا. يعمل القياس تلقائياً، ويمكنك إيقافه في أي وقت من الزر أدناه، ويسري اختيارك في هذا المتصفح على كل مواقع مرقام على نطاق mirqam.sa. وفي دول المنطقة الاقتصادية الأوروبية والمملكة المتحدة لا تُحفظ ملفات القياس على جهازك إلا إذا شغّلت القياس بنفسك. لا يعمل القياس داخل الحسابات أو بطاقات العملاء أو تطبيقات الجوال، ولا نرسل إلى Google بيانات الأعضاء أو المتاجر أو محتوى النماذج، ولا نفعّل تخصيص الإعلانات.',
+          'نستخدم في الصفحة الرئيسية والمدونة Google Analytics وقياس تحويلات إعلانات Google لمعرفة الزيارات ونقرات التسجيل والتواصل ونتائج إعلاناتنا. يعمل القياس تلقائياً، ويمكنك إيقافه في أي وقت من الزر أدناه، ويسري الإيقاف في هذا المتصفح على كل مواقع مرقام على نطاق mirqam.sa. وفي دول المنطقة الاقتصادية الأوروبية والمملكة المتحدة لا تُحفظ ملفات القياس على جهازك إلا إذا شغّلت القياس بنفسك. لا يعمل القياس داخل الحسابات أو بطاقات العملاء أو تطبيقات الجوال، ولا نرسل إلى Google بيانات الأعضاء أو المتاجر أو محتوى النماذج، ولا نفعّل تخصيص الإعلانات.',
           { measurementChoice: true },
         ],
         [
@@ -73,11 +73,11 @@ export default {
         ],
         [
           'Sharing',
-          'Data needed to display a card is shared with Apple or Google when the member chooses to add the card to their wallet; with our hosting provider (Render) to run the service; with Resend to deliver emails to store owners (their address and the message); and with Moyasar to process subscription payments on the website (we never store card numbers). Nothing else, unless required by law.',
+          'Data needed to display a card is shared with Apple or Google when the member chooses to add the card to their wallet; with our hosting provider (Render) to run the service; with Resend to deliver emails to store owners (their address and the message); and with Moyasar to process subscription payments on the website (we never store card numbers). Measurement of public-page visits through Google is explained below. Nothing else, unless required by law.',
         ],
         [
           'Website measurement',
-          'On the home page and the blog we use Google Analytics and Google Ads conversion measurement to count visits, sign-up and contact clicks, and the results of our ads. Measurement is on by default, and you can turn it off at any time with the button below; in this browser the choice covers every Mirqam site on mirqam.sa. In the European Economic Area and the United Kingdom, measurement cookies are not stored on your device unless you turn measurement on yourself. Measurement does not run inside accounts, customer cards or the mobile apps. Member data, store data and form contents are never sent to Google, and advertising personalization is disabled.',
+          'On the home page and the blog we use Google Analytics and Google Ads conversion measurement to count visits, sign-up and contact clicks, and the results of our ads. Measurement is on by default, and you can turn it off at any time with the button below; in this browser, turning it off covers every Mirqam site on mirqam.sa. In the European Economic Area and the United Kingdom, measurement cookies are not stored on your device unless you turn measurement on yourself. Measurement does not run inside accounts, customer cards or the mobile apps. Member data, store data and form contents are never sent to Google, and advertising personalization is disabled.',
           { measurementChoice: true },
         ],
         [

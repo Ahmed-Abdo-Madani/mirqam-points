@@ -47,8 +47,7 @@ export default function MeasurementChoice() {
   return (
     <div className="mt-3 flex flex-wrap items-center gap-3">
       <Button
-        variant="secondary"
-        size="sm"
+        variant="outline"
         onClick={() => {
           save(!off)
           setOff(!off)
