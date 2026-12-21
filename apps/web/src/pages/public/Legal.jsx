@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import MeasurementChoice from '../../components/MeasurementChoice.jsx'
 import PublicShell from '../../components/PublicShell.jsx'
 import { useI18n } from '../../i18n/index.jsx'
 import content from './legal-content.js'
@@ -17,7 +18,8 @@ export default function Legal({ doc }) {
             <section key={heading}>
               <h2 className="text-lg font-bold">{heading}</h2>
               <p className="mt-2 leading-loose text-muted">{body}</p>
-              {link && (
+              {link?.measurementChoice && <MeasurementChoice />}
+              {link?.to && (
                 <Link to={link.to} className="mt-2 inline-block font-semibold text-accent hover:underline">
                   {link.label}
                 </Link>

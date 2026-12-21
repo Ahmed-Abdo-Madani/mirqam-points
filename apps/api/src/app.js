@@ -106,7 +106,7 @@ export function createApp({ db, config }) {
   // `GET /%c0` and friends: 400, never a 500 from the router or the static file server.
   app.use(rejectMalformedPath)
 
-  // Permit GA4 and the consented Google Ads conversion tag only on public documents;
+  // Permit GA4 and the Google Ads conversion tag only on public documents (visitors turn them off on /privacy);
   // authenticated routes retain the original CSP.
   const adsHosts = 'https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://pagead2.googlesyndication.com'
   app.use((req, res, next) => {

@@ -1,6 +1,6 @@
 /* Contact / quote request. Nothing is sent to our servers: the visitor reviews the message
    and sends it from their own WhatsApp. The last step stays a real wa.me link, which is what
-   the consented click measurement (public/marketing-consent.js) counts. */
+   the click measurement (public/marketing-consent.js) counts. */
 import { useRef, useState } from 'react'
 import { useI18n } from '../i18n/index.jsx'
 import { whatsapp } from '../lib/contact.js'
