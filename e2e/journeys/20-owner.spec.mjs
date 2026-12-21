@@ -1,11 +1,10 @@
 // What the owner does away from the counter: programs, rewards, staff, campaigns, gift cards, closing the account.
-import { test, expect, known } from '../lib/test.mjs'
+import { test, expect } from '../lib/test.mjs'
 import { signIn, go, text, settle } from '../lib/ui.mjs'
 import { shop, hire, program, member, key, client, db } from '../lib/shop.mjs'
 import { URL_APP } from '../stack/env.mjs'
 
 test('staff names stay readable on a phone', async ({ browser }) => {
-  known('L-01')
   const o = await shop(); await o.c.post('staff', { name: 'ماجد العتيبي', email: `majed.${o.s.slice(-5)}@shop.test`, password: `Loyal-${o.s}-x`, role: 'manager' })
   const page = await (await browser.newContext({ locale: 'ar-SA', viewport: { width: 390, height: 844 }, isMobile: true })).newPage(); await signIn(page, o.owner); await go(page, '/app/staff'); await page.screenshot({ path: '.state/staff-phone.png' })
   const box = await page.getByText('ماجد العتيبي').boundingBox(); await page.context().close(); expect(box.width, 'width of the name').toBeGreaterThan(60); expect(box.height, 'height of the name').toBeLessThan(60)
