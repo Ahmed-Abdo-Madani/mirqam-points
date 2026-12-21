@@ -129,7 +129,7 @@ function BottomTabs() {
         )}
         <NavLink to="/app/preferences" className={tab}>
           <MqSettings className="h-[22px] w-[22px]" />
-          {t('tabs.settings')}
+          {t('tabs.preferences')}
         </NavLink>
       </div>
     </nav>

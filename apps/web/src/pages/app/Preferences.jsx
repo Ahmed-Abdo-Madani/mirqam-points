@@ -1,10 +1,11 @@
-/* The Settings tab on phones and in the mobile app: the few things counter staff change themselves.
+/* The Preferences tab on phones and in the mobile app: the few things counter staff change themselves.
    Workspace and account settings (including account deletion) stay one tap away on the full page. */
 
 import { MqChevronDown, MqLanguage, MqLogOut, MqMoon, MqSettings, MqSun, MqUser, useTheme } from '@mirqam/ui'
 import { Link, useNavigate } from 'react-router-dom'
 import { PageHeader } from '../../components/AppShell.jsx'
 import { useI18n } from '../../i18n/index.jsx'
+import { PURCHASES_IN_APP } from '../../lib/platform.js'
 import { useSession } from '../../lib/session.jsx'
 
 const row = 'flex min-h-14 w-full items-center gap-3 px-4 text-start text-sm font-medium transition hover:bg-soft'
@@ -19,7 +20,7 @@ export default function Preferences() {
 
   return (
     <div className="mx-auto grid max-w-xl gap-4">
-      <PageHeader title={t('tabs.settings')} />
+      <PageHeader title={t('tabs.preferences')} />
       <div className="mq-card divide-y divide-line overflow-hidden !p-0">
         <button type="button" className={row} onClick={() => setLocale(locale === 'ar' ? 'en' : 'ar')}>
           <MqLanguage className="h-5 w-5 text-muted" />
@@ -61,7 +62,7 @@ export default function Preferences() {
           {t('auth.logout')}
         </button>
       </div>
-      <p className="text-center text-xs text-muted">{t('brand.name')}</p>
+      <p className="text-center text-xs text-muted">{t(PURCHASES_IN_APP ? 'site.name' : 'brand.name')}</p>
     </div>
   )
 }

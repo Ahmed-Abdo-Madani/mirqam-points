@@ -112,7 +112,7 @@ export function renderSubscriptionEmail(kind, { locale = 'ar', tenantName, data 
     `<h2 style="color:#172740;margin:0 0 12px">${esc(subject)}</h2>`,
     ...lines.map((x) => `<p style="margin:0 0 10px">${esc(x)}</p>`),
     `<p style="margin:20px 0"><a href="${esc(url)}" style="background:#172740;color:#fff;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700">${esc(cta)}</a></p>`,
-    `<p style="color:#69788a;font-size:12px;margin:24px 0 0">${l === 'ar' ? 'مرقام نقاط — برامج الولاء وبطاقات الهدايا' : 'Mirqam Points — loyalty programs and gift cards'}</p>`,
+    `<p style="color:#69788a;font-size:12px;margin:24px 0 0">${l === 'ar' ? 'مرقام ولاء — برامج الولاء وبطاقات الهدايا' : 'Mirqam Loyalty — loyalty programs and gift cards'}</p>`,
     '</div>',
   ].join('')
   return { subject, html }
