@@ -58,7 +58,7 @@ const base = {
     until: 'صالح حتى',
   },
   // Titles and descriptions of the public pages, shared with the server-rendered <head>.
-  meta: { title: 'مرقام نقاط | برامج الولاء وبطاقات الهدايا', pages: seoCopy.ar, notFound: NOT_FOUND_TITLE.ar },
+  meta: { title: 'مرقام ولاء | برامج الولاء وبطاقات الهدايا', pages: seoCopy.ar, notFound: NOT_FOUND_TITLE.ar },
   brand: { name: 'مرقام نقاط', label: 'نقاط' },
   // The website's name (mirqam.sa calls the product this); brand is the app's store name.
   site: { name: SITE_NAME.ar, label: 'ولاء' },
@@ -150,7 +150,7 @@ const base = {
     startFree: 'ابدأ مجاناً',
     createAccount: 'إنشاء الحساب',
     loginTitle: 'مرحباً بعودتك',
-    loginSubtitle: 'سجّل الدخول إلى لوحة تحكم مرقام نقاط.',
+    loginSubtitle: 'سجّل الدخول إلى لوحة تحكم مرقام ولاء.',
     registerTitle: 'أنشئ حساب متجرك',
     registerSubtitle: 'حساب واحد لإدارة برامج الولاء وفريق العمل.',
     name: 'الاسم',
@@ -181,7 +181,7 @@ const base = {
     label: 'التنقل الرئيسي',
     home: 'الرئيسية',
     scan: 'مسح',
-    settings: 'الإعدادات',
+    preferences: 'التفضيلات',
   },
 
   preferences: {
@@ -522,7 +522,7 @@ const base = {
     payload_too_large: 'البيانات المرسلة كبيرة جداً.',
     internal_error: 'حدث خطأ من جهتنا. حاول بعد قليل.',
     db_unavailable: 'الخدمة غير متاحة مؤقتاً. حاول بعد قليل.',
-    maintenance: 'نُحدّث مرقام نقاط الآن، والتعديلات متوقفة لبضع دقائق. حاول مجددًا بعد قليل.',
+    maintenance: 'نُحدّث مرقام ولاء الآن، والتعديلات متوقفة لبضع دقائق. حاول مجددًا بعد قليل.',
   },
 }
 
