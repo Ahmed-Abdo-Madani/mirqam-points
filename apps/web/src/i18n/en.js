@@ -58,7 +58,7 @@ const base = {
     until: 'Valid until',
   },
   // Titles and descriptions of the public pages, shared with the server-rendered <head>.
-  meta: { title: 'Mirqam Points | Loyalty programs & gift cards', pages: seoCopy.en, notFound: NOT_FOUND_TITLE.en },
+  meta: { title: 'Mirqam Loyalty | Loyalty programs & gift cards', pages: seoCopy.en, notFound: NOT_FOUND_TITLE.en },
   brand: { name: 'Mirqam Points', label: 'Points' },
   // The website's name (mirqam.sa calls the product this); brand is the app's store name.
   site: { name: SITE_NAME.en, label: 'Loyalty' },
@@ -156,7 +156,7 @@ const base = {
     startFree: 'Start free',
     createAccount: 'Create account',
     loginTitle: 'Welcome back',
-    loginSubtitle: 'Sign in to the Mirqam Points dashboard.',
+    loginSubtitle: 'Sign in to the Mirqam Loyalty dashboard.',
     registerTitle: 'Create your store account',
     registerSubtitle: 'One account to run your loyalty programs and team.',
     name: 'Name',
@@ -187,7 +187,7 @@ const base = {
     label: 'Main navigation',
     home: 'Home',
     scan: 'Scan',
-    settings: 'Settings',
+    preferences: 'Preferences',
   },
 
   preferences: {
@@ -528,7 +528,7 @@ const base = {
     payload_too_large: 'The request is too large.',
     internal_error: 'Something went wrong on our side. Please try again shortly.',
     db_unavailable: 'Service temporarily unavailable. Please try again shortly.',
-    maintenance: 'Mirqam Points is being upgraded. Changes are paused for a few minutes; please try again shortly.',
+    maintenance: 'Mirqam Loyalty is being upgraded. Changes are paused for a few minutes; please try again shortly.',
   },
 }
 

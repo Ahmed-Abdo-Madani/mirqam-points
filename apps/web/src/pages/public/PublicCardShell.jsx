@@ -16,8 +16,8 @@ export default function PublicCardShell({ children }) {
         {children}
       </main>
       <footer className="mt-10 flex flex-col items-center gap-2 text-center text-xs text-muted">
-        <Link to="/" aria-label={t('brand.name')}>
-          <Logo className="h-8" label={t('brand.label')} alt={t('brand.name')} />
+        <Link to="/" aria-label={t('site.name')}>
+          <Logo className="h-8" label={t('site.label')} alt={t('site.name')} />
         </Link>
         <nav className="flex gap-4">
           <Link to="/privacy" className="hover:text-accent">

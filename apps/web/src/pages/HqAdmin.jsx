@@ -56,7 +56,7 @@ export default function HqAdmin() {
       <div className="mx-auto max-w-7xl space-y-6">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <Logo label={t('brand.label')} />
+            <Logo label={t('site.label')} />
             <h1 className="text-2xl font-bold">{t('hq.title')}</h1>
           </div>
           <div className="flex items-center gap-4">

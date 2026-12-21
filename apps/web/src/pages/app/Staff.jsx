@@ -126,14 +126,18 @@ export default function Staff() {
           <ul className="divide-y divide-line">
             {data?.items.map((s) => (
               <li key={s.id} className="flex flex-wrap items-center gap-4 px-6 py-4">
-                <Avatar name={s.name} size={40} />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-semibold">
-                    {s.name} {s.id === me.user.id && <span className="text-xs font-normal text-muted">({t('staff.you')})</span>}
-                  </p>
-                  <p className="truncate text-xs text-muted" dir="ltr">
-                    {s.email}
-                  </p>
+                {/* Takes a line of its own on a phone; the role and remove controls wrap below it.
+                    Not `grow basis-*`: .st-app .grow in studio.css resets the basis to 0. */}
+                <div className="flex min-w-0 flex-[1_1_16rem] items-center gap-4">
+                  <Avatar name={s.name} size={40} />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-semibold">
+                      {s.name} {s.id === me.user.id && <span className="text-xs font-normal text-muted">({t('staff.you')})</span>}
+                    </p>
+                    <p className="truncate text-xs text-muted" dir="ltr">
+                      {s.email}
+                    </p>
+                  </div>
                 </div>
                 <span className="hidden text-xs text-muted sm:inline">{t('staff.joined', { date: day(s.joinedAt, locale) })}</span>
                 {isOwner && s.id !== me.user.id ? (
