@@ -33,10 +33,10 @@ describe('the sign-up / sign-in page', () => {
   it('?product=pager: Mirqam Pager headings and panel, not the loyalty card', () => {
     session.value = { status: 'anon', me: null }
     const html = render('/register?product=pager')
-    expect(html).toContain('أنشئ حسابك في بيجر مرقام')
+    expect(html).toContain('أنشئ حسابك في مرقام بيجر')
     expect(html).toContain('نادِ عميلك حين يجهز طلبه.')
     expect(html).not.toContain('كم ختم باقي')
-    expect(render('/login?product=pager', 'login')).toContain('سجّل الدخول إلى بيجر مرقام')
+    expect(render('/login?product=pager', 'login')).toContain('سجّل الدخول إلى مرقام بيجر')
   })
 
   it('without product: the loyalty page as before', () => {

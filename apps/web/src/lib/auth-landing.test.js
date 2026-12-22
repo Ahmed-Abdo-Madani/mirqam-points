@@ -61,9 +61,9 @@ describe('where a sign-up or sign-in lands', () => {
 describe('pager sign-up copy', () => {
   it('says Mirqam Pager and the trial, in Arabic and English', () => {
     const vars = { days: 14 }
-    expect(translate('ar', 'auth.pager.registerTitle', vars)).toContain('بيجر مرقام')
+    expect(translate('ar', 'auth.pager.registerTitle', vars)).toContain('مرقام بيجر')
     expect(translate('ar', 'auth.pager.registerSubtitle', vars)).toContain('14')
-    expect(translate('ar', 'auth.pager.loginTitle', vars)).toContain('بيجر مرقام')
+    expect(translate('ar', 'auth.pager.loginTitle', vars)).toContain('مرقام بيجر')
     expect(translate('en', 'auth.pager.registerTitle', vars)).toContain('Mirqam Pager')
     expect(translate('en', 'auth.pager.registerSubtitle', vars)).toContain('14-day free trial')
     expect(translate('en', 'auth.pager.loginTitle', vars)).toContain('Mirqam Pager')

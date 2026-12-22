@@ -1,4 +1,4 @@
-/* Mirqam Pager (بيجر مرقام) — standalone plan catalog. The single place prices live:
+/* Mirqam Pager (مرقام بيجر) — standalone plan catalog. The single place prices live:
    the pricing cards, the API's offers and the billing seed all read these numbers.
    Prices are per branch, in halalas, and are the full amount charged: nothing is
    added at checkout.
