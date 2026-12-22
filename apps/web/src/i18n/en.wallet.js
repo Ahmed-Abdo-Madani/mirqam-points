@@ -118,7 +118,16 @@ export default {
     redeemed: '{amount} charged',
     remaining: 'Remaining balance',
   },
-  legal: { privacy: 'Privacy Policy', terms: 'Terms', support: 'Support', deleteAccount: 'Delete account' },
+  legal: {
+    privacy: 'Privacy Policy',
+    terms: 'Terms',
+    support: 'Support',
+    deleteAccount: 'Delete account',
+    measurementOn: 'Measurement is on in this browser.',
+    measurementOff: 'Measurement is off in this browser.',
+    measurementStop: 'Turn measurement off',
+    measurementStart: 'Turn measurement on',
+  },
   settings: {
     deleteSocialConfirm: 'Confirm deletion with recent sign-in',
     deleteSocialAgain: 'For linked accounts: sign in again below, then return to Settings to confirm deletion within five minutes.',

@@ -2419,10 +2419,6 @@ body:has(.st) .mirqam-wa::after {
   }
 }
 
-/* Clear of the "measurement privacy" button, which sits in the same corner after a choice. */
-html:not([data-wa-docked]) body:has(.st):has(.mq-consent-settings:not([hidden])) .mirqam-wa-wrap {
-  bottom: calc(50px + env(safe-area-inset-bottom));
-}
 /* In English the side menu is on the button's side. */
 @media (min-width: 1024px) {
   html[dir="ltr"] body:has(.st-app) .mirqam-wa-wrap {

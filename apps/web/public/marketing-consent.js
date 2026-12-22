@@ -1,21 +1,22 @@
-/* Public-site measurement only. Never inspect forms, identity, or application data. */
+/* Public-site measurement only. Never inspect forms, identity, or application data.
+   On by default; a visitor turns it off on the privacy page (measurement-choice.js). */
 ;(() => {
   'use strict'
   // Website measurement must never execute in a native WebView, even from a copied public page.
-  if (['capacitor:', 'ionic:'].includes(location.protocol) || window.Capacitor?.isNativePlatform?.() || (location.hostname === 'localhost' && window.Capacitor)) return
+  if (['capacitor:', 'ionic:'].includes(location.protocol) || window.Capacitor?.isNativePlatform?.() || (location.hostname === 'localhost' && window.Capacitor))
+    return
   if (/^MirqamNative\//.test(navigator.userAgent || '')) return
   const script = document.currentScript
   const container = script?.dataset.container
   const measurement = script?.dataset.measurement
-  // Google Ads conversion measurement (account 454-414-9956). Loaded only after the visitor accepts measurement.
+  // Google Ads conversion measurement (account 454-414-9956).
   const adsId = 'AW-18506044918'
   const adsLead = adsId + '/l3dLCOHx_68dEParr_hE'
-  const adsActions = ['signup_click', 'contact_whatsapp_click', 'contact_email_click']
+  const adsActions = ['signup_click', 'contact_whatsapp_click', 'contact_phone_click', 'contact_email_click']
   const publicPage = () => location.pathname === '/' || location.pathname === '/mirqam-marketing.html' || /^\/blog\/[a-z0-9-]+\.html$/.test(location.pathname)
   if (!container || !measurement || !publicPage()) return
   const key = 'mirqam-analytics-consent-v1'
   let loaded = false
-  let granted = false
   const read = () => {
     try {
       return localStorage.getItem(key)
@@ -23,11 +24,8 @@
       return null
     }
   }
-  const save = (value) => {
-    try {
-      localStorage.setItem(key, value)
-    } catch {}
-  }
+  // The cookie carries a refusal from the privacy page of any mirqam.sa site.
+  const refused = () => read() === 'denied' || /(?:^|;\s*)mirqam-measurement=off(?:;|$)/.test(document.cookie)
   const cleanReferrer = () => {
     try {
       return new URL(document.referrer).origin + '/'
@@ -39,11 +37,48 @@
   const gtag = function () {
     window.dataLayer.push(arguments)
   }
+  const denied = { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }
+  const granted = { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied' }
+  // In these countries nothing is stored on the device unless the visitor turned measurement on.
+  const eeaRegions = [
+    'AT',
+    'BE',
+    'BG',
+    'HR',
+    'CY',
+    'CZ',
+    'DK',
+    'EE',
+    'FI',
+    'FR',
+    'DE',
+    'GR',
+    'HU',
+    'IS',
+    'IE',
+    'IT',
+    'LV',
+    'LI',
+    'LT',
+    'LU',
+    'MT',
+    'NL',
+    'NO',
+    'PL',
+    'PT',
+    'RO',
+    'SK',
+    'SI',
+    'ES',
+    'SE',
+    'GB',
+  ]
+  gtag('consent', 'default', { ...denied, region: eeaRegions })
+  gtag('consent', 'default', refused() ? denied : granted)
   const load = () => {
-    granted = true
-    if (loaded || !publicPage()) return
+    if (read() === 'granted') gtag('consent', 'update', granted)
+    if (loaded) return
     loaded = true
-    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'denied', ad_personalization: 'denied' })
     const page = new URL(location.origin + location.pathname)
     // Campaign labels are explicit marketing metadata, not arbitrary URL parameters.
     for (const name of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
@@ -70,91 +105,70 @@
     gtag('js', new Date())
     gtag('config', adsId, { allow_google_signals: false, allow_ad_personalization_signals: false })
   }
-  const panel = document.createElement('aside')
-  panel.className = 'mq-consent'
-  panel.dir = 'rtl'
-  panel.setAttribute('aria-label', 'خيارات قياس الزيارات')
-  const text = document.createElement('p')
-  text.textContent =
-    'نستخدم Google Analytics وقياس تحويلات إعلانات Google بعد موافقتك لفهم زيارات الصفحات العامة وفعالية الإعلانات وتحسينها. يمكنك القبول أو الرفض وتغيير اختيارك لاحقًا.'
-  const accept = document.createElement('button')
-  accept.type = 'button'
-  accept.textContent = 'قبول القياس'
-  const reject = document.createElement('button')
-  reject.type = 'button'
-  reject.textContent = 'رفض القياس'
-  const settings = document.createElement('button')
-  settings.type = 'button'
-  settings.className = 'mq-consent-settings'
-  settings.textContent = 'خصوصية القياس'
-  settings.onclick = () => {
-    panel.hidden = false
-    settings.hidden = true
-  }
-  accept.onclick = () => {
-    save('granted')
-    load()
-    panel.hidden = true
-    settings.hidden = false
-  }
-  reject.onclick = () => {
-    save('denied')
-    granted = false
-    window['ga-disable-' + measurement] = true
-    gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
+  const sync = () => {
+    const off = refused()
+    window['ga-disable-' + measurement] = off || !publicPage()
+    window['ga-disable-' + adsId] = off
+    if (!off) {
+      if (publicPage()) load()
+      return
+    }
+    gtag('consent', 'update', denied)
     for (const cookie of document.cookie.split(';')) {
       const name = cookie.trim().split('=')[0]
       if (name === '_ga' || name.startsWith('_ga_')) document.cookie = name + '=; Max-Age=0; Path=/; Domain=' + location.hostname + '; SameSite=Lax; Secure'
     }
-    panel.hidden = true
-    settings.hidden = false
   }
-  accept.addEventListener('click', () => {
-    window['ga-disable-' + measurement] = false
-    if (loaded) gtag('consent', 'update', { analytics_storage: 'granted' })
-  })
-  panel.append(text, accept, reject)
-  const mount = () => {
-    document.body.append(panel, settings)
-    const consent = read()
-    panel.hidden = Boolean(consent)
-    settings.hidden = !consent
-    if (consent === 'granted') load()
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true })
-  else mount()
-  const trackClick = (event) => {
-    if (!granted || !publicPage()) return
-    const anchor = event.target.closest?.('a[href]')
-    if (!anchor) return
-    let target
-    try {
-      target = new URL(anchor.href)
-    } catch {
-      return
+  // Sign-in and the account open in the same document: page measurement stops once the visitor leaves the public pages.
+  for (const name of ['pushState', 'replaceState']) {
+    const original = history[name]
+    history[name] = function () {
+      const result = original.apply(this, arguments)
+      sync()
+      return result
     }
-    let action
-    if (
-      target.origin === location.origin &&
-      (['/register', '/signup'].includes(target.pathname) ||
-        (target.pathname === '/auth' && !target.searchParams.has('login')) ||
-        (target.pathname === '/login' && target.searchParams.get('mode') === 'signup') ||
-        (target.pathname === '/app' && target.hash === '#register'))
-    )
-      action = 'signup_click'
-    else if (target.origin === location.origin && ['/auth', '/login', '/app'].includes(target.pathname)) action = 'login_click'
-    else if (target.protocol === 'mailto:') action = 'contact_email_click'
-    else if (['wa.me', 'api.whatsapp.com'].includes(target.hostname)) action = 'contact_whatsapp_click'
-    else if (target.origin === location.origin && target.pathname === '/blog/index.html') action = 'view_blog'
-    if (action)
-      gtag('event', action, {
-        send_to: measurement,
-        page_location: location.origin + location.pathname,
-        page_referrer: cleanReferrer(),
-        transport_type: 'beacon',
-      })
-    if (adsActions.includes(action)) gtag('event', 'conversion', { send_to: adsLead, value: 1.0, currency: 'SAR', transport_type: 'beacon' })
   }
+  for (const name of ['popstate', 'pageshow', 'mirqam:measurement-choice']) window.addEventListener(name, sync)
+  sync()
+  // The floating call/WhatsApp buttons live in a shadow root, where event.target is only the host
+  // element: read the link from the composed path, or those clicks are never counted.
+  const linkOf = (event) => event.composedPath?.().find((node) => node?.tagName === 'A' && node.href) || event.target?.closest?.('a[href]')
   // Capture phase: the SPA router changes the path while the click bubbles, before a bubbling listener would run.
-  document.addEventListener('click', trackClick, true)
+  document.addEventListener(
+    'click',
+    (event) => {
+      if (refused() || !publicPage()) return
+      const anchor = linkOf(event)
+      if (!anchor) return
+      let target
+      try {
+        target = new URL(anchor.href)
+      } catch {
+        return
+      }
+      let action
+      if (
+        target.origin === location.origin &&
+        (['/register', '/signup'].includes(target.pathname) ||
+          (target.pathname === '/auth' && !target.searchParams.has('login')) ||
+          (target.pathname === '/login' && target.searchParams.get('mode') === 'signup') ||
+          (target.pathname === '/app' && target.hash === '#register'))
+      )
+        action = 'signup_click'
+      else if (target.origin === location.origin && ['/auth', '/login', '/app'].includes(target.pathname)) action = 'login_click'
+      else if (target.protocol === 'mailto:') action = 'contact_email_click'
+      else if (target.protocol === 'tel:') action = 'contact_phone_click'
+      else if (['wa.me', 'api.whatsapp.com'].includes(target.hostname)) action = 'contact_whatsapp_click'
+      else if (target.origin === location.origin && target.pathname === '/blog/index.html') action = 'view_blog'
+      if (action)
+        gtag('event', action, {
+          send_to: measurement,
+          page_location: location.origin + location.pathname,
+          page_referrer: cleanReferrer(),
+          transport_type: 'beacon',
+        })
+      if (adsActions.includes(action)) gtag('event', 'conversion', { send_to: adsLead, value: 1.0, currency: 'SAR', transport_type: 'beacon' })
+    },
+    true,
+  )
 })()
