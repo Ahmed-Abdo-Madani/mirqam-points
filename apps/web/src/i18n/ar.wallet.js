@@ -117,7 +117,16 @@ export default {
     redeemed: 'تم خصم {amount}',
     remaining: 'الرصيد المتبقي',
   },
-  legal: { privacy: 'سياسة الخصوصية', terms: 'الشروط والأحكام', support: 'الدعم', deleteAccount: 'حذف الحساب' },
+  legal: {
+    privacy: 'سياسة الخصوصية',
+    terms: 'الشروط والأحكام',
+    support: 'الدعم',
+    deleteAccount: 'حذف الحساب',
+    measurementOn: 'القياس يعمل في هذا المتصفح.',
+    measurementOff: 'القياس متوقف في هذا المتصفح.',
+    measurementStop: 'إيقاف القياس',
+    measurementStart: 'تشغيل القياس',
+  },
   settings: {
     deleteSocialConfirm: 'تأكيد الحذف بتسجيل الدخول الأخير',
     deleteSocialAgain: 'للحسابات المرتبطة: أعد الدخول أدناه، ثم ارجع إلى الإعدادات لتأكيد الحذف خلال خمس دقائق.',

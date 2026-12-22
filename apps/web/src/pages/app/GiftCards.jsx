@@ -2,6 +2,7 @@ import { Badge, Button, Card, EmptyState, Field, Input, Modal, MqCopy, MqGift, M
 import { normalizePhone, parseMoneyToMinor } from '@mirqam-points/shared'
 import { useState } from 'react'
 import { PageHeader } from '../../components/AppShell.jsx'
+import LoadError from '../../components/LoadError.jsx'
 import Pagination from '../../components/Pagination.jsx'
 import Qr from '../../components/Qr.jsx'
 import { useErrorText, useI18n } from '../../i18n/index.jsx'
@@ -150,7 +151,7 @@ function CardDetail({ id, onClose, onChanged }) {
   const errorText = useErrorText()
   const toast = useToast()
   const { can } = useSession()
-  const { data, reload } = useApi(`/gift-cards/${id}`)
+  const { data, error, reload } = useApi(`/gift-cards/${id}`)
   const idem = useIdempotencyKey(`void|${id}`)
 
   async function act(path, body, opts = {}) {
@@ -166,7 +167,9 @@ function CardDetail({ id, onClose, onChanged }) {
 
   return (
     <Modal open onClose={onClose} size="lg" title={t('gift.detail')} closeLabel={t('common.close')}>
-      {!data ? (
+      {error && !data ? (
+        <LoadError error={error} onRetry={reload} />
+      ) : !data ? (
         <Skeleton />
       ) : (
         <div className="grid gap-5">
@@ -227,7 +230,7 @@ export default function GiftCards() {
   const [open, setOpen] = useState(null)
   const params = new URLSearchParams({ limit: String(PAGE), offset: String(offset) })
   if (status) params.set('status', status)
-  const { data, loading, reload } = useApi(`/gift-cards?${params}`)
+  const { data, loading, error, reload } = useApi(`/gift-cards?${params}`)
 
   return (
     <>
@@ -271,6 +274,8 @@ export default function GiftCards() {
         </div>
         {loading && !data ? (
           <Skeleton className="px-6" />
+        ) : error && !data ? (
+          <LoadError error={error} onRetry={reload} />
         ) : !data?.items.length ? (
           <EmptyState icon={MqGift} title={t('gift.emptyTitle')} desc={t('gift.emptyBody')} />
         ) : (

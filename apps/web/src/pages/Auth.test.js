@@ -34,8 +34,8 @@ describe('the sign-up / sign-in page', () => {
     session.value = { status: 'anon', me: null }
     const html = render('/register?product=pager')
     expect(html).toContain('أنشئ حسابك في مرقام بيجر')
-    expect(html).toContain('MIRQAM PAGER')
-    expect(html).not.toContain('LOYALTY &amp; GIFT CARDS')
+    expect(html).toContain('نادِ عميلك حين يجهز طلبه.')
+    expect(html).not.toContain('كم ختم باقي')
     expect(render('/login?product=pager', 'login')).toContain('سجّل الدخول إلى مرقام بيجر')
   })
 
@@ -43,7 +43,9 @@ describe('the sign-up / sign-in page', () => {
     session.value = { status: 'anon', me: null }
     const html = render('/register')
     expect(html).toContain('أنشئ حساب متجرك')
-    expect(html).toContain('LOYALTY &amp; GIFT CARDS')
+    expect(html).toContain('كم ختم باقي')
+    expect(html).toContain('معاينة ببيانات تجريبية')
+    expect(html).not.toContain('نادِ عميلك حين يجهز طلبه.')
   })
 
   it('a signed-in owner opening the pager link goes straight to the pager page; an explicit next wins', () => {

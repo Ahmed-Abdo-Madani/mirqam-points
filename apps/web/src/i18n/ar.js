@@ -5,6 +5,7 @@ import { bridgeCopy } from '../../../api/src/pos-bridge/copy.mjs'
 import billing from './ar.billing.js'
 import campaigns from './ar.campaigns.js'
 import pager from './ar.pager.js'
+import studio from './ar.studio.js'
 import wallet from './ar.wallet.js'
 import { mergeDict } from './merge.js'
 
@@ -45,7 +46,7 @@ const base = {
     couponApplied: 'تم تطبيق الخصم. راجع السعر قبل الدفع.',
     discount: 'الخصم',
     title: 'الاشتراك والمدفوعات',
-    vat: 'جميع الأسعار بالريال السعودي وشاملة ضريبة القيمة المضافة.',
+    vat: 'جميع الأسعار بالريال السعودي، والسعر المعروض هو المبلغ الكامل.',
     monthly: 'الاشتراك الشهري',
     yearly: 'الاشتراك السنوي',
     sar: 'ر.س',
@@ -57,7 +58,7 @@ const base = {
     until: 'صالح حتى',
   },
   // Titles and descriptions of the public pages, shared with the server-rendered <head>.
-  meta: { title: 'مرقام نقاط | برامج الولاء وبطاقات الهدايا', pages: seoCopy.ar, notFound: NOT_FOUND_TITLE.ar },
+  meta: { title: 'مرقام ولاء | برامج الولاء وبطاقات الهدايا', pages: seoCopy.ar, notFound: NOT_FOUND_TITLE.ar },
   brand: { name: 'مرقام نقاط', label: 'نقاط' },
   // The website's name (mirqam.sa calls the product this); brand is the app's store name.
   site: { name: SITE_NAME.ar, label: 'ولاء' },
@@ -68,6 +69,8 @@ const base = {
     save: 'حفظ',
     edit: 'تعديل',
     loading: 'جارٍ التحميل…',
+    loadFailed: 'تعذّر تحميل هذه الصفحة',
+    retry: 'حاول مرة أخرى',
     next: 'التالي',
     previous: 'السابق',
     pagination: 'التنقل بين الصفحات',
@@ -100,10 +103,21 @@ const base = {
   pass: { points: 'النقاط', stamps: 'الأختام', member: 'العضو' },
 
   landing: {
-    eyebrow: 'من عائلة منصات مرقام',
-    title: 'برنامج ولاء يعيش',
-    titleAccent: 'في محفظة عميلك',
-    subtitle: 'أنشئ بطاقات نقاط وأختام وهدايا تُضاف إلى Apple Wallet وGoogle Wallet بضغطة واحدة، وتتحدث تلقائياً مع كل عملية شراء، دون تطبيق يحمّله عميلك.',
+    viewPricing: 'عرض الباقات والأسعار',
+    pricingTitle: 'باقات مرقام بيجر',
+    loyaltyPricingTitle: 'باقات وعروض مرقام ولاء',
+    loyaltyPricingBody:
+      'تُعد باقات مرقام ولاء حسب نشاطك وعدد فروعك لإنشاء بطاقات النقاط والأختام والهدايا في Apple Wallet وGoogle Wallet. يمكنك إنشاء حساب والبدء مجاناً أو طلب عرض سعر عبر فريق المبيعات.',
+    loyaltyPricingBullets: {
+      wallet: 'بطاقات نقاط وأختام وهدايا في محفظة الجوال بشعار متجرك',
+      branches: 'تسعير مرن حسب النشاط وعدد الفروع',
+      pagerDiscount: 'سعر مخفّض لباقات مرقام بيجر (15 ر.س للأساسية و25 ر.س لبلس شهرياً لكل فرع)',
+    },
+    loyaltyPricingContact: 'طلب عرض عبر واتساب',
+    loyaltyPricingPagerLink: 'استعرض باقات مرقام بيجر',
+    backToFeatures: '← العودة إلى مزايا مرقام ولاء',
+    deviceAlt: 'برامج الولاء في تطبيق مرقام نقاط على الآيفون',
+    previewTitle: 'معاينة بطاقة الأختام في المحفظة',
     proof1: 'بدون تطبيق للعميل',
     proof3: 'عربي أولاً',
     openConsole: 'لوحة التحكم',
@@ -136,7 +150,7 @@ const base = {
     startFree: 'ابدأ مجاناً',
     createAccount: 'إنشاء الحساب',
     loginTitle: 'مرحباً بعودتك',
-    loginSubtitle: 'سجّل الدخول إلى لوحة تحكم مرقام نقاط.',
+    loginSubtitle: 'سجّل الدخول إلى لوحة تحكم مرقام ولاء.',
     registerTitle: 'أنشئ حساب متجرك',
     registerSubtitle: 'حساب واحد لإدارة برامج الولاء وفريق العمل.',
     name: 'الاسم',
@@ -167,7 +181,7 @@ const base = {
     label: 'التنقل الرئيسي',
     home: 'الرئيسية',
     scan: 'مسح',
-    settings: 'الإعدادات',
+    preferences: 'التفضيلات',
   },
 
   preferences: {
@@ -410,11 +424,8 @@ const base = {
 
   footer: {
     blog: 'المدونة',
-    family: 'منصات مرقام',
     bot: 'مرقام بوت',
     marketing: 'مرقام للتسويق',
-    rights: '© {year} شركة مرقام التجارية. جميع الحقوق محفوظة.',
-    paymentMethods: 'طرق الدفع المقبولة',
     pay: {
       mada: 'مدى (mada)',
       visa: 'فيزا (Visa)',
@@ -511,8 +522,8 @@ const base = {
     payload_too_large: 'البيانات المرسلة كبيرة جداً.',
     internal_error: 'حدث خطأ من جهتنا. حاول بعد قليل.',
     db_unavailable: 'الخدمة غير متاحة مؤقتاً. حاول بعد قليل.',
-    maintenance: 'نُحدّث مرقام نقاط الآن، والتعديلات متوقفة لبضع دقائق. حاول مجددًا بعد قليل.',
+    maintenance: 'نُحدّث مرقام ولاء الآن، والتعديلات متوقفة لبضع دقائق. حاول مجددًا بعد قليل.',
   },
 }
 
-export default mergeDict(base, wallet, campaigns, billing, pager)
+export default mergeDict(base, wallet, campaigns, billing, pager, studio)

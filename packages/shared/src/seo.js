@@ -25,6 +25,15 @@ export const OG_IMAGE = {
 /* Titles <= 60 characters, descriptions 120-160 (seo.test.js). */
 export const seoCopy = {
   ar: {
+    pricing: {
+      title: 'باقات وأسعار مرقام بيجر | مرقام ولاء',
+      description: 'قارن أسعار باقات مرقام بيجر الشهرية والسنوية لكل فرع، واطّلع على مزايا تنبيه العملاء وعرض الطلبات الجاهزة قبل بدء التجربة المجانية.',
+    },
+    pricingLoyalty: {
+      title: 'أسعار باقات مرقام ولاء | مرقام ولاء',
+      description:
+        'تعرّف على خيارات الاشتراك وعروض الأسعار لمرقام ولاء لإدارة بطاقات النقاط والأختام والهدايا في Apple Wallet وGoogle Wallet، مع روابط باقات بيجر.',
+    },
     home: {
       title: 'مرقام ولاء | بطاقات نقاط وأختام وهدايا في محفظة الجوال',
       description: 'أنشئ لمتجرك بطاقات نقاط وأختام وهدايا يضيفها عميلك إلى Apple Wallet وGoogle Wallet، ويتحدث رصيدها مع كل عملية شراء دون تطبيق يحمّله.',
@@ -48,6 +57,16 @@ export const seoCopy = {
     },
   },
   en: {
+    pricing: {
+      title: 'Mirqam Pager pricing | Mirqam Loyalty',
+      description:
+        'Compare Mirqam Pager monthly and annual plans by branch and review customer notifications and ready-order displays before starting a free trial.',
+    },
+    pricingLoyalty: {
+      title: 'Mirqam Loyalty pricing | Mirqam Loyalty',
+      description:
+        'Explore Mirqam Loyalty subscription options and tailored quotes for Apple Wallet and Google Wallet points, stamp and gift cards, plus Mirqam Pager plans.',
+    },
     home: {
       title: 'Mirqam Loyalty | Points, stamp and gift cards in the wallet',
       description:
@@ -79,10 +98,16 @@ export const seoCopy = {
 /* Public, indexable documents of the console → their copy key. */
 export const INDEXABLE_PAGES = {
   '/': 'home',
+  '/pricing': 'pricing',
+  '/pricing/loyalty': 'pricingLoyalty',
   '/privacy': 'privacy',
   '/terms': 'terms',
   '/support': 'support',
   '/delete-account': 'deleteAccount',
+}
+
+export const REDIRECTS = {
+  '/pricing/pager': '/pricing',
 }
 
 /* Every other path the console's router renders (apps/web/src/App.jsx). They
@@ -106,6 +131,7 @@ export function trimTrailingSlashes(path) {
 export function classifyPath(path) {
   if (path.length > MAX_PATH_LENGTH) return { status: 404, indexable: false, page: null }
   const p = trimTrailingSlashes(path)
+  if (REDIRECTS[p]) return { status: 301, indexable: false, page: INDEXABLE_PAGES[REDIRECTS[p]] || null, location: REDIRECTS[p] }
   const page = INDEXABLE_PAGES[p] || null
   if (page && p !== path) return { status: 301, indexable: false, page, location: p }
   if (page) return { status: 200, indexable: true, page }

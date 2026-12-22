@@ -76,7 +76,10 @@ describe('seo copy', () => {
   })
 
   it('classifies console paths: public, private (noindex) or not found', () => {
-    for (const p of ['/', '/privacy', '/terms', '/support', '/delete-account']) expect(classifyPath(p), p).toMatchObject({ status: 200, indexable: true })
+    for (const p of ['/', '/pricing', '/pricing/loyalty', '/privacy', '/terms', '/support', '/delete-account'])
+      expect(classifyPath(p), p).toMatchObject({ status: 200, indexable: true })
+    expect(classifyPath('/pricing/pager')).toEqual({ status: 301, indexable: false, page: 'pricing', location: '/pricing' })
+    expect(classifyPath('/pricing/pager/')).toEqual({ status: 301, indexable: false, page: 'pricing', location: '/pricing' })
     expect(classifyPath('/terms/')).toEqual({ status: 301, indexable: false, page: 'terms', location: '/terms' })
     expect(classifyPath('/privacy//')).toMatchObject({ status: 301, location: '/privacy' })
     expect(classifyPath('//privacy').status).toBe(404)
@@ -112,6 +115,20 @@ describe('renderShell', () => {
     expect(ld['@graph'][2].alternateName).toContain('Mirqam Points')
     expect(html).toContain(`<meta property="og:site_name" content="${SITE_NAME.ar}" />`)
     expect(html).not.toMatch(/site-verification|msvalidate/)
+  })
+
+  it('pricing pages get structured data with breadcrumb and product schema', () => {
+    const pager = renderShell(SHELL, '/pricing', config)
+    expect(pager.status).toBe(200)
+    expect(pager.html).toContain('<link rel="canonical" href="https://loyalty.mirqam.sa/pricing" />')
+    const pagerLd = JSON.parse(pager.html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])
+    expect(pagerLd['@graph'].map((n) => n['@type'])).toEqual(['BreadcrumbList', 'SoftwareApplication'])
+    const loyalty = renderShell(SHELL, '/pricing/loyalty', config)
+    expect(loyalty.status).toBe(200)
+    expect(loyalty.html).toContain(`<title>${seoCopy.ar.pricingLoyalty.title}</title>`)
+    expect(loyalty.html).toContain('<link rel="canonical" href="https://loyalty.mirqam.sa/pricing/loyalty" />')
+    const loyaltyLd = JSON.parse(loyalty.html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])
+    expect(loyaltyLd['@graph'].map((n) => n['@type'])).toEqual(['BreadcrumbList', 'SoftwareApplication'])
   })
 
   it('legal pages get their own title, canonical and breadcrumb', () => {

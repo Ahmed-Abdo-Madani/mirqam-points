@@ -2,6 +2,7 @@ import { Avatar, Badge, Button, Card, EmptyState, Field, Input, Modal, MqArrowRi
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import EntriesTable from '../../components/EntriesTable.jsx'
+import LoadError from '../../components/LoadError.jsx'
 import Qr from '../../components/Qr.jsx'
 import TransactionModal from '../../components/TransactionModal.jsx'
 import { useErrorText, useI18n } from '../../i18n/index.jsx'
@@ -227,7 +228,14 @@ export default function MemberDetail() {
   const errorText = useErrorText()
   const toast = useToast()
 
-  if (member.error) {
+  // A member that is gone reads as "not found"; any other failure says so and offers a retry.
+  if (member.error && (member.error.status === 404 || !member.data)) {
+    if (member.error.status !== 404)
+      return (
+        <Card>
+          <LoadError error={member.error} onRetry={member.reload} />
+        </Card>
+      )
     return (
       <Card>
         <EmptyState
@@ -242,6 +250,12 @@ export default function MemberDetail() {
       </Card>
     )
   }
+  if (programs.error && !programs.data)
+    return (
+      <Card>
+        <LoadError error={programs.error} onRetry={programs.reload} />
+      </Card>
+    )
   if (!member.data || !programs.data) return <Skeleton rows={3} />
 
   const m = member.data

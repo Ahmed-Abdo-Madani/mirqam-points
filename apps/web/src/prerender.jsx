@@ -17,6 +17,8 @@ import Legal from './pages/public/Legal.jsx'
 
 const ELEMENTS = {
   home: () => <Landing />,
+  pricing: () => <Landing pricingOnly />,
+  pricingLoyalty: () => <Landing pricingLoyalty />,
   privacy: () => <Legal doc="privacy" />,
   terms: () => <Legal doc="terms" />,
   support: () => <Legal doc="support" />,

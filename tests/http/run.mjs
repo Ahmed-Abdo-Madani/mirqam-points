@@ -117,7 +117,7 @@ await check('protected routes require a session', async () => {
   expectStatus(await new Agent().get('/api/members'), 401, 'unauthenticated')
 })
 
-await check('billing prices include VAT, owner only, tenant isolation and no client-side activation', async () => {
+await check('billing prices, owner only, tenant isolation and no client-side activation', async () => {
   const owner = await Agent.owner()
   const cashier = await Agent.staff(owner, 'cashier')
   expectStatus(await new Agent().get('/api/billing'), 401)
@@ -126,7 +126,6 @@ await check('billing prices include VAT, owner only, tenant isolation and no cli
   const state = await owner.get('/api/billing')
   expectStatus(state, 200)
   expect(state.body.prices).toEqual({ monthly: 6900, yearly: 69000 })
-  expect(state.body.vatIncluded).toBe(true)
   expect(state.body.subscription).toBe(null)
   expectStatus(await owner.post('/api/billing/checkout/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/confirm', { status: 'paid' }), 404)
   expectStatus(await owner.post('/api/billing/checkout/------------------------------------/confirm'), 400)

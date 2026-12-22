@@ -82,6 +82,9 @@ export default function App() {
         <Route path="/hq-admin" element={<HqAdmin />} />
         {/* The native app is the merchant console: it opens straight into it. */}
         <Route path="/" element={NATIVE ? <Navigate to="/app" replace /> : <Landing />} />
+        <Route path="/pricing" element={NATIVE ? <Navigate to="/app" replace /> : <Landing pricingOnly />} />
+        <Route path="/pricing/pager" element={<Navigate to="/pricing" replace />} />
+        <Route path="/pricing/loyalty" element={NATIVE ? <Navigate to="/app" replace /> : <Landing pricingLoyalty />} />
         <Route path="/p/:token" element={<PassPage />} />
         <Route path="/gift/:token" element={<GiftPage />} />
         <Route path="/join/:slug/:programId" element={<JoinPage />} />

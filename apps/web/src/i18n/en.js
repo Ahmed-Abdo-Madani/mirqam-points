@@ -5,6 +5,7 @@ import { bridgeCopy } from '../../../api/src/pos-bridge/copy.mjs'
 import billing from './en.billing.js'
 import campaigns from './en.campaigns.js'
 import pager from './en.pager.js'
+import studio from './en.studio.js'
 import wallet from './en.wallet.js'
 import { mergeDict } from './merge.js'
 
@@ -45,7 +46,7 @@ const base = {
     couponApplied: 'Discount applied. Review the price before paying.',
     discount: 'Discount',
     title: 'Subscription and payments',
-    vat: 'All prices are in SAR and include VAT.',
+    vat: 'All prices are in SAR, and the price shown is the full price.',
     monthly: 'Monthly subscription',
     yearly: 'Annual subscription',
     sar: 'SAR',
@@ -57,7 +58,7 @@ const base = {
     until: 'Valid until',
   },
   // Titles and descriptions of the public pages, shared with the server-rendered <head>.
-  meta: { title: 'Mirqam Points | Loyalty programs & gift cards', pages: seoCopy.en, notFound: NOT_FOUND_TITLE.en },
+  meta: { title: 'Mirqam Loyalty | Loyalty programs & gift cards', pages: seoCopy.en, notFound: NOT_FOUND_TITLE.en },
   brand: { name: 'Mirqam Points', label: 'Points' },
   // The website's name (mirqam.sa calls the product this); brand is the app's store name.
   site: { name: SITE_NAME.en, label: 'Loyalty' },
@@ -68,6 +69,8 @@ const base = {
     save: 'Save',
     edit: 'Edit',
     loading: 'Loading…',
+    loadFailed: 'Could not load this page',
+    retry: 'Try again',
     next: 'Next',
     previous: 'Previous',
     pagination: 'Pagination',
@@ -100,11 +103,21 @@ const base = {
   pass: { points: 'Points', stamps: 'Stamps', member: 'Member' },
 
   landing: {
-    eyebrow: 'Part of the Mirqam platform family',
-    title: 'A loyalty program that lives',
-    titleAccent: "in your customer's wallet",
-    subtitle:
-      'Create points, stamp and gift cards that add to Apple Wallet and Google Wallet in one tap and update with every purchase. Your customers install no app.',
+    viewPricing: 'View plans and pricing',
+    pricingTitle: 'Mirqam Pager plans',
+    loyaltyPricingTitle: 'Mirqam Loyalty plans & quotes',
+    loyaltyPricingBody:
+      'Mirqam Loyalty plans are tailored to your business and branch count for Apple Wallet and Google Wallet points, stamp and gift cards. Create an account to start free or request a quote from our sales team.',
+    loyaltyPricingBullets: {
+      wallet: 'Branded Apple Wallet and Google Wallet points, stamp and gift cards',
+      branches: 'Flexible quoting tailored to your store and branches',
+      pagerDiscount: 'Discounted Mirqam Pager add-on pricing (SAR 15 Basic / SAR 25 Plus per branch/month)',
+    },
+    loyaltyPricingContact: 'Request quote on WhatsApp',
+    loyaltyPricingPagerLink: 'View Mirqam Pager plans',
+    backToFeatures: '← Back to Mirqam Loyalty features',
+    deviceAlt: 'Loyalty programmes in the Mirqam Points iPhone app',
+    previewTitle: 'Preview a stamp card in the wallet',
     proof1: 'No customer app',
     proof3: 'Arabic-first',
     openConsole: 'Dashboard',
@@ -143,7 +156,7 @@ const base = {
     startFree: 'Start free',
     createAccount: 'Create account',
     loginTitle: 'Welcome back',
-    loginSubtitle: 'Sign in to the Mirqam Points dashboard.',
+    loginSubtitle: 'Sign in to the Mirqam Loyalty dashboard.',
     registerTitle: 'Create your store account',
     registerSubtitle: 'One account to run your loyalty programs and team.',
     name: 'Name',
@@ -174,7 +187,7 @@ const base = {
     label: 'Main navigation',
     home: 'Home',
     scan: 'Scan',
-    settings: 'Settings',
+    preferences: 'Preferences',
   },
 
   preferences: {
@@ -417,11 +430,8 @@ const base = {
 
   footer: {
     blog: 'Blog',
-    family: 'Mirqam platforms',
     bot: 'Mirqam Bot',
     marketing: 'Mirqam Marketing',
-    rights: '© {year} Mirqam Company Commercial. All rights reserved.',
-    paymentMethods: 'Accepted payment methods',
     pay: {
       mada: 'mada',
       visa: 'Visa',
@@ -518,8 +528,8 @@ const base = {
     payload_too_large: 'The request is too large.',
     internal_error: 'Something went wrong on our side. Please try again shortly.',
     db_unavailable: 'Service temporarily unavailable. Please try again shortly.',
-    maintenance: 'Mirqam Points is being upgraded. Changes are paused for a few minutes; please try again shortly.',
+    maintenance: 'Mirqam Loyalty is being upgraded. Changes are paused for a few minutes; please try again shortly.',
   },
 }
 
-export default mergeDict(base, wallet, campaigns, billing, pager)
+export default mergeDict(base, wallet, campaigns, billing, pager, studio)

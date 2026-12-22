@@ -4,6 +4,7 @@
 import { Badge, Button, Card, EmptyState, Field, Input, Modal, MqBell, MqMegaphone, Select, Skeleton, Textarea, useToast } from '@mirqam/ui'
 import { useState } from 'react'
 import { PageHeader } from '../../components/AppShell.jsx'
+import LoadError from '../../components/LoadError.jsx'
 import Pagination from '../../components/Pagination.jsx'
 import { useErrorText, useI18n } from '../../i18n/index.jsx'
 import { api, useApi, useIdempotencyKey } from '../../lib/api.js'
@@ -161,11 +162,13 @@ function Composer({ programs, onSent }) {
 function History({ refreshKey }) {
   const { t, locale } = useI18n()
   const [offset, setOffset] = useState(0)
-  const { data, loading } = useApi(`/campaigns?limit=${PAGE}&offset=${offset}&v=${refreshKey}`)
+  const { data, loading, error, reload } = useApi(`/campaigns?limit=${PAGE}&offset=${offset}&v=${refreshKey}`)
   return (
     <Card title={t('campaigns.history')} bodyClass="">
       {loading && !data ? (
         <Skeleton className="px-6" rows={2} />
+      ) : error && !data ? (
+        <LoadError error={error} onRetry={reload} />
       ) : data?.items.length ? (
         <>
           <ul className="divide-y divide-line">
@@ -203,6 +206,10 @@ export default function Campaigns() {
       <div className="grid gap-6">
         {programs.loading && !programs.data ? (
           <Skeleton className="px-6" rows={2} />
+        ) : programs.error && !programs.data ? (
+          <Card>
+            <LoadError error={programs.error} onRetry={programs.reload} />
+          </Card>
         ) : active.length ? (
           <Composer programs={active} onSent={() => setRefreshKey((k) => k + 1)} />
         ) : (

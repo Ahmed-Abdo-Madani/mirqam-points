@@ -1,0 +1,14 @@
+{
+  "name": "mirqam-points-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Production-like test environment and shop, counter and customer journeys for Mirqam Loyalty.",
+  "scripts": {
+    "stack": "node stack/up.mjs",
+    "stack:reset": "node stack/up.mjs --reset",
+    "stack:down": "node stack/down.mjs",
+    "journeys": "playwright test",
+    "report": "node tools/report.mjs"
+  },
+  "devDependencies": { "@playwright/test": "1.65.0" }
+}

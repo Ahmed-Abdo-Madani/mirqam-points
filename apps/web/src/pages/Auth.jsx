@@ -1,9 +1,11 @@
-import { Button, Field, Input, Logo, MqCheck, Pattern, ThemeToggle } from '@mirqam/ui'
+import { Button, Field, Input, ThemeToggle } from '@mirqam/ui'
 import { PAGER_TRIAL_DAYS } from '@mirqam-points/shared'
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { LocaleToggle } from '../components/AppShell.jsx'
-import PassPreview from '../components/PassPreview.jsx'
+import DevicePreview from '../components/DevicePreview.jsx'
+import StudioBrand from '../components/StudioBrand.jsx'
+import StudioIcon from '../components/StudioIcon.jsx'
 import { useErrorText, useI18n } from '../i18n/index.jsx'
 import { api } from '../lib/api.js'
 import { authLanding, authProduct, forgetLanding, rememberLanding } from '../lib/auth-landing.js'
@@ -79,65 +81,42 @@ export default function Auth({ mode }) {
   }
 
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[1fr_minmax(0,560px)]">
-      <section className="mp-welcome relative m-3 hidden overflow-hidden rounded-[28px] text-white lg:flex lg:flex-col lg:justify-between lg:p-12">
-        <Pattern variant="waves" opacity={0.1} className="text-brand-300" />
-        <Link to="/" className="relative" aria-label={t('brand.name')}>
-          <Logo inverse className="h-12" label={t('brand.label')} sublabel={pager ? 'MIRQAM PAGER' : 'LOYALTY & GIFT CARDS'} alt={t('brand.name')} />
-        </Link>
-        <div className="relative max-w-md">
-          <h2 className="text-3xl font-bold leading-snug">{t(pk('panelTitle'), days)}</h2>
-          <ul className="mt-6 grid gap-3 text-sm text-navy-100">
-            {['panel1', 'panel2', 'panel3'].map((k) => (
-              <li key={k} className="flex items-center gap-2.5">
-                <MqCheck className="h-4 w-4 text-brand-300" />
-                {t(pk(k), days)}
-              </li>
-            ))}
-          </ul>
-        </div>
-        {pager ? (
-          <span aria-hidden="true" />
-        ) : (
-          <PassPreview
-            className="relative"
-            merchant={t('landing.demoMerchant')}
-            programName={t('landing.demoPointsProgram')}
-            balance={1250}
-            memberName={t('landing.demoMember')}
-            labels={{ balance: t('pass.points'), member: t('pass.member') }}
-          />
-        )}
-      </section>
-
-      <section className="flex flex-col px-5 py-6 sm:px-10">
-        <div className="flex items-center justify-between gap-3">
-          <Link to="/" className="lg:invisible" aria-label={t('brand.name')}>
-            <Logo className="h-10" label={t('brand.label')} alt={t('brand.name')} />
+    <div className="st st-gate gate">
+      <section className="gate-side">
+        <div className="between">
+          <Link to="/" aria-label={t('site.name')}>
+            <StudioBrand label={t(pager ? 'nav.pager' : 'site.label')} alt={t('site.name')} />
           </Link>
-          <div className="flex gap-2">
+          <div className="prefs">
             <LocaleToggle />
             <ThemeToggle labels={{ toDark: t('common.darkMode'), toLight: t('common.lightMode') }} />
           </div>
         </div>
 
-        <main id="main" className="mx-auto my-auto w-full max-w-[420px] py-10">
-          <h1 className="text-[28px] font-bold">{t(titleKey, days)}</h1>
-          <p className="mt-2 text-sm text-muted">{t(subtitleKey, days)}</p>
+        <main id="main" className="st-main gate-card stack">
+          <StudioIcon name={pager ? 'bell' : 'user'} className="emblem" />
+          <h1>
+            {pager || register ? (
+              t(titleKey, days)
+            ) : (
+              <>
+                {t('studio.auth.hello')} <em>{t('site.name')}</em>
+              </>
+            )}
+          </h1>
+          <p>{t(subtitleKey, days)}</p>
 
-          <div className="mt-6 grid gap-3">
-            {providers.map((provider) => (
-              <a
-                key={provider}
-                className="rounded-xl border border-line bg-surface px-4 py-3 text-center font-semibold text-ink focus-visible:outline-accent"
-                href={'/api/auth/social/' + provider}
-                onClick={() => rememberLanding(landing)}
-              >
-                {t(provider === 'google' ? 'auth.google' : 'auth.github')}
-              </a>
-            ))}
-          </div>
-          <form onSubmit={submit} className="mt-8 grid gap-4" noValidate>
+          {providers.length > 0 && (
+            <>
+              {providers.map((provider) => (
+                <a key={provider} className="btn line" href={'/api/auth/social/' + provider} onClick={() => rememberLanding(landing)}>
+                  {t(provider === 'google' ? 'auth.google' : 'auth.github')}
+                </a>
+              ))}
+              <p className="gate-or">{t('studio.auth.or')}</p>
+            </>
+          )}
+          <form onSubmit={submit} className="grid gap-4" noValidate>
             {register && (
               <>
                 <Field label={t('auth.name')} error={fields.name}>
@@ -175,30 +154,55 @@ export default function Auth({ mode }) {
           </form>
 
           {REGISTRATION_IN_APP && (
-            <p className="mt-6 text-center text-sm text-muted">
-              {t(register ? 'auth.haveAccount' : 'auth.noAccount')}{' '}
-              <Link to={(register ? '/login' : '/register') + query} className="font-semibold text-accent hover:underline">
-                {t(register ? 'auth.login' : 'auth.startFree')}
-              </Link>
-            </p>
+            <Link to={(register ? '/login' : '/register') + query} className="btn line">
+              {t(register ? 'auth.haveAccount' : 'auth.noAccount')} {t(register ? 'auth.login' : 'auth.startFree')}
+            </Link>
+          )}
+          {/* Website only: the apps have no landing page to tour (see lib/platform.js). */}
+          {PURCHASES_IN_APP && !pager && (
+            <a className="txt" href="/#tour">
+              <StudioIcon name="play" />
+              {t('studio.auth.tour')}
+            </a>
           )}
         </main>
 
-        {/* Reachable before sign-in, in the app too (Google Play requires an in-app privacy policy link). */}
-        <nav aria-label={t('settings.legal')} className="flex flex-wrap justify-center gap-x-5 gap-y-2 pb-2 text-xs font-semibold text-muted">
-          <Link to="/privacy" className="hover:text-accent">
-            {t('legal.privacy')}
-          </Link>
-          <Link to="/terms" className="hover:text-accent">
-            {t('legal.terms')}
-          </Link>
-          <Link to="/support" className="hover:text-accent">
-            {t('legal.support')}
-          </Link>
-          <Link to="/delete-account" className="hover:text-accent">
-            {t('legal.deleteAccount')}
-          </Link>
-        </nav>
+        <div className="stack">
+          {PURCHASES_IN_APP && (
+            <nav aria-label={t('studio.auth.links')} className="between gate-links">
+              <Link to="/">{t('studio.auth.home')}</Link>
+              <Link to={pager ? '/pricing' : '/pricing/loyalty'}>{t('studio.nav.pricing')}</Link>
+              <a href="https://mirqam.sa/support">{t('studio.auth.help')}</a>
+            </nav>
+          )}
+          {/* Reachable before sign-in, in the app too (Google Play requires an in-app privacy policy link). */}
+          <nav aria-label={t('settings.legal')} className="row gate-links minor-links">
+            <Link to="/privacy">{t('legal.privacy')}</Link>
+            <Link to="/terms">{t('legal.terms')}</Link>
+            <Link to="/support">{t('legal.support')}</Link>
+            <Link to="/delete-account">{t('legal.deleteAccount')}</Link>
+          </nav>
+        </div>
+      </section>
+
+      <section className="gate-art">
+        {pager ? (
+          <>
+            <StudioIcon name="bell" className="gate-bell" />
+            <h2>{t('auth.pager.panelTitle', days)}</h2>
+            <p>{t('auth.pager.panel1', days)}</p>
+          </>
+        ) : (
+          <>
+            <h2>
+              {t('studio.hero.line1')}
+              <br />
+              {t('studio.hero.line2')}
+            </h2>
+            <DevicePreview />
+            <p>{t('studio.tour.caption')}</p>
+          </>
+        )}
       </section>
     </div>
   )

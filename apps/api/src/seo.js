@@ -81,13 +81,60 @@ function structuredData(page, copy, url) {
       ],
     }
   }
-  return {
-    '@context': 'https://schema.org',
+  const breadcrumb = {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: SITE_NAME.ar, item: `${SITE_URL}/` },
       { '@type': 'ListItem', position: 2, name: copy.title.split(' | ')[0], item: url },
     ],
+  }
+  if (page === 'pricing') {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        breadcrumb,
+        {
+          '@type': 'SoftwareApplication',
+          name: 'مرقام بيجر',
+          alternateName: 'Mirqam Pager',
+          url,
+          description: copy.description,
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Web, iOS, Android',
+          inLanguage: ['ar', 'en'],
+          publisher: { '@id': organization['@id'] },
+          offers: [
+            { '@type': 'Offer', name: 'الأساسية (شهري / فرع)', price: '29', priceCurrency: 'SAR' },
+            { '@type': 'Offer', name: 'بلس (شهري / فرع)', price: '49', priceCurrency: 'SAR' },
+            { '@type': 'Offer', name: 'الأساسية لمشتركي مرقام ولاء (شهري / فرع)', price: '15', priceCurrency: 'SAR' },
+            { '@type': 'Offer', name: 'بلس لمشتركي مرقام ولاء (شهري / فرع)', price: '25', priceCurrency: 'SAR' },
+          ],
+        },
+      ],
+    }
+  }
+  if (page === 'pricingLoyalty') {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        breadcrumb,
+        {
+          '@type': 'SoftwareApplication',
+          name: SITE_NAME.ar,
+          alternateName: [SITE_NAME.en, APP_NAME.ar, APP_NAME.en],
+          url,
+          description: copy.description,
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Web, iOS, Android',
+          inLanguage: ['ar', 'en'],
+          publisher: { '@id': organization['@id'] },
+        },
+      ],
+    }
+  }
+  return {
+    '@context': 'https://schema.org',
+    ...breadcrumb,
   }
 }
 

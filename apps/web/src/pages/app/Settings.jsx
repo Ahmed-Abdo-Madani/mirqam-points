@@ -147,7 +147,11 @@ function BillingWhatsApp() {
           save(shown.trim() || null)
         }}
       >
-        <Field label={t('billing.whatsapp.label')} hint={t('billing.whatsapp.hint')} error={invalid ? t('validation.phone') : error && errorText(error)}>
+        <Field
+          label={t('billing.whatsapp.label')}
+          hint={t('billing.whatsapp.hint')}
+          error={invalid ? t('validation.phone') : (error || contact.error) && errorText(error || contact.error)}
+        >
           {(p) => (
             <Input
               {...p}
@@ -162,7 +166,7 @@ function BillingWhatsApp() {
           )}
         </Field>
         <div className="flex flex-wrap gap-2">
-          <Button type="submit" loading={busy} disabled={contact.loading || invalid}>
+          <Button type="submit" loading={busy} disabled={contact.loading || invalid || Boolean(contact.error && !contact.data)}>
             {t('common.save')}
           </Button>
           {contact.data?.phone && (
