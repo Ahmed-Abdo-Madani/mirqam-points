@@ -214,7 +214,7 @@ export default function AppShell() {
         {t('common.skipToContent')}
       </a>
 
-      <aside className="rail no-print max-lg:hidden">
+      <aside className="rail no-print max-lg:hidden" data-origin={t('nav.origin')}>
         <SideNav />
       </aside>
 
