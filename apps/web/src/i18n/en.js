@@ -87,6 +87,7 @@ const base = {
   nav: {
     pager: 'Pager',
     main: 'Main navigation',
+    origin: 'Made in Saudi Arabia',
     open: 'Open menu',
     dashboard: 'Dashboard',
     cashier: 'Cashier',

@@ -87,6 +87,7 @@ const base = {
   nav: {
     pager: 'البيجر',
     main: 'القائمة الرئيسية',
+    origin: 'صُنع بالسعودية',
     open: 'فتح القائمة',
     dashboard: 'لوحة التحكم',
     cashier: 'الكاشير',
