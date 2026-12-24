@@ -153,6 +153,38 @@ function StoreCard() {
   )
 }
 
+function CashierSkeleton({ gift = false }) {
+  const { t } = useI18n()
+  return (
+    <div role="status" aria-live="polite">
+      <span className="sr-only">{t('common.loading')}</span>
+      <div aria-hidden="true" className="grid gap-5 motion-safe:animate-pulse">
+        <div className={gift ? 'flex items-center gap-3 rounded-2xl bg-soft p-5' : 'mq-card flex items-center gap-4 !p-4'}>
+          <div className={gift ? 'h-8 w-8 rounded-lg bg-line' : 'h-14 w-14 rounded-full bg-line'} />
+          <div className="grid flex-1 gap-2">
+            <div className="h-4 w-2/5 rounded-full bg-line" />
+            <div className={gift ? 'h-7 w-1/3 rounded-lg bg-line' : 'h-3 w-1/3 rounded-full bg-line'} />
+          </div>
+        </div>
+        {!gift && (
+          <>
+            <div className="h-28 rounded-2xl bg-line" />
+            <div className="grid grid-cols-2 gap-2 rounded-2xl border border-line bg-surface p-1">
+              <div className="h-12 rounded-xl bg-line" />
+              <div className="h-12 rounded-xl bg-soft" />
+            </div>
+          </>
+        )}
+        <div className="grid gap-2">
+          <div className="h-4 w-28 rounded-full bg-line" />
+          <div className="h-14 rounded-xl border border-line bg-soft" />
+        </div>
+        <div className="h-14 rounded-xl bg-line" />
+      </div>
+    </div>
+  )
+}
+
 /* Gift card at the counter: balance check, then spend part or all of it. */
 function GiftRedeem({ code, onDone, onCancel }) {
   const { t, locale } = useI18n()
@@ -190,7 +222,7 @@ function GiftRedeem({ code, onDone, onCancel }) {
         </Button>
       </div>
     )
-  if (!card) return <p className="py-10 text-center text-sm text-muted">{t('common.loading')}</p>
+  if (!card) return <CashierSkeleton gift />
   const spendable = card.status === 'active' && !card.expired
   const valid = spendable && amountMinor != null && amountMinor > 0 && amountMinor <= card.balanceMinor
   return (
@@ -597,7 +629,7 @@ export default function Cashier() {
             />
           </Card>
         ) : (
-          <p className="py-10 text-center text-sm text-muted">{t('common.loading')}</p>
+          <CashierSkeleton />
         )}
       </div>
     )
