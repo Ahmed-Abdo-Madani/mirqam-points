@@ -13,7 +13,7 @@ export default {
     trial: 'تجربة مجانية {days} يوماً، بدون بطاقة',
     withLoyalty: 'مع مرقام ولاء: {amount} / فرع / شهر',
     withLoyaltyApplied: 'سعر مشتركي مرقام ولاء',
-    freeWithPos: 'مجانية مع باقة برو في مرقام محاسبي',
+    freeWithPos: 'مجانية مع كل باقات مرقام محاسبي',
     cta: 'ابدأ التجربة المجانية',
     soon: 'قريباً',
     tiers: { basic: 'الأساسية', plus: 'بلس' },

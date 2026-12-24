@@ -7,7 +7,8 @@
    - Basic 29/month or 290/year, Plus 49/month or 490/year (per branch).
    - With a paid Mirqam Loyalty subscription: Basic 15/month, Plus 25/month. No yearly
      with-Loyalty price was given (see PAGER_LOYALTY_YEARLY).
-   - Basic is included free with Mirqam POS ADVANCED.
+   - Basic is included free with every Mirqam POS plan (freeWithPosAdvanced: the
+     name is from when only ADVANCED had it).
    - 14-day free trial, no card. */
 
 export const PAGER_TRIAL_DAYS = 14
