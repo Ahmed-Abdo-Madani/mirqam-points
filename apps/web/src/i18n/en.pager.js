@@ -13,7 +13,7 @@ export default {
     trial: '{days}-day free trial, no card',
     withLoyalty: 'With Mirqam Loyalty: {amount} / branch / month',
     withLoyaltyApplied: 'Mirqam Loyalty subscriber price',
-    freeWithPos: 'Free with the Pro plan of Mirqam POS',
+    freeWithPos: 'Free with every Mirqam Mohasbi plan',
     cta: 'Start the free trial',
     soon: 'Coming soon',
     tiers: { basic: 'Basic', plus: 'Plus' },
