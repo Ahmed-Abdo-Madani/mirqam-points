@@ -24,9 +24,13 @@ export function HqEntry() {
   return (
     <main className="grid min-h-screen place-items-center bg-bg p-6">
       <Card title={t('hq.title')} className="max-w-lg">
-        <p role="status" className="text-muted">
-          {t(failed ? 'hq.failed' : 'hq.entering')}
-        </p>
+        {failed ? (
+          <p role="status" className="text-muted">
+            {t('hq.failed')}
+          </p>
+        ) : (
+          <Skeleton label={t('hq.entering')} />
+        )}
         {failed && (
           <a className="mt-4 inline-block font-semibold text-accent" href={CENTER}>
             {t('hq.back')}
@@ -36,6 +40,40 @@ export function HqEntry() {
     </main>
   )
 }
+function HqSkeleton() {
+  const { t } = useI18n()
+  return (
+    <div role="status" aria-live="polite">
+      <span className="sr-only">{t('hq.loading')}</span>
+      <div aria-hidden="true" className="space-y-6 motion-safe:animate-pulse">
+        <div className="h-4 w-40 rounded-full bg-line" />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {['clients', 'programs', 'members', 'collected'].map((key) => (
+            <Card key={key}>
+              <div className="h-4 w-2/5 rounded-full bg-line" />
+              <div className="mt-4 h-7 w-3/5 rounded-lg bg-line" />
+            </Card>
+          ))}
+        </div>
+        <Card>
+          <div className="mb-5 h-5 w-28 rounded-full bg-line" />
+          <div className="mb-4 h-11 rounded-xl bg-soft" />
+          {Array.from({ length: 6 }, (_, i) => (
+            <div key={i} className="grid grid-cols-3 items-center gap-4 border-t border-line px-3 py-4 md:grid-cols-6">
+              <div className="h-4 rounded bg-line" />
+              <div className="h-5 w-3/5 rounded-full bg-line" />
+              <div className="h-3 w-1/2 rounded bg-line" />
+              <div className="hidden h-3 w-1/3 rounded bg-line md:block" />
+              <div className="hidden h-3 w-2/3 rounded bg-line md:block" />
+              <div className="hidden h-3 w-3/4 rounded bg-line md:block" />
+            </div>
+          ))}
+        </Card>
+      </div>
+    </div>
+  )
+}
+
 export default function HqAdmin() {
   const { t, locale, setLocale } = useI18n(),
     [data, setData] = useState(null),
@@ -77,12 +115,7 @@ export default function HqAdmin() {
             </p>
           </Card>
         )}
-        {!data && !error && (
-          <>
-            <p>{t('hq.loading')}</p>
-            <Skeleton rows={4} />
-          </>
-        )}
+        {!data && !error && <HqSkeleton />}
         {data && (
           <>
             <p className="text-xs text-muted">
