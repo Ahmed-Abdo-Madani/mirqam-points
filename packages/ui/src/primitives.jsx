@@ -1,5 +1,5 @@
 /* Mirqam UI primitives — ported from Mirqam Bot `components/ui`, made
-   locale-neutral (labels are props) and theme-aware (semantic tokens only). */
+   locale-neutral (labels are props) and use semantic tokens. */
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from 'react'
 import { MqCheckCircle, MqChevronDown, MqLoader, MqX, MqXCircle } from './icons.jsx'
 import { useDismiss } from './useDismiss.js'
@@ -12,7 +12,7 @@ const buttonVariants = {
   primary: 'bg-primary text-on-primary hover:bg-primary-hover disabled:opacity-50',
   outline: 'border border-line bg-surface text-ink hover:border-brand-500 hover:text-accent disabled:opacity-50',
   ghost: 'text-muted hover:bg-soft hover:text-ink disabled:opacity-50',
-  danger: 'bg-err text-white hover:bg-err-deep disabled:opacity-50 dark:text-navy-950',
+  danger: 'bg-err text-white hover:bg-err-deep disabled:opacity-50',
 }
 const buttonSizes = { sm: 'min-h-9 px-3 text-xs', md: 'min-h-11 px-4 text-sm', lg: 'min-h-12 px-6 text-base' }
 

@@ -620,21 +620,6 @@ export const MqReward = mq(
     <D x={24} y={23} r={3} />
   </>,
 )
-/* Sun / moon for the theme control. */
-export const MqSun = mq(
-  <>
-    <D x={24} y={24} r={7} />
-    <path d="M24 5v5" />
-    <path d="M24 38v5" />
-    <path d="M5 24h5" />
-    <path d="M38 24h5" />
-    <path d="M10.6 10.6l3.5 3.5" />
-    <path d="M33.9 33.9l3.5 3.5" />
-    <path d="M37.4 10.6l-3.5 3.5" />
-    <path d="M14.1 33.9l-3.5 3.5" />
-  </>,
-)
-export const MqMoon = mq(<path d="M40 29A17 17 0 0 1 19 8a17 17 0 1 0 21 21Z" />)
 export const MqLanguage = mq(
   <>
     <path d="M6 11h20" />

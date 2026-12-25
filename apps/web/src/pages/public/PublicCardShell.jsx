@@ -1,4 +1,4 @@
-import { Logo, ThemeToggle } from '@mirqam/ui'
+import { Logo } from '@mirqam/ui'
 import { Link } from 'react-router-dom'
 import { LocaleToggle } from '../../components/AppShell.jsx'
 import { useI18n } from '../../i18n/index.jsx'
@@ -10,7 +10,6 @@ export default function PublicCardShell({ children }) {
     <div className="mx-auto flex min-h-dvh max-w-md flex-col px-4 py-5">
       <div className="mb-6 flex items-center justify-end gap-2">
         <LocaleToggle />
-        <ThemeToggle labels={{ toDark: t('common.darkMode'), toLight: t('common.lightMode') }} />
       </div>
       <main id="main" className="flex-1">
         {children}

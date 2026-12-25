@@ -1,4 +1,4 @@
-import { Button, Field, Input, ThemeToggle } from '@mirqam/ui'
+import { Button, Field, Input } from '@mirqam/ui'
 import { PAGER_TRIAL_DAYS } from '@mirqam-points/shared'
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
@@ -89,7 +89,6 @@ export default function Auth({ mode }) {
           </Link>
           <div className="prefs">
             <LocaleToggle />
-            <ThemeToggle labels={{ toDark: t('common.darkMode'), toLight: t('common.lightMode') }} />
           </div>
         </div>
 

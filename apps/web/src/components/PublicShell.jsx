@@ -1,4 +1,3 @@
-import { ThemeToggle } from '@mirqam/ui'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useI18n } from '../i18n/index.jsx'
@@ -50,11 +49,9 @@ function useDockedWhatsApp(menuOpen) {
 }
 
 function Prefs({ className = '' }) {
-  const { t } = useI18n()
   return (
     <div className={`prefs ${className}`}>
       <LocaleToggle />
-      <ThemeToggle labels={{ toDark: t('common.darkMode'), toLight: t('common.lightMode') }} />
     </div>
   )
 }

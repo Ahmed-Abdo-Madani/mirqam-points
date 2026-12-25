@@ -12,11 +12,7 @@
    - Teal #23949a never carries small text on white (3.64:1) — use `accent`.
    - Western digits; `.tnum` for every KPI, balance and table number.
    - Modal anti-flicker: no backdrop-filter on scrims; dialogs enter scale-only.
-   Difference from the bot (deliberate): dark mode is expressed as semantic
-   CSS variables instead of overriding individual utility classes.
    ========================================================================== */
-
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
   --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -90,37 +86,7 @@
   --mq-info-bg: #eaf2ff;
   --mq-shadow: 0 12px 36px rgb(23 39 64 / 0.035), 0 2px 5px rgb(23 39 64 / 0.02);
   --mq-shadow-pop: 0 24px 70px rgb(12 32 53 / 0.17);
-  color-scheme: light;
-}
-
-html[data-theme="dark"] {
-  --mq-canvas: #0e1a29;
-  --mq-surface: #172740;
-  --mq-surface-glass: rgb(24 43 62 / 0.94);
-  --mq-edge: rgb(255 255 255 / 0.08);
-  --mq-soft: #22354d;
-  --mq-tint: #1b3c49;
-  --mq-ink: #eaf4f4;
-  --mq-muted: #b9c9dd;
-  --mq-faint: #8ca6c4;
-  --mq-line: #30465f;
-  --mq-accent: #8ac0c4;
-  /* Navy buttons vanish on navy surfaces; dark mode promotes accessible teal (4.8:1 with white). */
-  --mq-primary: #177e83;
-  --mq-primary-hover: #0f6f74;
-  --mq-on-primary: #ffffff;
-  --mq-ok: #6fd3ad;
-  --mq-ok-bg: #123b31;
-  --mq-warn: #f2c46b;
-  --mq-warn-bg: #3a2d10;
-  --mq-err: #f59a8f;
-  --mq-err-deep: #f7b3aa;
-  --mq-err-bg: #3d1a18;
-  --mq-info: #9dbcff;
-  --mq-info-bg: #172a4d;
-  --mq-shadow: 0 12px 32px rgb(3 11 24 / 0.11);
-  --mq-shadow-pop: 0 24px 70px rgb(0 0 0 / 0.45);
-  color-scheme: dark;
+  color-scheme: only light;
 }
 
 @theme inline {
@@ -254,17 +220,6 @@ html[data-theme="dark"] {
   width: auto;
   object-fit: contain;
   flex-shrink: 0;
-}
-.mq-logo .mq-logo-night {
-  display: none;
-}
-.mq-logo-inverse .mq-logo-day,
-html[data-theme="dark"] .mq-logo .mq-logo-day {
-  display: none;
-}
-.mq-logo-inverse .mq-logo-night,
-html[data-theme="dark"] .mq-logo .mq-logo-night {
-  display: block;
 }
 .mq-logo-label {
   border-inline-start: 1px solid rgb(35 148 154 / 0.33);
@@ -420,10 +375,6 @@ html[data-motion="paused"] *::after {
   display: grid;
   gap: 12px;
   padding-block: 12px;
-}
-html[data-theme="dark"] .mq-skeleton {
-  --sk-base: #2a4054;
-  --sk-glow: #385369;
 }
 .mq-skeleton i {
   display: block;

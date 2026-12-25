@@ -78,8 +78,6 @@ const base = {
     skipToContent: 'Skip to content',
     soon: 'Soon',
     viewAll: 'View all',
-    darkMode: 'Dark mode',
-    lightMode: 'Light mode',
     otherLanguage: 'العربية',
     points: 'points',
     stamps: 'stamps',
@@ -193,9 +191,6 @@ const base = {
 
   preferences: {
     language: 'Language',
-    appearance: 'Appearance',
-    light: 'Light',
-    dark: 'Dark',
     more: 'Account and workspace settings',
   },
 

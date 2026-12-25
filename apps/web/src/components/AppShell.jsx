@@ -13,7 +13,6 @@ import {
   MqSettings,
   MqUserPlus,
   MqUsers,
-  ThemeToggle,
 } from '@mirqam/ui'
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
@@ -226,7 +225,6 @@ export default function AppShell() {
           </div>
           <div className="prefs">
             <LocaleToggle className="max-sm:hidden" />
-            <ThemeToggle labels={{ toDark: t('common.darkMode'), toLight: t('common.lightMode') }} />
           </div>
           <Menu
             button={({ toggle, open }) => (

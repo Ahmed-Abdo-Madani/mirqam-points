@@ -1,9 +1,7 @@
 /* Brand components shared by every Mirqam product. */
-import { useEffect, useId, useState } from 'react'
-import { MqMoon, MqSun } from './icons.jsx'
+import { useId } from 'react'
 
-/** Mirqam wordmark + product label. Day/night variants swap with the theme
-    (or always-night with `inverse` on deliberate dark panels). */
+/** Use the white wordmark on the navy rail and other inverse surfaces. */
 export function Logo({
   label,
   sublabel,
@@ -15,8 +13,7 @@ export function Logo({
 }) {
   return (
     <span className={`mq-logo ${inverse ? 'mq-logo-inverse' : ''} ${className}`}>
-      <img className="mq-logo-day" src={srcDay} alt={alt} draggable={false} />
-      <img className="mq-logo-night" src={srcNight} alt={alt} draggable={false} />
+      <img src={inverse ? srcNight : srcDay} alt={alt} draggable={false} />
       {label && (
         <span className="mq-logo-label" aria-hidden="true">
           {label}
@@ -52,49 +49,5 @@ export function Pattern({ variant = 'waves', opacity = 0.12, className = '' }) {
       <path d="M0 490c240-60 480-60 720 0s480 60 720 0" stroke="currentColor" strokeWidth="1.5" />
       <path d="M0 540c240-60 480-60 720 0s480 60 720 0" stroke="currentColor" strokeWidth="1.5" />
     </svg>
-  )
-}
-
-/* Theme: light by default, dark is an explicit persistent choice (same key as Mirqam Bot). */
-const THEME_KEY = 'mirqam-theme'
-
-export function readTheme() {
-  try {
-    return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'
-  } catch {
-    return 'light'
-  }
-}
-
-export function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme
-  try {
-    localStorage.setItem(THEME_KEY, theme)
-  } catch {
-    /* storage is optional */
-  }
-}
-
-export function useTheme() {
-  const [theme, setTheme] = useState(readTheme)
-  useEffect(() => applyTheme(theme), [theme])
-  return [theme, setTheme]
-}
-
-export function ThemeToggle({ labels = { toDark: 'المظهر الداكن', toLight: 'المظهر الفاتح' }, className = '' }) {
-  const [theme, setTheme] = useTheme()
-  const dark = theme === 'dark'
-  const label = dark ? labels.toLight : labels.toDark
-  return (
-    <button
-      type="button"
-      onClick={() => setTheme(dark ? 'light' : 'dark')}
-      aria-pressed={dark}
-      aria-label={label}
-      title={label}
-      className={`inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] border border-line bg-surface text-muted transition hover:text-ink ${className}`}
-    >
-      {dark ? <MqSun className="h-[18px] w-[18px]" /> : <MqMoon className="h-[18px] w-[18px]" />}
-    </button>
   )
 }
