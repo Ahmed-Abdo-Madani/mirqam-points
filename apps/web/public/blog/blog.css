@@ -1083,3 +1083,32 @@ html:root body :is(h1, h2, h3, h4, h5, h6) :where(a, b, em, i, mark, small, span
 html:root body svg :is(text, tspan) {
   font-family: var(--mirqam-blog-font) !important;
 }
+
+/* Keep the skyline in normal flow above the full-width legal area. */
+@media screen {
+  footer.site-footer {
+    padding: 0 0 env(safe-area-inset-bottom, 0px);
+    background: #10283f;
+    color: #e4eef5;
+  }
+  footer.site-footer::before {
+    content: "";
+    display: block;
+    width: 100%;
+    aspect-ratio: 8 / 1;
+    min-height: 88px;
+    background: var(--mq-canvas, #f2f7f7) url("/brand/studio-street.svg") center bottom / max(100%, 704px) 100% no-repeat;
+  }
+  footer.site-footer > .wrap {
+    padding-block: 32px 24px;
+  }
+  footer.site-footer .footer-bottom,
+  footer.site-footer a:not(.brand),
+  footer.site-footer p {
+    color: #e4eef5;
+  }
+  footer.site-footer a:focus-visible {
+    outline: 2px solid #91e5dd;
+    outline-offset: 4px;
+  }
+}
