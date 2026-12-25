@@ -84,7 +84,7 @@ try {
     userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
   })
   await go('/login', 1200)
-  await evaluate(`localStorage.setItem('mirqam-theme', 'light'); localStorage.setItem('mirqam-locale', '${locale}'); true`)
+  await evaluate(`localStorage.setItem('mirqam-locale', '${locale}'); true`)
   const login = await evaluate(
     `fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(${JSON.stringify({ email: DEMO.owner.email, password: DEMO.owner.password })}) }).then(r => r.status)`,
   )
