@@ -33,6 +33,8 @@
   --haze-2: #f4fbfa;
   --foot-1: #fbfefd;
   --foot-2: #e7f6f3;
+  --foot-road: #10283f;
+  --foot-on-road: #e4eef5;
   --navy: #0c2138;
   /* The design sets running text in the display face too. */
   --mirqam-font: var(--mirqam-display);
@@ -461,11 +463,12 @@ html:root:root:root:root :is(.st, .st-app) {
 
 /* ---------- Public pages and sign-in ---------- */
 html:root:root:root:root .st {
+  --wrap-width: min(90%, 1280px);
   font-size: 1rem;
   line-height: 1.7;
 
   .wrap {
-    width: min(90%, 1280px);
+    width: var(--wrap-width);
     margin-inline: auto;
   }
   .eyebrow {
@@ -955,7 +958,14 @@ html:root:root:root:root .st {
   .foot {
     background: linear-gradient(var(--foot-1), var(--foot-2));
   }
+  .foot > .wrap {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
   .footgrid {
+    width: var(--wrap-width);
+    align-self: center;
     display: grid;
     grid-template-columns: 1.1fr 0.85fr 0.85fr 1.15fr;
     gap: 30px;
@@ -999,16 +1009,26 @@ html:root:root:root:root .st {
     width: 85px;
   }
   .foot .copy {
-    border-top: 1px solid color-mix(in srgb, var(--sea) 30%, transparent);
-    padding: 25px 0;
-    color: var(--smuted);
+    order: 1;
+    padding-block: 18px;
+    padding-inline: max(108px, calc((100% - var(--wrap-width)) / 2));
+    background: var(--foot-road);
+    color: var(--foot-on-road);
   }
   .copy a {
+    color: inherit;
     font-size: 1rem;
   }
-  .foot::after {
+  .copy a:is(:hover, :focus-visible) {
+    color: var(--mint);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .foot > .wrap::after {
     content: "";
     display: block;
+    flex: none;
+    margin-bottom: -1px;
     /* Riyadh artwork: 1600 × 200. Frame the two storefronts on narrow screens. */
     --street-min: clamp(56px, 17vw, 88px);
     width: 100%;
@@ -2017,6 +2037,15 @@ html:root:root:root:root .st-app {
     .featgrid {
       grid-template-columns: 1fr 1fr;
     }
+    .foot .copy {
+      justify-content: center;
+      text-align: center;
+      text-wrap: balance;
+    }
+    .copy .row {
+      width: 100%;
+      justify-content: center;
+    }
     .passcell {
       grid-area: auto / span 2;
       justify-self: center;
@@ -2194,10 +2223,15 @@ html:root:root:root:root .st-app {
       min-height: 32px;
     }
     .foot .copy {
-      padding: 22px 0;
+      padding: 14px min(70px, 18%);
+      gap: 6px;
+      font-size: 0.95rem;
     }
     .copy .row {
-      gap: 14px;
+      gap: 0 12px;
+    }
+    .copy a {
+      font-size: 0.9rem;
     }
     .priceintro {
       padding: 32px 0 23px;
