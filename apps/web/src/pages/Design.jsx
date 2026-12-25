@@ -1,12 +1,12 @@
 /* /design — living gallery of @mirqam/ui. This is the visual contract with
-   Mirqam Bot: review it in light/dark and AR/EN before shipping UI changes.
+   Mirqam Bot: review it in AR/EN before shipping UI changes.
    Developer-facing page; copy here is intentionally not translated. */
 import * as UI from '@mirqam/ui'
 import { useState } from 'react'
 import { LocaleToggle } from '../components/AppShell.jsx'
 import PassPreview from '../components/PassPreview.jsx'
 
-const { Badge, Button, Card, EmptyState, Field, Input, Logo, Modal, Pattern, Select, Skeleton, Stat, Textarea, ThemeToggle, useToast } = UI
+const { Badge, Button, Card, EmptyState, Field, Input, Logo, Modal, Pattern, Select, Skeleton, Stat, Textarea, useToast } = UI
 
 const swatches = [
   ['NAVY', 'bg-navy-800', '#172740 · primary actions'],
@@ -36,13 +36,10 @@ export default function Design() {
     <div className="mx-auto max-w-[1240px] px-6 py-10">
       <header className="mb-10 flex flex-wrap items-center justify-between gap-4">
         <Logo className="h-12" label="نقاط" sublabel="LOYALTY & GIFT CARDS" />
-        <div className="flex gap-2">
-          <LocaleToggle />
-          <ThemeToggle />
-        </div>
+        <LocaleToggle />
       </header>
       <h1 className="mb-2 text-3xl font-bold">@mirqam/ui</h1>
-      <p className="mb-10 text-sm text-muted">Mirqam unified design language — tokens, primitives, icons. Toggle theme and direction to review every state.</p>
+      <p className="mb-10 text-sm text-muted">Mirqam unified design language — tokens, primitives, icons. Switch languages to check both text directions.</p>
 
       <Section title="Brand palette">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -56,7 +53,7 @@ export default function Design() {
             </div>
           ))}
         </div>
-        <p className="mt-4 mb-2 text-xs font-semibold text-muted">Semantic tokens (switch with theme)</p>
+        <p className="mt-4 mb-2 text-xs font-semibold text-muted">Semantic tokens</p>
         <div className="flex flex-wrap gap-2">
           {semantic.map((s) => (
             <span key={s} className="flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs">

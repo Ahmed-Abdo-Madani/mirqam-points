@@ -1,4 +1,4 @@
-import { Button, Card, Input, Logo, Skeleton, ThemeToggle } from '@mirqam/ui'
+import { Button, Card, Input, Logo, Skeleton } from '@mirqam/ui'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useI18n } from '../i18n/index.jsx'
 import { api } from '../lib/api.js'
@@ -101,7 +101,6 @@ export default function HqAdmin() {
             <a href={CENTER} className="font-semibold text-accent">
               {t('hq.back')}
             </a>
-            <ThemeToggle labels={{ toDark: t('common.darkMode'), toLight: t('common.lightMode') }} />
             <Button variant="outline" onClick={() => setLocale(locale === 'ar' ? 'en' : 'ar')}>
               {t('common.otherLanguage')}
             </Button>
