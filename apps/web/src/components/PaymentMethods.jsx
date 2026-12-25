@@ -5,7 +5,7 @@ import { useI18n } from '../i18n/index.jsx'
    /public/payment-methods are the official brand artwork copied byte-for-byte
    from the Mirqam billing assets — never redraw, recolour, crop or stretch
    them. The chips are deliberately literal white (not a theme token) so each
-   mark keeps its brand colours in dark mode; width/height reserve the box and
+   mark keeps its brand colours. Width and height reserve the box and
    CSS only sets the height. */
 const METHODS = [
   { key: 'mada', src: '/payment-methods/mada.svg', w: 96, h: 64 },
