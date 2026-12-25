@@ -1,7 +1,7 @@
 /* The Preferences tab on phones and in the mobile app: the few things counter staff change themselves.
    Workspace and account settings (including account deletion) stay one tap away on the full page. */
 
-import { MqChevronDown, MqLanguage, MqLogOut, MqMoon, MqSettings, MqSun, MqUser, useTheme } from '@mirqam/ui'
+import { MqChevronDown, MqLanguage, MqLogOut, MqSettings, MqUser } from '@mirqam/ui'
 import { Link, useNavigate } from 'react-router-dom'
 import { PageHeader } from '../../components/AppShell.jsx'
 import { useI18n } from '../../i18n/index.jsx'
@@ -14,8 +14,6 @@ export default function Preferences() {
   const { t, locale, setLocale } = useI18n()
   const { me, logout } = useSession()
   const navigate = useNavigate()
-  const [theme, setTheme] = useTheme()
-  const dark = theme === 'dark'
   const Chevron = () => <MqChevronDown className="ms-auto h-4 w-4 rotate-90 text-muted rtl:-rotate-90" />
 
   return (
@@ -28,11 +26,6 @@ export default function Preferences() {
           <span className="ms-auto font-semibold text-accent" lang={locale === 'ar' ? 'en' : 'ar'}>
             {t('common.otherLanguage')}
           </span>
-        </button>
-        <button type="button" className={row} onClick={() => setTheme(dark ? 'light' : 'dark')} aria-pressed={dark}>
-          {dark ? <MqMoon className="h-5 w-5 text-muted" /> : <MqSun className="h-5 w-5 text-muted" />}
-          {t('preferences.appearance')}
-          <span className="ms-auto font-semibold text-accent">{t(dark ? 'preferences.dark' : 'preferences.light')}</span>
         </button>
         <div className={`${row} hover:bg-transparent`}>
           <MqUser className="h-5 w-5 text-muted" />
