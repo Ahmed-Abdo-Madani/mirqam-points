@@ -1009,8 +1009,13 @@ html:root:root:root:root .st {
   .foot::after {
     content: "";
     display: block;
-    background: url("/brand/studio-street.svg") bottom center / max(100%, 970px) auto no-repeat;
-    min-height: max(125px, 11vw);
+    /* Riyadh artwork: 1600 × 200. Frame the two storefronts on narrow screens. */
+    --street-min: clamp(56px, 17vw, 88px);
+    width: 100%;
+    aspect-ratio: 8 / 1;
+    min-height: var(--street-min);
+    margin-block-start: clamp(12px, 1.25vw, 24px);
+    background: url("/brand/studio-street.svg") center bottom / max(100%, calc(8 * var(--street-min))) 100% no-repeat;
   }
 
   /* Pricing */
