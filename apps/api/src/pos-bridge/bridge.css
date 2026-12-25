@@ -9,7 +9,7 @@
   font-family: Watad, Tahoma, sans-serif;
   color: #142739;
   background: #f3f6f8;
-  color-scheme: light dark;
+  color-scheme: only light;
 }
 * {
   box-sizing: border-box;
@@ -98,40 +98,10 @@ iframe {
     font-size: 21px;
   }
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    background: #0e1d29;
-    color: #edf3f7;
-  }
-  .bridge {
-    background: #152b3b;
-    border-color: #304656;
-  }
-  .brand,
-  a {
-    color: #dcecf3;
-  }
-  a {
-    background: #21394b;
-    border-color: #304656;
-  }
-  p,
-  small,
-  .brand span {
-    color: #a6bac8;
-  }
-}
 
 .brand img {
   width: 150px;
   height: auto;
   display: block;
   margin-bottom: 10px;
-}
-
-/* Keep the official wordmark legible on the dark connection surface. */
-@media (prefers-color-scheme: dark) {
-  .brand img {
-    filter: brightness(0) invert(1);
-  }
 }
