@@ -12,7 +12,7 @@
 }
 /* Mirqam blog: shared semantic palette, original wordmarks and product fonts. */
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --mq-canvas: #f1f6f7;
   --mq-surface: #fff;
   --mq-glass: #ffffffed;
@@ -29,20 +29,6 @@
   --mq-control: 14px;
   --mq-font: Mirqam, Tahoma, Arial, sans-serif;
 }
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --mq-canvas: #0e1a29;
-  --mq-surface: #172740;
-  --mq-glass: #172740ed;
-  --mq-ink: #eaf4f4;
-  --mq-muted: #b9c9dd;
-  --mq-line: #30465f;
-  --mq-accent: #8ac0c4;
-  --mq-primary: #177e83;
-  --mq-tint: #1b3c49;
-  --mq-glow: #163646;
-  --mq-shadow: 0 14px 40px #030b181c;
-}
 html[data-product="pos"] {
   --mq-canvas: #f7faf9;
   --mq-ink: #173a43;
@@ -51,15 +37,6 @@ html[data-product="pos"] {
   --mq-primary: #12868c;
   --mq-tint: #e9f2ed;
   --mq-glow: #e2efeb;
-}
-html[data-product="pos"][data-theme="dark"] {
-  --mq-canvas: #0e1a29;
-  --mq-ink: #eaf4f4;
-  --mq-muted: #b9c9dd;
-  --mq-accent: #8ac0c4;
-  --mq-primary: #177e83;
-  --mq-tint: #1b3c49;
-  --mq-glow: #163646;
 }
 * {
   box-sizing: border-box;
@@ -166,15 +143,6 @@ h3 {
   display: block;
   object-fit: contain;
 }
-.wordmark-night {
-  display: none;
-}
-html[data-theme="dark"] .wordmark-day {
-  display: none;
-}
-html[data-theme="dark"] .wordmark-night {
-  display: block;
-}
 .brand-label {
   padding-inline-start: 14px;
   border-inline-start: 1px solid var(--mq-line);
@@ -246,16 +214,6 @@ html[data-theme="dark"] .wordmark-night {
   color: var(--mq-ink);
   border-color: var(--mq-line);
 }
-.theme-button {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--mq-line);
-  border-radius: var(--mq-control);
-  color: var(--mq-ink);
-  background: var(--mq-surface);
-}
 .icon {
   width: 23px;
   height: 23px;
@@ -265,15 +223,6 @@ html[data-theme="dark"] .wordmark-night {
   stroke-linejoin: round;
   fill: none;
   flex-shrink: 0;
-}
-.sun {
-  display: none;
-}
-html[data-theme="dark"] .moon {
-  display: none;
-}
-html[data-theme="dark"] .sun {
-  display: block;
 }
 .hero {
   display: grid;
@@ -537,12 +486,6 @@ html[data-theme="dark"] .sun {
 }
 .site-footer .brand-label {
   border-color: #3a5265;
-}
-.site-footer .wordmark-day {
-  display: none;
-}
-.site-footer .wordmark-night {
-  display: block;
 }
 .site-footer p {
   color: #b9c9dd;
@@ -845,11 +788,6 @@ html[data-theme="dark"] .sun {
     min-height: 42px;
     font-size: 12px;
     padding: 8px 13px;
-  }
-  .theme-button {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
   }
   .nav {
     order: 3;
