@@ -2753,3 +2753,87 @@ body:has(.st) .mirqam-wa::after {
     display: none;
   }
 }
+
+/* One fluid payment strip. Keep each brand's original aspect ratio. */
+html:root:root:root:root .st .footgrid > :has(.logos) {
+  min-width: 0;
+  width: 100%;
+  container-type: inline-size;
+}
+html:root:root:root:root .st .footgrid :is(h2, h3, .ct-pay-label):has(+ .logos) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+html:root:root:root:root .st .footgrid :is(h2, h3, .ct-pay-label):has(+ .logos)::before {
+  content: "";
+  flex: none;
+  width: 21px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1.7px solid currentColor;
+  border-radius: 4px;
+  background:
+    linear-gradient(currentColor 0 0) 0 3px / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) 3px 8px / 5px 2px no-repeat;
+}
+html:root:root:root:root .st .footgrid .logos {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.16fr 1.62fr;
+  align-items: center;
+  gap: 3.5%;
+  width: 100%;
+  max-width: 340px;
+  box-sizing: border-box;
+  margin: 4px 0 0;
+  padding: 15px min(5%, 16px);
+  list-style: none;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow:
+    0 4px 14px rgb(15 66 79 / 5%),
+    inset 0 0 0 1px rgb(15 66 79 / 8%);
+}
+html:root:root:root:root .st .footgrid .logos > li {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+html:root:root:root:root .st .footgrid .logos li:nth-child(n) img:nth-child(n) {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  object-fit: contain;
+}
+@container (max-width: 244px) {
+  html:root:root:root:root .st .footgrid .logos {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px 6px;
+    padding: 12px;
+  }
+  html:root:root:root:root .st .footgrid .logos > :nth-child(-n + 3) {
+    grid-column: span 2;
+  }
+  html:root:root:root:root .st .footgrid .logos > :nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
