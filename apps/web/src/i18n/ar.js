@@ -78,8 +78,6 @@ const base = {
     skipToContent: 'تخطَّ إلى المحتوى',
     soon: 'قريباً',
     viewAll: 'عرض الكل',
-    darkMode: 'المظهر الداكن',
-    lightMode: 'المظهر الفاتح',
     otherLanguage: 'English',
     points: 'نقطة',
     stamps: 'ختم',
@@ -187,9 +185,6 @@ const base = {
 
   preferences: {
     language: 'اللغة',
-    appearance: 'المظهر',
-    light: 'فاتح',
-    dark: 'داكن',
     more: 'إعدادات الحساب ومساحة العمل',
   },
 
