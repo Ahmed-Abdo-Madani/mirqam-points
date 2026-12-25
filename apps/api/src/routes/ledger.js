@@ -48,6 +48,20 @@ const adjustBody = z.object({
   note: z.string().trim().min(3).max(500),
 })
 const voidBody = z.object({ entryId: id, note })
+// Both inputs are inclusive Riyadh calendar dates. Keep the predicates on raw
+// timestamps so the tenant/created_at indexes also work for narrow windows.
+const day = z.iso
+  .date()
+  .refine((v) => !v.startsWith('0000'))
+  .optional()
+const periodQuery = z.object({ from: day, to: day }).refine(({ from, to }) => (!from && !to) || (from && to && from <= to))
+function periodParams(req) {
+  const { from, to } = parse(periodQuery, req.query)
+  return [req.auth.tenantId, from ?? '-infinity', to ?? 'infinity']
+}
+const start = "($2::date::timestamp AT TIME ZONE 'Asia/Riyadh')"
+const end = "(($3::date + 1)::timestamp AT TIME ZONE 'Asia/Riyadh')"
+
 const listQuery = pageQuery.extend({
   memberId: id.optional(),
   programId: id.optional(),
@@ -164,8 +178,8 @@ export default function ledgerRoutes({ db, wallet }) {
 
   r.get('/entries', async (req, res) => {
     const q = parse(listQuery, req.query)
-    const where = ['e.tenant_id = $1']
-    const params = [req.auth.tenantId]
+    const where = ['e.tenant_id = $1', `e.created_at >= ${start}`, `e.created_at < ${end}`]
+    const params = periodParams(req)
     for (const [col, value] of [
       ['a.member_id', q.memberId],
       ['a.program_id', q.programId],
@@ -216,42 +230,46 @@ export default function ledgerRoutes({ db, wallet }) {
   /* Totals are split by program type: points and stamps are different units
      and summing them would produce a meaningless number. */
   r.get('/summary', async (req, res) => {
-    const t = req.auth.tenantId
+    const params = periodParams(req)
+    // Flows belong to the selected window. The closing balance also includes
+    // all earlier entries, adjustments, expirations and reversals.
     const [
       { rows: flows },
-      { rows: balances },
       {
         rows: [counts],
       },
     ] = await Promise.all([
       db.query(
         `SELECT p.type,
-                COALESCE(SUM(e.amount) FILTER (WHERE e.kind = 'earn'), 0) AS earned,
-                COALESCE(-SUM(e.amount) FILTER (WHERE e.kind = 'redeem'), 0) AS redeemed
+                SUM(e.amount) AS outstanding,
+                COALESCE(SUM(e.amount) FILTER (WHERE e.kind = 'earn' AND e.created_at >= ${start}), 0) AS earned,
+                COALESCE(-SUM(e.amount) FILTER (WHERE e.kind = 'redeem' AND e.created_at >= ${start}), 0) AS redeemed,
+                COUNT(*) FILTER (WHERE e.created_at >= ${start}) AS entries
            FROM ledger_entries e JOIN accounts a ON a.id = e.account_id JOIN programs p ON p.id = a.program_id
-          WHERE e.tenant_id = $1 GROUP BY p.type`,
-        [t],
+          WHERE e.tenant_id = $1 AND e.created_at < ${end} GROUP BY p.type`,
+        params,
       ),
       db.query(
-        `SELECT p.type, COALESCE(SUM(a.balance), 0) AS outstanding
-           FROM accounts a JOIN programs p ON p.id = a.program_id
-          WHERE a.tenant_id = $1 GROUP BY p.type`,
-        [t],
-      ),
-      db.query(
-        `SELECT (SELECT count(*) FROM members WHERE tenant_id = $1 AND erased_at IS NULL) AS members,
-                (SELECT count(*) FROM members WHERE tenant_id = $1 AND erased_at IS NULL AND created_at > now() - interval '30 days') AS members_30d,
+        `SELECT COUNT(*) FILTER (WHERE created_at < ${end}) AS members,
+                COUNT(*) FILTER (WHERE created_at >= ${start} AND created_at < ${end}) AS joined,
+                COUNT(*) FILTER (WHERE created_at > now() - interval '30 days') AS members_30d,
+                COUNT(*) > 0 AS has_members,
+                EXISTS (SELECT 1 FROM ledger_entries WHERE tenant_id = $1 AND kind = 'earn') AS has_earned,
                 (SELECT count(*) FROM programs WHERE tenant_id = $1 AND status = 'active') AS active_programs,
-                (SELECT count(*) FROM ledger_entries WHERE tenant_id = $1 AND created_at > now() - interval '30 days') AS entries_30d`,
-        [t],
+                (SELECT count(*) FROM ledger_entries WHERE tenant_id = $1 AND created_at > now() - interval '30 days') AS entries_30d
+           FROM members WHERE tenant_id = $1 AND erased_at IS NULL`,
+        params,
       ),
     ])
     const byType = (type) => {
       const flow = flows.find((r) => r.type === type)
-      const bal = balances.find((r) => r.type === type)
-      return { earned: int(flow?.earned ?? 0), redeemed: int(flow?.redeemed ?? 0), outstanding: int(bal?.outstanding ?? 0) }
+      return { earned: int(flow?.earned ?? 0), redeemed: int(flow?.redeemed ?? 0), outstanding: int(flow?.outstanding ?? 0) }
     }
     res.json({
+      hasMembers: counts.has_members,
+      hasEarned: counts.has_earned,
+      joined: int(counts.joined),
+      entries: flows.reduce((n, row) => n + int(row.entries), 0),
       members: int(counts.members),
       members30d: int(counts.members_30d),
       activePrograms: int(counts.active_programs),

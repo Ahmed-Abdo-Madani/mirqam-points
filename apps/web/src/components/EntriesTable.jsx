@@ -3,10 +3,17 @@ import { Link } from 'react-router-dom'
 import { useI18n } from '../i18n/index.jsx'
 import { dateTime, money, signed } from '../lib/format.js'
 
+const riyadhTime = Object.fromEntries(
+  ['ar', 'en'].map((locale) => [
+    locale,
+    new Intl.DateTimeFormat(locale === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB', { timeZone: 'Asia/Riyadh', dateStyle: 'medium', timeStyle: 'short' }),
+  ]),
+)
+
 const KIND_TONE = { earn: 'green', redeem: 'blue', adjust: 'amber', void: 'red', expire: 'gray' }
 
 /** Ledger entries. `onVoid(entry)` adds a void action for eligible rows. */
-export default function EntriesTable({ items, compact = false, showMember = true, onVoid }) {
+export default function EntriesTable({ items, compact = false, showMember = true, onVoid, riyadh = false }) {
   const { t, locale } = useI18n()
   return (
     <div className="overflow-x-auto">
@@ -26,7 +33,9 @@ export default function EntriesTable({ items, compact = false, showMember = true
         <tbody className="divide-y divide-line">
           {items.map((e) => (
             <tr key={e.id} className={`transition hover:bg-brand-500/[0.03] ${e.voided ? 'opacity-60' : ''}`}>
-              <td className="td-base whitespace-nowrap text-muted">{dateTime(e.createdAt, locale)}</td>
+              <td className="td-base whitespace-nowrap text-muted">
+                {riyadh ? riyadhTime[locale].format(new Date(e.createdAt)) : dateTime(e.createdAt, locale)}
+              </td>
               {showMember && (
                 <td className="td-base">
                   {e.member.phone ? (
