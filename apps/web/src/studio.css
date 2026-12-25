@@ -4,7 +4,7 @@
    the customer card pages (/p, /gift, /join) share styles.css and belong to each
    merchant's brand: never add an unscoped rule here.
    The wrappers redefine the semantic --mq-* tokens, so every Tailwind utility and
-   @mirqam/ui component inside them follows, in light and dark.
+   @mirqam/ui component inside them follows.
    The repeated :root only outranks the family typography block in styles.css.
    ========================================================================== */
 :is(.st, .st-app) {
@@ -59,38 +59,6 @@
 }
 .st-app {
   --page: #f3f8f9;
-}
-html[data-theme="dark"] :is(.st, .st-app) {
-  --sink: #eaf4f4;
-  --sea: #6fd6cf;
-  --smuted: #b4c6d4;
-  --sline: #2b455c;
-  --fog: #1b3349;
-  --paper: #152b41;
-  --page: #0d1d2e;
-  --field-line: #3d5a71;
-  --light: #184650;
-  --on-light: #9feae3;
-  --line-btn: #3d5a71;
-  --line-ink: #d9ecef;
-  --tile-teal: #17484c;
-  --tile-violet: #2a3560;
-  --on-violet: #b3bff5;
-  --tile-sand: #443418;
-  --on-sand: #f0c37f;
-  --wash: #12333d;
-  --glow: #1b5a60;
-  --glow-2: #143d49;
-  --haze: #12303f;
-  --haze-2: #0f2535;
-  --foot-1: #0e2031;
-  --foot-2: #123541;
-  --mq-primary: #0f8084;
-  --mq-primary-hover: #0b6c70;
-}
-html[data-theme="dark"]:root:root:root:root .st .quote .btn.dark {
-  background: #8be6de;
-  color: #0c263e;
 }
 /* Wallet passes keep the look the customer gets. */
 :is(.st, .st-app) .mp-pass {
@@ -175,9 +143,6 @@ html:root:root:root:root :is(.st, .st-app) {
   .brand > span {
     padding-inline-start: 13px;
     border-inline-start: 1px solid #73b0b5;
-  }
-  .brand:not(.brand-inverse) .brand-night {
-    display: none;
   }
   .brand-inverse {
     color: #fff;
@@ -480,14 +445,6 @@ html:root:root:root:root :is(.st, .st-app) {
   .due .btn.light {
     color: #086566;
     background: #e2f6f3;
-  }
-}
-html[data-theme="dark"]:root:root:root:root :is(.st, .st-app) .brand:not(.brand-inverse) {
-  .brand-day {
-    display: none;
-  }
-  .brand-night {
-    display: block;
   }
 }
 @media (hover: hover) {
@@ -1028,7 +985,7 @@ html:root:root:root:root .st {
     gap: 6px;
     flex-wrap: wrap;
   }
-  /* Official artwork on literal white in both themes: never recolour or stretch it. */
+  /* Official artwork on literal white: never recolour or stretch it. */
   .logos img {
     padding: 5px 6px;
     object-fit: contain;
@@ -1400,9 +1357,6 @@ html:root:root:root:root .st {
 }
 .st.st-gate {
   --page: #f8fafa;
-}
-html[data-theme="dark"] .st.st-gate {
-  --page: #0d1d2e;
 }
 
 /* ---------- The sample dashboard on the tablet: a fixed 1250 x 850 page, always light ---------- */
@@ -2312,7 +2266,7 @@ html:root:root:root:root .st-app {
     .navhead:has(nav) .row > .prefs {
       display: none;
     }
-    /* Language and theme move into the menu. */
+    /* The language switch moves into the menu. */
     .navhead .menu-prefs {
       display: flex;
       padding-top: 12px;
