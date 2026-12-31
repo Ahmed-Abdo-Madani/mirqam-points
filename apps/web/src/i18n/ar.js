@@ -142,7 +142,8 @@ const base = {
   },
 
   auth: {
-    google: 'المتابعة بواسطة Google',
+    google: 'المتابعة بحساب Google',
+    googleOutside: 'يفتح في متصفح جوالك. إذا ما فتح، افتح الصفحة من Safari أو Chrome.',
     github: 'المتابعة بواسطة GitHub',
     login: 'تسجيل الدخول',
     logout: 'تسجيل الخروج',

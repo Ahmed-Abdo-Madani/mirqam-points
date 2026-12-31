@@ -1,5 +1,6 @@
 'use strict'
 // Shared server-only OAuth implementation. No provider tokens reach the browser.
+// The same file runs in Mohasbi, Bot, Loyalty and Aqar: change it in all four.
 const { randomBytes, createHash, createPublicKey, verify, timingSafeEqual } = require('node:crypto')
 const random = () => randomBytes(32).toString('base64url')
 const digest = (s) => createHash('sha256').update(String(s)).digest('base64url')
@@ -17,21 +18,54 @@ const publicMessages = {
   social_denied: 'الحساب غير متاح للدخول.',
   social_password: 'كلمة المرور غير صحيحة. أعد المحاولة أو استخدم استعادة كلمة المرور.',
   social_expired: 'انتهت محاولة الدخول. ابدأ مرة أخرى.',
+  social_phone: 'أدخل رقم جوال صحيحًا، مثل 05XXXXXXXX.',
+  social_name: 'اكتب اسمك (حرفان على الأقل).',
+  social_browser: 'Google لا يسمح بالدخول من داخل هذا التطبيق. افتح الصفحة في Safari أو Chrome ثم أعد المحاولة.',
   social_capacity: 'محاولات كثيرة. حاول بعد قليل.',
 }
-function page(title, content, back) {
+const englishMessages = { social_phone: 'Enter a valid mobile number, such as 05XXXXXXXX.', social_name: 'Enter your name (at least 2 characters).' }
+const STYLE =
+  'body{font-family:system-ui,sans-serif;background:#f4f7f9;color:#112c46;margin:0;padding:24px;line-height:1.8}main{max-width:440px;margin:6vh auto;background:white;border:1px solid #dce4e9;border-radius:20px;padding:28px}h1{font-size:1.5rem;margin:0 0 8px;line-height:1.4}input,button,.open{box-sizing:border-box;width:100%;min-height:48px;padding:12px;font:inherit;margin-top:6px;border-radius:10px;border:1px solid #8a9ba8;background:white;color:inherit}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #0a7d84;outline-offset:2px}button,.open{margin-top:20px;background:#112c46;color:white;cursor:pointer;font-weight:700;display:block;text-align:center;text-decoration:none}a{color:#087f86}label{display:block;margin-top:14px;font-weight:600}small{font-weight:400;color:#4d6273}fieldset{border:0;padding:0;margin:14px 0 0}legend{font-weight:600;padding:0}.choice{display:flex;align-items:center;gap:10px;font-weight:400;margin-top:6px;padding:8px 12px;border:1px solid #dce4e9;border-radius:10px}.choice input{width:20px;min-height:20px;height:20px;margin:0;padding:0;accent-color:#112c46}.who{background:#eef5f6;border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}.error{color:#a5281b;margin:10px 0 0}.error:empty{display:none}'
+function page(title, content, back, lang = 'ar') {
+  const en = lang === 'en'
   return (
-    '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
+    '<!doctype html><html lang="' +
+    (en ? 'en' : 'ar') +
+    '" dir="' +
+    (en ? 'ltr' : 'rtl') +
+    '"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
     escapeHtml(title) +
-    ' | مرقام</title><style>body{font-family:system-ui,sans-serif;background:#f4f7f9;color:#112c46;margin:0;padding:24px;line-height:1.8}main{max-width:440px;margin:8vh auto;background:white;border:1px solid #dce4e9;border-radius:20px;padding:28px}input,button{box-sizing:border-box;width:100%;padding:12px;font:inherit;margin-top:12px;border-radius:10px;border:1px solid #b9c8d2}button{background:#112c46;color:white;cursor:pointer}a{color:#087f86}label{display:block}</style><main><p>مرقام</p><h1>' +
+    (en ? ' | Mirqam' : ' | مرقام') +
+    '</title><style>' +
+    STYLE +
+    '</style><main><p>' +
+    (en ? 'Mirqam' : 'مرقام') +
+    '</p><h1>' +
     escapeHtml(title) +
     '</h1>' +
     content +
     '<p><a href="' +
     escapeHtml(back) +
-    '">العودة إلى تسجيل الدخول</a></p></main></html>'
+    '">' +
+    (en ? 'Back to sign in' : 'العودة إلى تسجيل الدخول') +
+    '</a></p></main></html>'
   )
 }
+// Google refuses sign-in inside another app's browser (disallowed_useragent), which is where
+// Instagram, Snapchat and TikTok open an ad. Android marks a web view "; wv)"; on an iPhone it has no "Safari/".
+function embeddedBrowser(ua) {
+  ua = String(ua || '')
+  const android = /Android/.test(ua),
+    ios = /iPhone|iPad|iPod/.test(ua)
+  const inside =
+    /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Snapchat|musical_ly|BytedanceWebview|TikTok|Twitter|LinkedInApp|MirqamNative/i.test(ua) ||
+    (android && /; wv\)/.test(ua)) ||
+    (ios && /AppleWebKit/.test(ua) && !/Safari\//.test(ua))
+  return inside ? { os: android ? 'android' : ios ? 'ios' : 'other', own: /MirqamNative/.test(ua) } : null
+}
+// What the visitor came with (an ad's offer, the trade, the page language), kept through Google and back.
+const CONTEXT = ['lang', 'offer', 'trade']
+const contextOf = (query) => Object.fromEntries(CONTEXT.map((k) => [k, query.get(k)]).filter(([, v]) => v && /^[A-Za-z0-9_-]{1,40}$/.test(v)))
 function createSocialAuth({
   env = process.env,
   origin,
@@ -40,6 +74,9 @@ function createSocialAuth({
   successPath = '/app',
   resolve,
   startSession,
+  phoneNote = '',
+  phoneNoteEn = '',
+  trades = [],
   fetcher = fetch,
   clock = Date.now,
   limit = 2000,
@@ -57,6 +94,15 @@ function createSocialAuth({
   }
   const enabled = (p) => (env.NODE_ENV !== 'production' || secure) && env.SOCIAL_LOGIN_ENABLED === 'true' && !!(config[p]?.id && config[p]?.secret)
   const providers = () => ['google', 'github'].filter(enabled)
+  // The link that leaves the in-app browser and starts Google in the phone's own one.
+  function outside(browser, context) {
+    if (!secure || browser.own || browser.os === 'other') return null
+    const query = new URLSearchParams(context).toString(),
+      target = new URL(origin + base + '/google' + (query ? '?' + query : ''))
+    return browser.os === 'android'
+      ? 'intent://' + target.host + target.pathname + target.search + '#Intent;scheme=https;package=com.android.chrome;end'
+      : 'x-safari-' + target.href
+  }
   const prune = () => {
     for (const [k, v] of flows) if (v.expires <= clock()) flows.delete(k)
   }
@@ -86,9 +132,10 @@ function createSocialAuth({
     flows.delete(id)
     return row
   }
+  // same-origin, not no-referrer: with no-referrer browsers post these pages' forms with «Origin: null», which the check below refuses.
   function headers(res) {
     res.setHeader('Cache-Control', 'no-store')
-    res.setHeader('Referrer-Policy', 'no-referrer')
+    res.setHeader('Referrer-Policy', 'same-origin')
     res.setHeader('X-Content-Type-Options', 'nosniff')
     res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
   }
@@ -208,7 +255,7 @@ function createSocialAuth({
     let text = ''
     for await (const chunk of req) {
       text += chunk
-      if (text.length > 2048) throw fail()
+      if (text.length > 4096) throw fail()
     }
     if (String(req.headers['content-type'] || '').split(';')[0] === 'application/json') {
       let data
@@ -240,15 +287,93 @@ function createSocialAuth({
       ),
     )
   }
-  async function finish(req, res, identity, proof, attempt = 0) {
+  function detailsPage(res, req, identity, context, values = {}, attempt = 0, error = '') {
+    const en = context.lang === 'en',
+      t = (ar, english) => (en ? english : ar),
+      binding = cookie(req)
+    setCookie(res, binding, 1800)
+    const ticket = put({ kind: 'details', binding: digest(binding), identity, context, attempt }, 1800000)
+    const trade = trades.some((x) => x.value === values.trade) ? values.trade : trades[0]?.value
+    const choices = trades.length
+      ? '<fieldset><legend>' +
+        t('وش نشاطك؟', 'What does your business do?') +
+        '</legend>' +
+        trades
+          .map(
+            (x) =>
+              '<label class="choice"><input type="radio" name="trade" value="' +
+              escapeHtml(x.value) +
+              '"' +
+              (x.value === trade ? ' checked' : '') +
+              '>' +
+              escapeHtml(en ? x.en : x.ar) +
+              '</label>',
+          )
+          .join('') +
+        '</fieldset>'
+      : ''
+    const note = t(phoneNote, phoneNoteEn || phoneNote)
+    html(
+      res,
+      200,
+      page(
+        t('باقي خطوة واحدة', 'One step left'),
+        '<p>' +
+          t(
+            'أخذنا اسمك وبريدك من حسابك. أضف رقم جوالك ويفتح حسابك.',
+            'We took your name and email from your account. Add your mobile number to open your Mirqam account.',
+          ) +
+          '</p><p class="who" dir="ltr">' +
+          escapeHtml(identity.email) +
+          '</p><p class="error" role="alert">' +
+          escapeHtml(error) +
+          '</p><form method="post" action="' +
+          base +
+          '/details"><input type="hidden" name="ticket" value="' +
+          ticket +
+          '"><label>' +
+          t('رقم الجوال', 'Mobile number') +
+          '<input name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="05XXXXXXXX" maxlength="30" required autofocus value="' +
+          escapeHtml(values.phone ?? '') +
+          '"></label>' +
+          (note ? '<small>' + escapeHtml(note) + '</small>' : '') +
+          '<label>' +
+          t('اسمك', 'Your name') +
+          '<input name="name" autocomplete="name" minlength="2" maxlength="100" required value="' +
+          escapeHtml(values.name ?? identity.name ?? '') +
+          '"></label><label>' +
+          t('اسم النشاط', 'Business name') +
+          ' <small>' +
+          t('(اختياري، وتقدر تغيّره لاحقًا)', '(optional, you can change it later)') +
+          '</small><input name="business" autocomplete="organization" maxlength="100" value="' +
+          escapeHtml(values.business ?? '') +
+          '"></label>' +
+          choices +
+          '<button type="submit">' +
+          t('افتح حسابي', 'Open my account') +
+          '</button></form>',
+        loginPath,
+        context.lang,
+      ),
+    )
+  }
+  const field = (v) => (typeof v === 'string' ? v.trim().slice(0, 100) : '')
+  async function finish(req, res, identity, proof, attempt = 0, context = {}, details) {
     let result
     try {
-      result = await resolve(identity, proof)
+      result = await resolve(
+        identity,
+        proof,
+        details && { ...details, ...(context.offer ? { offer: context.offer } : {}), ...(context.lang ? { lang: context.lang } : {}) },
+      )
     } catch (e) {
+      if (details && ['social_phone', 'social_name'].includes(e.code) && attempt < 9)
+        return detailsPage(res, req, identity, context, details, attempt + 1, (context.lang === 'en' ? englishMessages : publicMessages)[e.code])
       if (e.code === 'social_password' && attempt < 4) return proofPage(res, req, identity, attempt + 1, publicMessages.social_password)
       throw e
     }
     if (result?.needsProof) return proofPage(res, req, identity, attempt)
+    if (result?.needsDetails) return detailsPage(res, req, identity, context, { trade: context.trade })
     if (!result) throw fail('social_denied', 403)
     // Cookie based apps start their normal session. Bearer apps receive a short
     // browser-bound, single-use handoff instead of putting a token in a URL.
@@ -256,7 +381,7 @@ function createSocialAuth({
     if (res.writableEnded) return
     if (handoff) {
       const ticket = put({ kind: 'handoff', binding: digest(cookie(req)), result: handoff }, 60000)
-      return redirect(res, loginPath + '?social=' + ticket)
+      return redirect(res, loginPath + '?' + new URLSearchParams({ social: ticket, ...(context.offer ? { offer: context.offer } : {}) }))
     }
     setCookie(res, '', 0)
     return redirect(res, successPath)
@@ -268,7 +393,10 @@ function createSocialAuth({
       headers(res)
       prune()
       if (url.pathname === base + '/providers' && req.method === 'GET') {
-        json(res, 200, { providers: providers() })
+        const inside = embeddedBrowser(req.headers['user-agent']),
+          list = providers(),
+          link = inside && list.includes('google') ? outside(inside, contextOf(url.searchParams)) : null
+        json(res, 200, { providers: inside ? list.filter((p) => p !== 'google') : list, ...(link ? { openInBrowser: link } : {}) })
         return true
       }
       if (req.method === 'POST') {
@@ -278,6 +406,17 @@ function createSocialAuth({
             row = take(req, b.ticket, 'handoff')
           setCookie(res, '', 0)
           json(res, 200, row.result)
+          return true
+        }
+        if (url.pathname === base + '/details') {
+          const b = await formBody(req),
+            row = take(req, b.ticket, 'details')
+          await finish(req, res, row.identity, undefined, row.attempt, row.context, {
+            phone: typeof b.phone === 'string' ? b.phone.slice(0, 30) : '',
+            name: field(b.name),
+            business: field(b.business),
+            ...(trades.some((x) => x.value === b.trade) ? { trade: b.trade } : {}),
+          })
           return true
         }
         if (url.pathname === base + '/proof') {
@@ -293,11 +432,12 @@ function createSocialAuth({
       const provider = match[1]
       if (!enabled(provider)) throw fail('social_unavailable', 503)
       if (!match[2]) {
+        if (provider === 'google' && embeddedBrowser(req.headers['user-agent'])) throw fail('social_browser')
         const binding = random(),
           verifier = random(),
           nonce = random()
         setCookie(res, binding)
-        const state = put({ kind: 'oauth', provider, binding: digest(binding), verifier, nonce })
+        const state = put({ kind: 'oauth', provider, binding: digest(binding), verifier, nonce, context: contextOf(url.searchParams) })
         const target = new URL(provider === 'google' ? 'https://accounts.google.com/o/oauth2/v2/auth' : 'https://github.com/login/oauth/authorize')
         target.search = new URLSearchParams({
           client_id: config[provider].id,
@@ -317,7 +457,7 @@ function createSocialAuth({
       const code = url.searchParams.get('code')
       if (typeof code !== 'string' || code.length < 1 || code.length > 2048) throw fail()
       const identity = await exchange(provider, code, row)
-      await finish(req, res, identity)
+      await finish(req, res, identity, undefined, 0, row.context)
       return true
     } catch (e) {
       const code = Object.hasOwn(publicMessages, e.code) ? e.code : 'social_failed'

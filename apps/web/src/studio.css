@@ -1320,6 +1320,11 @@ html:root:root:root:root .st {
   .gate-card .txt {
     justify-content: center;
   }
+  .btn.google {
+    border-color: #747775;
+    background: #fff;
+    color: #1f1f1f;
+  }
   .gate-or {
     display: flex;
     align-items: center;

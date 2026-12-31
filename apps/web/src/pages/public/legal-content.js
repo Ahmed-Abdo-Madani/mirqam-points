@@ -34,6 +34,10 @@ export default {
           'لحسابات أصحاب المتاجر وموظفيهم: الاسم والبريد الإلكتروني وكلمة المرور (مخزّنة بشكل مُشفّر لا يمكن استرجاعه). للمتجر: شعاره وصور الأختام التي يرفعها، وتظهر على بطاقات عملائه، ورقم واتساب اختياري لتذكيرات الاشتراك. لأعضاء برامج الولاء: رقم الجوال، والاسم والبريد إن قدّمهما العضو، وموافقة التسويق ووقتها، وسجل النقاط والأختام. لبطاقات الهدايا: القيمة والرصيد وسجل الاستخدام واسم المستلم ورقمه إن أُدخلا. عند إضافة البطاقة إلى Apple Wallet: معرّف الجهاز ورمز الإشعارات اللذان يرسلهما الجهاز لتحديث البطاقة. تطبيق الجوال يرسل عند فتحه إصداره وإصدار نظام التشغيل ومعرّفاً للجهاز ينشئه التطبيق، ليتحقق من وجود تحديث لشاشاته من خادمنا (خدمة تحديثات Capgo مستضافة لدينا)؛ نستخدمها للرد فقط ولا نخزّنها. تُستخدم الكاميرا لمسح البطاقات فقط ولا تُحفظ صورها. لا نجمع بيانات الموقع ولا جهات الاتصال.',
         ],
         [
+          'الدخول بحساب Google',
+          'إذا اخترت المتابعة بحساب Google نستلم منه اسمك وبريدك الإلكتروني ومعرّف حسابك فقط، ونطلب منك رقم جوالك مباشرة. نستخدمها لفتح حسابك وتسجيل دخولك والتواصل معك، ولا نستخدمها في الإعلانات ولا نبيعها. لا نصل إلى بريدك أو ملفاتك أو جهات اتصالك في Google.',
+        ],
+        [
           'كيف نستخدمها',
           'لتشغيل البرنامج فقط: احتساب النقاط واستبدالها، وإظهار البطاقة وتحديث رصيدها في محفظة الجوال، وإرسال رسائل البريد الخاصة بالحساب والاشتراك، وحماية الحسابات من إساءة الاستخدام. لا نبيع هذه البيانات ولا نستخدمها للإعلانات. لا تُرسل رسائل تسويقية إلا لمن وافق صراحةً.',
         ],
@@ -66,6 +70,10 @@ export default {
         [
           'What we collect',
           'For store owners and staff: name, email and password (stored as a one-way hash). For the store: the logo and stamp images it uploads, shown on its customers’ cards, and an optional WhatsApp number for subscription reminders. For loyalty members: mobile number, name and email if provided, marketing consent and its time, and points/stamps history. For gift cards: value, balance, usage history and, if entered, the recipient’s name and number. When a card is added to Apple Wallet: the device identifier and push token the device sends so the card can update. When the mobile app opens it sends its version, the operating-system version and a device identifier the app generates, to check our server for updates to its screens (Capgo updates, hosted by us); we use them only to answer and do not store them. The camera is used only to scan cards; no images are kept. We do not collect location or contacts.',
+        ],
+        [
+          'Signing in with Google',
+          'If you continue with Google we receive only your name, email address and account identifier from it, and ask you for your mobile number ourselves. We use them to open your account, sign you in and contact you. We do not use them for advertising or sell them, and we have no access to your Google mail, files or contacts.',
         ],
         [
           'How we use it',
