@@ -66,7 +66,8 @@ export function installSocialLogin(app, { db, config, env = process.env }) {
     env,
     origin: config.publicUrl,
     loginPath: '/login',
-    phoneNote: 'نستخدمه للتواصل معك وتنبيهات اشتراكك على واتساب، وتقدر تغيّره من صفحة الاشتراك.',
+    brand: { name: 'ولاء', nameEn: 'Loyalty', logo: '/brand/studio-logo.svg', font: '/brand/mirqam-display.woff2' },
+    phoneNote: 'نتواصل معك عليه، وتجيك تنبيهات اشتراكك على واتساب. تغيّره متى ما حبيت من صفحة الاشتراك.',
     phoneNoteEn: 'We use it to contact you and for subscription reminders on WhatsApp. You can change it on the billing page.',
     resolve: socialResolver(db),
     startSession: async (req, res, ids) => {

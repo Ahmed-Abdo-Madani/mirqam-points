@@ -10,44 +10,65 @@ const validEmail = (v) => v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v
 const fail = (code = 'social_failed', status = 400) => Object.assign(new Error(code), { code, status })
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 const publicMessages = {
-  social_failed: 'لم يكتمل الدخول. أعد المحاولة.',
-  social_unavailable: 'الدخول بهذا المزوّد غير متاح الآن.',
-  social_email_unverified: 'أكمل توثيق بريدك لدى المزوّد أولاً.',
-  social_email_proof: 'هذا البريد ليس مُدارًا بواسطة Google. أنشئ حسابك بالبريد الإلكتروني أولًا، ثم استخدم Google وأكّد كلمة مرور مرقام مرة واحدة لربط الحساب.',
-  social_conflict: 'تعذر الربط التلقائي. ادخل إلى حسابك الحالي وتواصل مع الدعم؛ لم ننشئ حسابًا آخر.',
-  social_denied: 'الحساب غير متاح للدخول.',
-  social_password: 'كلمة المرور غير صحيحة. أعد المحاولة أو استخدم استعادة كلمة المرور.',
-  social_expired: 'انتهت محاولة الدخول. ابدأ مرة أخرى.',
-  social_phone: 'أدخل رقم جوال صحيحًا، مثل 05XXXXXXXX.',
+  social_failed: 'ما اكتمل الدخول. جرّب مرة ثانية.',
+  social_unavailable: 'الدخول بهذه الطريقة غير متاح الآن. ادخل ببريدك وكلمة مرورك.',
+  social_email_unverified: 'بريدك غير موثّق عند Google. وثّقه أولًا، ثم جرّب مرة ثانية.',
+  social_email_proof: 'ما قدرنا نتأكد من هذا البريد عن طريق Google. افتح حسابك بالبريد وكلمة مرور، وبعدها اربطه بحساب Google.',
+  social_conflict: 'هذا الحساب مرتبط بحساب Google ثاني. ادخل ببريدك وكلمة مرورك، أو تواصل معنا ونحلها لك.',
+  social_denied: 'هذا الحساب موقوف أو ما له صلاحية دخول. تواصل معنا ونساعدك.',
+  social_password: 'كلمة المرور غير صحيحة. جرّب مرة ثانية.',
+  social_expired: 'انتهت مدة المحاولة. ابدأ من جديد، ما تاخذ دقيقة.',
+  social_phone: 'اكتب رقم جوال صحيح، مثل 05XXXXXXXX.',
   social_name: 'اكتب اسمك (حرفان على الأقل).',
-  social_browser: 'Google لا يسمح بالدخول من داخل هذا التطبيق. افتح الصفحة في Safari أو Chrome ثم أعد المحاولة.',
-  social_capacity: 'محاولات كثيرة. حاول بعد قليل.',
+  social_browser: 'Google ما يسمح بالدخول من داخل هذا التطبيق. افتح الصفحة في Safari أو Chrome وجرّب مرة ثانية.',
+  social_capacity: 'المحاولات كثيرة الآن. جرّب بعد دقائق.',
 }
-const englishMessages = { social_phone: 'Enter a valid mobile number, such as 05XXXXXXXX.', social_name: 'Enter your name (at least 2 characters).' }
+const englishMessages = {
+  social_password: 'That password is not right. Try again.',
+  social_phone: 'Enter a valid mobile number, such as 05XXXXXXXX.',
+  social_name: 'Enter your name (at least 2 characters).',
+}
+// The look of the platforms' own sign-in pages: logo line, white card, Thmanyah display type, teal button.
 const STYLE =
-  'body{font-family:system-ui,sans-serif;background:#f4f7f9;color:#112c46;margin:0;padding:24px;line-height:1.8}main{max-width:440px;margin:6vh auto;background:white;border:1px solid #dce4e9;border-radius:20px;padding:28px}h1{font-size:1.5rem;margin:0 0 8px;line-height:1.4}input,button,.open{box-sizing:border-box;width:100%;min-height:48px;padding:12px;font:inherit;margin-top:6px;border-radius:10px;border:1px solid #8a9ba8;background:white;color:inherit}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #0a7d84;outline-offset:2px}button,.open{margin-top:20px;background:#112c46;color:white;cursor:pointer;font-weight:700;display:block;text-align:center;text-decoration:none}a{color:#087f86}label{display:block;margin-top:14px;font-weight:600}small{font-weight:400;color:#4d6273}fieldset{border:0;padding:0;margin:14px 0 0}legend{font-weight:600;padding:0}.choice{display:flex;align-items:center;gap:10px;font-weight:400;margin-top:6px;padding:8px 12px;border:1px solid #dce4e9;border-radius:10px}.choice input{width:20px;min-height:20px;height:20px;margin:0;padding:0;accent-color:#112c46}.who{background:#eef5f6;border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}.error{color:#a5281b;margin:10px 0 0}.error:empty{display:none}'
-function page(title, content, back, lang = 'ar') {
-  const en = lang === 'en'
+  '*{box-sizing:border-box}body{font-family:"Mirqam Thmanyah Display","Mirqam Thmanyah",system-ui,serif;font-weight:700;background:#f7faf9;color:#192640;margin:0;padding:0 16px 32px;line-height:1.7}.brand{display:flex;align-items:center;justify-content:center;gap:14px;height:86px;color:inherit;text-decoration:none;font-size:1.35rem}.brand img{width:53px;height:40px}.brand span{border-inline-start:1px solid #8fc4c4;padding-inline-start:14px}main{max-width:460px;margin:0 auto;background:#fff;border:1px solid #e0eae9;border-radius:28px;padding:22px 20px 24px}.emblem{display:block;width:44px;height:44px;color:#0b787b}h1,.brand span{font-feature-settings:"ss01"}h1,.lead{text-wrap:balance}h1{font-size:1.94rem;margin:8px 0 6px;line-height:1.35}h1 em{font-style:normal;color:#0b787b}.lead{font-size:1.12rem;color:#455b72;margin:0 0 16px}.who{display:flex;align-items:center;gap:10px;background:#eaf4f4;border-radius:13px;padding:10px 14px;margin:0 0 4px;font-size:1rem;overflow-wrap:anywhere}.who svg{width:20px;height:20px;flex:none}label{display:block;margin-top:16px;font-size:1.05rem}input,button{width:100%;min-height:50px;font:inherit}input{display:block;margin-top:6px;padding:10px 14px;font-size:1rem;border:1px solid #bdcfd6;border-radius:11px;background:#fff;color:inherit}input::placeholder{color:#66788a}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #0b787b;outline-offset:2px}button{margin-top:22px;border:0;border-radius:13px;background:#0b787b;color:#fff;font-size:1.12rem;cursor:pointer}button:hover{background:#096567}a{color:#0b787b;text-underline-offset:5px}small{display:block;margin-top:6px;font-size:.92rem;line-height:1.6;color:#455b72}label small{display:inline;margin:0}fieldset{border:0;padding:0;margin:18px 0 0}legend{padding:0;font-size:1.05rem}.choice{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:8px;padding:8px 14px;font-size:1rem;border:1px solid #bdcfd6;border-radius:11px;cursor:pointer}.choice:has(:checked){border-color:#0b787b;background:#eaf4f4}.choice input{width:20px;height:20px;min-height:20px;flex:none;margin:0;padding:0;accent-color:#0b787b}.error{background:#fdf1ef;color:#a5281b;border-radius:11px;padding:10px 14px;margin:12px 0 0}.error:empty{display:none}.forgot{display:inline-block;padding:10px 0 0}.back{margin:10px 0 0;text-align:center}.back a{display:inline-block;padding:10px}'
+const EMBLEM =
+  '<svg class="emblem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M4 21v-1a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1"/></svg>'
+const GOOGLE =
+  '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.2 5.5-4.8 7.2l7.7 6C44.4 38 47 32 47 24.6z"/><path fill="#FBBC05" d="M10.5 28.6a14.5 14.5 0 0 1 0-9.2l-8-6.2a24 24 0 0 0 0 21.6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48z"/></svg>'
+const PROVIDER = { google: 'Google', github: 'GitHub' }
+const who = (identity) => '<p class="who" dir="ltr">' + (identity.provider === 'google' ? GOOGLE : '') + '<span>' + escapeHtml(identity.email) + '</span></p>'
+// «title» may hold one <em> with the platform's name; everything a visitor typed is escaped before it gets here.
+function page(brand, title, content, back, lang = 'ar') {
+  const en = lang === 'en',
+    name = (en ? brand.nameEn : brand.name) || ''
   return (
     '<!doctype html><html lang="' +
     (en ? 'en' : 'ar') +
     '" dir="' +
     (en ? 'ltr' : 'rtl') +
-    '"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
-    escapeHtml(title) +
+    '"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7faf9"><title>' +
+    title.replace(/<[^>]+>/g, '') +
     (en ? ' | Mirqam' : ' | مرقام') +
-    '</title><style>' +
+    '</title>' +
+    (brand.font ? '<link rel="preload" href="' + escapeHtml(brand.font) + '" as="font" type="font/woff2" crossorigin>' : '') +
+    '<style>' +
+    (brand.font
+      ? '@font-face{font-family:"Mirqam Thmanyah Display";src:url("' + escapeHtml(brand.font) + '") format("woff2");font-weight:400 900;font-display:swap}'
+      : '') +
     STYLE +
-    '</style><main><p>' +
-    (en ? 'Mirqam' : 'مرقام') +
-    '</p><h1>' +
-    escapeHtml(title) +
+    '</style><a class="brand" href="/">' +
+    (brand.logo ? '<img src="' + escapeHtml(brand.logo) + '" alt="' + (en ? 'Mirqam' : 'مرقام') + '" width="53" height="40">' : en ? 'Mirqam' : 'مرقام') +
+    (name ? '<span>' + escapeHtml(name) + '</span>' : '') +
+    '</a><main>' +
+    EMBLEM +
+    '<h1>' +
+    title +
     '</h1>' +
     content +
-    '<p><a href="' +
+    '<p class="back"><a href="' +
     escapeHtml(back) +
     '">' +
-    (en ? 'Back to sign in' : 'العودة إلى تسجيل الدخول') +
+    (en ? 'Back to sign in' : 'ارجع لتسجيل الدخول') +
     '</a></p></main></html>'
   )
 }
@@ -71,7 +92,9 @@ function createSocialAuth({
   origin,
   base = '/api/auth/social',
   loginPath = '/auth',
+  forgotPath = '',
   successPath = '/app',
+  brand = {},
   resolve,
   startSession,
   phoneNote = '',
@@ -84,6 +107,7 @@ function createSocialAuth({
   origin = new URL(origin).origin
   const secure = origin.startsWith('https://'),
     cookieName = (secure ? '__Host-' : '') + 'mirqam-social'
+  const inBrand = (en) => '<em>' + escapeHtml(en ? ('Mirqam ' + (brand.nameEn || '')).trim() : ('مرقام ' + (brand.name || '')).trim()) + '</em>'
   const flows = new Map()
   let keys = [],
     keysUntil = 0,
@@ -141,7 +165,10 @@ function createSocialAuth({
     res.setHeader('Cache-Control', 'no-store')
     res.setHeader('Referrer-Policy', 'same-origin')
     res.setHeader('X-Content-Type-Options', 'nosniff')
-    res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
+    res.setHeader(
+      'Content-Security-Policy',
+      "default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+    )
   }
   function html(res, status, body) {
     headers(res)
@@ -273,21 +300,39 @@ function createSocialAuth({
     }
     return Object.fromEntries(new URLSearchParams(text))
   }
-  function proofPage(res, req, identity, attempt = 0, error = '') {
-    const ticket = put({ kind: 'proof', binding: digest(cookie(req)), identity, attempt }, 300000)
+  function proofPage(res, req, identity, context = {}, attempt = 0, error = '') {
+    const en = context.lang === 'en',
+      t = (ar, english) => (en ? english : ar),
+      via = PROVIDER[identity.provider]
+    const ticket = put({ kind: 'proof', binding: digest(cookie(req)), identity, context, attempt }, 300000)
     html(
       res,
       200,
       page(
-        'اربط حسابك الحالي',
-        '<p>وجدنا حسابًا بهذا البريد. أكّد كلمة مروره مرة واحدة لحماية حسابك القديم؛ بعدها تقدر تدخل مباشرة بواسطة Google أو GitHub. لن يتم إنشاء حساب آخر.</p><p role="alert">' +
+        brand,
+        t('عندك حساب في ', 'You already have an account in ') + inBrand(en),
+        '<p class="lead">' +
+          t(
+            'اكتب كلمة مرورك مرة واحدة عشان نتأكد إنه حسابك. بعدها تدخل بحساب ' + via + ' على طول.',
+            'Enter your password once so we know the account is yours. After that, ' + via + ' signs you straight in.',
+          ) +
+          '</p>' +
+          who(identity) +
+          '<p class="error" role="alert">' +
           escapeHtml(error) +
           '</p><form method="post" action="' +
           base +
           '/proof"><input type="hidden" name="ticket" value="' +
           ticket +
-          '"><label>كلمة مرور حساب مرقام<input name="password" type="password" autocomplete="current-password" required minlength="1" maxlength="200" autofocus></label><button type="submit">تأكيد وربط الحساب</button></form>',
+          '"><label>' +
+          t('كلمة المرور', 'Password') +
+          '<input name="password" type="password" dir="ltr" autocomplete="current-password" required minlength="1" maxlength="200" autofocus></label>' +
+          (forgotPath ? '<a class="forgot" href="' + escapeHtml(forgotPath) + '">' + t('نسيت كلمة المرور؟', 'Forgot your password?') + '</a>' : '') +
+          '<button type="submit">' +
+          t('ادخل واربط الحساب', 'Sign in and link') +
+          '</button></form>',
         loginPath,
+        context.lang,
       ),
     )
   }
@@ -321,15 +366,13 @@ function createSocialAuth({
       res,
       200,
       page(
-        t('باقي خطوة واحدة', 'One step left'),
-        '<p>' +
-          t(
-            'أخذنا اسمك وبريدك من حسابك. أضف رقم جوالك ويفتح حسابك.',
-            'We took your name and email from your account. Add your mobile number to open your Mirqam account.',
-          ) +
-          '</p><p class="who" dir="ltr">' +
-          escapeHtml(identity.email) +
-          '</p><p class="error" role="alert">' +
+        brand,
+        t('حيّاك في ', 'Welcome to ') + inBrand(en),
+        '<p class="lead">' +
+          t('باقي خطوة واحدة: اكتب رقم جوالك وحسابك جاهز.', 'One step left: add your mobile number and your account is ready.') +
+          '</p>' +
+          who(identity) +
+          '<p class="error" role="alert">' +
           escapeHtml(error) +
           '</p><form method="post" action="' +
           base +
@@ -348,13 +391,13 @@ function createSocialAuth({
           '"></label><label>' +
           t('اسم النشاط', 'Business name') +
           ' <small>' +
-          t('(اختياري، وتقدر تغيّره لاحقًا)', '(optional, you can change it later)') +
+          t('(اختياري، وتقدر تغيّره بعدين)', '(optional, you can change it later)') +
           '</small><input name="business" autocomplete="organization" maxlength="100" value="' +
           escapeHtml(values.business ?? '') +
           '"></label>' +
           choices +
           '<button type="submit">' +
-          t('افتح حسابي', 'Open my account') +
+          t('ابدأ الآن', 'Get started') +
           '</button></form>',
         loginPath,
         context.lang,
@@ -373,10 +416,11 @@ function createSocialAuth({
     } catch (e) {
       if (details && ['social_phone', 'social_name'].includes(e.code) && attempt < 9)
         return detailsPage(res, req, identity, context, details, attempt + 1, (context.lang === 'en' ? englishMessages : publicMessages)[e.code])
-      if (e.code === 'social_password' && attempt < 4) return proofPage(res, req, identity, attempt + 1, publicMessages.social_password)
+      if (e.code === 'social_password' && attempt < 4)
+        return proofPage(res, req, identity, context, attempt + 1, (context.lang === 'en' ? englishMessages : publicMessages).social_password)
       throw e
     }
-    if (result?.needsProof) return proofPage(res, req, identity, attempt)
+    if (result?.needsProof) return proofPage(res, req, identity, context, attempt)
     if (result?.needsDetails) return detailsPage(res, req, identity, context, { trade: context.trade })
     if (!result) throw fail('social_denied', 403)
     // Cookie based apps start their normal session. Bearer apps receive a short
@@ -427,7 +471,7 @@ function createSocialAuth({
           const b = await formBody(req),
             row = take(req, b.ticket, 'proof')
           if (typeof b.password !== 'string' || b.password.length < 1 || b.password.length > 200) throw fail('social_password')
-          await finish(req, res, row.identity, b.password, row.attempt)
+          await finish(req, res, row.identity, b.password, row.attempt, row.context)
           return true
         }
       }
@@ -466,7 +510,7 @@ function createSocialAuth({
     } catch (e) {
       const code = Object.hasOwn(publicMessages, e.code) ? e.code : 'social_failed'
       if ((req.originalUrl || req.url).split('?')[0] === base + '/complete') json(res, e.status || 400, { error: code })
-      else html(res, e.status || 400, page('تعذّر إكمال الدخول', '<p>' + escapeHtml(publicMessages[code]) + '</p>', loginPath))
+      else html(res, e.status || 400, page(brand, 'ما اكتمل الدخول', '<p class="lead">' + escapeHtml(publicMessages[code]) + '</p>', loginPath))
       return true
     }
   }
