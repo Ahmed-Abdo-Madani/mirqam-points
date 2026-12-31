@@ -92,7 +92,11 @@ function createSocialAuth({
     google: { id: env.SOCIAL_GOOGLE_CLIENT_ID, secret: env.SOCIAL_GOOGLE_CLIENT_SECRET },
     github: { id: env.SOCIAL_GITHUB_CLIENT_ID, secret: env.SOCIAL_GITHUB_CLIENT_SECRET },
   }
-  const enabled = (p) => (env.NODE_ENV !== 'production' || secure) && env.SOCIAL_LOGIN_ENABLED === 'true' && !!(config[p]?.id && config[p]?.secret)
+  const enabled = (p) =>
+    (env.NODE_ENV !== 'production' || secure) &&
+    env.SOCIAL_LOGIN_ENABLED === 'true' &&
+    (p !== 'github' || env.SOCIAL_GITHUB_ENABLED === 'true') &&
+    !!(config[p]?.id && config[p]?.secret)
   const providers = () => ['google', 'github'].filter(enabled)
   // The link that leaves the in-app browser and starts Google in the phone's own one.
   function outside(browser, context) {
