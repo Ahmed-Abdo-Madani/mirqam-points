@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { LocaleToggle } from '../components/AppShell.jsx'
 import DevicePreview from '../components/DevicePreview.jsx'
+import { GoogleMark } from '../components/GoogleMark.jsx'
 import StudioBrand from '../components/StudioBrand.jsx'
 import StudioIcon from '../components/StudioIcon.jsx'
 import { useErrorText, useI18n } from '../i18n/index.jsx'
@@ -28,12 +29,17 @@ export default function Auth({ mode }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
   const [providers, setProviders] = useState([])
+  // Inside Instagram, Snapchat or TikTok Google refuses sign-in: this link opens it in the phone's browser.
+  const [outside, setOutside] = useState(null)
   useEffect(() => {
-    fetch('/api/auth/social/providers')
+    fetch(`/api/auth/social/providers?lang=${locale}`)
       .then((r) => r.json())
-      .then((d) => setProviders(d.providers || []))
+      .then((d) => {
+        setProviders(d.providers || [])
+        setOutside(/^(intent|x-safari-https):\/\//.test(d.openInBrowser || '') ? d.openInBrowser : null)
+      })
       .catch(() => {})
-  }, [])
+  }, [locale])
   const register = mode === 'register'
   // A new sign-in attempt starts here: a landing kept by an earlier, abandoned social sign-in must not
   // decide where this one lands (an explicit ?next or ?product does). The native social hand-off comes
@@ -105,10 +111,25 @@ export default function Auth({ mode }) {
           </h1>
           <p>{t(subtitleKey, days)}</p>
 
-          {providers.length > 0 && (
+          {(providers.length > 0 || outside) && (
             <>
+              {outside && (
+                <>
+                  <a className="btn line google" href={outside}>
+                    <GoogleMark />
+                    {t('auth.google')}
+                  </a>
+                  <small>{t('auth.googleOutside')}</small>
+                </>
+              )}
               {providers.map((provider) => (
-                <a key={provider} className="btn line" href={'/api/auth/social/' + provider} onClick={() => rememberLanding(landing)}>
+                <a
+                  key={provider}
+                  className={provider === 'google' ? 'btn line google' : 'btn line'}
+                  href={`/api/auth/social/${provider}?lang=${locale}`}
+                  onClick={() => rememberLanding(landing)}
+                >
+                  {provider === 'google' && <GoogleMark />}
                   {t(provider === 'google' ? 'auth.google' : 'auth.github')}
                 </a>
               ))}

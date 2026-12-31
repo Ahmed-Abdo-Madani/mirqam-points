@@ -149,6 +149,7 @@ const base = {
 
   auth: {
     google: 'Continue with Google',
+    googleOutside: 'Opens in your phone’s browser. If it does not, open this page in Safari or Chrome.',
     github: 'Continue with GitHub',
     login: 'Sign in',
     logout: 'Sign out',

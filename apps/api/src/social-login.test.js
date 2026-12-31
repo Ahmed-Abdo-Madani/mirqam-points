@@ -3,10 +3,13 @@ import { hashPassword } from './auth.js'
 import { socialResolver } from './social-login.js'
 import { freshDb } from './testing.js'
 
-let db, resolve
+let db, bare, resolve
+const details = { phone: '0551234567', name: 'صاحب المنشأة' }
 beforeAll(async () => {
   db = await freshDb()
-  resolve = socialResolver(db)
+  bare = socialResolver(db)
+  // What the visitor sends from the «one step left» page.
+  resolve = (identity, proof) => bare(identity, proof, details)
 })
 afterAll(() => db.close())
 const identity = (email, subject = email, provider = 'google') => ({ provider, subject, email, name: 'صاحب المنشأة', emailVerified: true })
@@ -17,6 +20,21 @@ it('same verified email and both providers resolve one user and one workspace, i
   for (const r of results) expect(r).toEqual(first)
   expect((await db.query('SELECT count(*)::int AS n FROM users WHERE email=$1', [id.email])).rows[0].n).toBe(1)
   expect((await db.query('SELECT count(*)::int AS n FROM memberships WHERE user_id=$1', [first.userId])).rows[0].n).toBe(1)
+})
+it('a new visitor gets no account until a valid mobile number and name are given', async () => {
+  const id = identity('details@gmail.com')
+  const users = async () => (await db.query('SELECT count(*)::int AS n FROM users WHERE email=$1', [id.email])).rows[0].n
+  expect(await bare(id)).toEqual({ needsDetails: true })
+  await expect(bare(id, undefined, { phone: '123', name: 'سارة' })).rejects.toMatchObject({ code: 'social_phone' })
+  await expect(bare(id, undefined, { phone: '0551234567', name: ' ' })).rejects.toMatchObject({ code: 'social_name' })
+  expect(await users()).toBe(0)
+  const made = await bare(id, undefined, { phone: '٠٥٥١٢٣٤٥٦٧', name: 'سارة', business: 'مقهى الركن' })
+  expect((await db.query('SELECT name, billing_phone FROM tenants WHERE id=$1', [made.tenantId])).rows[0]).toEqual({
+    name: 'مقهى الركن',
+    billing_phone: '+966551234567',
+  })
+  expect(await bare(id)).toEqual(made)
+  expect(await users()).toBe(1)
 })
 it('existing password account requires proof once, then keeps its ID, role and tenant', async () => {
   const email = 'legacy@gmail.com',

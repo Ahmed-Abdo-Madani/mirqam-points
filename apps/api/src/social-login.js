@@ -1,10 +1,11 @@
 import { randomBytes } from 'node:crypto'
+import { normalizePhone } from '@mirqam-points/shared'
 import { createSession, hashPassword, sessionCookie, slugify, verifyPassword } from './auth.js'
 import social from './social-auth.cjs'
 
 const { createSocialAuth, fail } = social
 export function socialResolver(db) {
-  return async (identity, proof) =>
+  return async (identity, proof, details) =>
     db.tx(async (tx) => {
       // Serialize both provider IDs against the account's existing unique email.
       await tx.query('SELECT pg_advisory_xact_lock(hashtext($1))', ['social:' + identity.email])
@@ -21,19 +22,25 @@ export function socialResolver(db) {
       }
       if (!user) {
         if (identity.emailAuthoritative === false) throw fail('social_email_proof', 403)
+        // Google gives the name and email only: the mobile is asked for before anything is created.
+        if (!details) return { needsDetails: true }
+        const phone = normalizePhone(details.phone)
+        if (!phone) throw fail('social_phone')
+        const owner = String(details.name || '').trim()
+        if (owner.length < 2) throw fail('social_name')
         const pw = await hashPassword(randomBytes(48).toString('hex'))
         const {
           rows: [created],
         } = await tx.query("INSERT INTO users(email,password_hash,name,locale,email_verified_at) VALUES($1,$2,$3,'ar',now()) RETURNING *", [
           identity.email,
           pw,
-          identity.name || 'مستخدم مرقام',
+          owner,
         ])
         user = created
-        const name = 'منشأة ' + user.name
+        const name = String(details.business || '').trim() || 'منشأة ' + owner
         const {
           rows: [tenant],
-        } = await tx.query('INSERT INTO tenants(name,slug) VALUES($1,$2) RETURNING id', [name.slice(0, 120), slugify(name)])
+        } = await tx.query('INSERT INTO tenants(name,slug,billing_phone) VALUES($1,$2,$3) RETURNING id', [name.slice(0, 120), slugify(name), phone])
         await tx.query("INSERT INTO memberships(tenant_id,user_id,role) VALUES($1,$2,'owner')", [tenant.id, user.id])
         await tx.query("INSERT INTO audit_log(tenant_id,actor_user_id,action) VALUES($1,$2,'tenant.created')", [tenant.id, user.id])
       }
@@ -59,6 +66,8 @@ export function installSocialLogin(app, { db, config, env = process.env }) {
     env,
     origin: config.publicUrl,
     loginPath: '/login',
+    phoneNote: 'نستخدمه للتواصل معك وتنبيهات اشتراكك على واتساب، وتقدر تغيّره من صفحة الاشتراك.',
+    phoneNoteEn: 'We use it to contact you and for subscription reminders on WhatsApp. You can change it on the billing page.',
     resolve: socialResolver(db),
     startSession: async (req, res, ids) => {
       const token = await createSession(db, { ...ids, userAgent: req.headers['user-agent'], ttlDays: config.sessionTtlDays, socialAuthenticated: true })
