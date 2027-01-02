@@ -1,4 +1,4 @@
-/* Mirqam public websites | one 40% contact offer per product */
+/* Mirqam public websites | one 50% contact offer per product */
 ;(() => {
   const page = document.documentElement
   const ua = navigator.userAgent || ''
@@ -177,10 +177,10 @@
     const ui = offerUI(root, en, product, products[id][en ? 3 : 2], logo)
     document.body.append(host)
     const floats = replaceFloats()
-    const key = 'mq_offer40_v1_' + id
+    const key = 'mq_offer50_v1_' + id
     const pending = key + '_due'
     const hello = en ? 'Hello, I’d like to know more about ' + product + '.' : 'السلام عليكم، أبي أعرف أكثر عن ' + product + '.'
-    const promo = en ? 'Hello, I’d like to claim the 40% discount on ' + product + '.' : 'السلام عليكم، أبي أستفيد من خصم 40٪ على ' + product + '.'
+    const promo = en ? 'Hello, I’d like to claim the 50% discount on ' + product + '.' : 'السلام عليكم، أبي أستفيد من خصم 50٪ على ' + product + '.'
     webChat(ui.whatsapp, hello)
     webChat(ui.waAction, promo)
     ui.phone.href = ui.callAction.href = 'tel:+' + number
@@ -443,7 +443,7 @@
       <button type="button" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
       <div class="offer">
         <div class="brand"><img alt=""><strong id="product"></strong></div>
-        <h2 id="heading" aria-live="polite"><bdi class="amount" dir="ltr">40<i>%</i></bdi></h2>
+        <h2 id="heading" aria-live="polite"><bdi class="amount" dir="ltr">50<i>%</i></bdi></h2>
         <div class="ring">
           <span></span>
           <time role="timer" aria-live="off" dir="ltr"></time>
